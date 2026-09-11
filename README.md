@@ -50,6 +50,8 @@ Vite proxifie `/api` vers Flask. Les chemins et services externes se configurent
 - `config/sources.yml` : sources, catégories, tags, priorités et rétention ;
 - `config/ai.yaml` : modèles, embeddings, Chroma et retrieval ;
 - `config/prompt.yaml` : prompts de l’assistant et des rapports ;
+- `config/profile.yaml` : intérêts, exclusions et axes de rapport préférés ;
+- `config/report_template.md` : structure Markdown du rapport ;
 - `config/views.yaml` : vues sauvegardées de Flux ;
 - `config/telegram.yaml` : activation et destinataires Telegram ;
 - `config/sentences.yaml` : phrases optionnelles du sommaire Telegram.
@@ -66,4 +68,3 @@ npm --prefix web run lint
 npm --prefix web run build
 docker compose config --quiet
 ```
-

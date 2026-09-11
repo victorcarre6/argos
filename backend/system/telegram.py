@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 import threading
 from datetime import datetime, timezone
@@ -15,6 +16,8 @@ from system.reports import (
     telegram_part_path,
 )
 from system.settings import SUMMARY_PATH, TELEGRAM_PATH, load_yaml
+
+logger = logging.getLogger("telegram")
 
 
 def _delivery_path() -> Path:
@@ -185,6 +188,7 @@ def handle_update(update: dict[str, Any]) -> None:
         return
     text = str(message.get("text", "")).strip()
     command = text.casefold().split("@", 1)[0]
+    logger.info("Commande reçue : %s", command[:40] or "(vide)")
     if command in {"/help", "/start"}:
         _post_message(token, chat_id, _help_message())
         return
@@ -320,4 +324,5 @@ def send_summary_if_pending(
     temporary = delivery_path.with_suffix(".sha256.tmp")
     temporary.write_text(_delivery_hash(content, chat_ids), encoding="utf-8")
     temporary.replace(delivery_path)
+    logger.info("Résumé envoyé à %d destinataire(s)", len(chat_ids))
     return {"sent": True, "reason": None, "messages": len(chat_ids)}
