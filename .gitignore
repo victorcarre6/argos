@@ -14,3 +14,6 @@ config/telegram.yaml
 data/
 docs/
 config/sentences.yaml
+config/profile.yaml
+config/report_template.md
+config/*.backup
