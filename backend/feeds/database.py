@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import sqlite3
 
+from feeds.releases import release_classification
 from system.settings import DATABASE_PATH
 
 
@@ -28,6 +29,7 @@ def initialize() -> None:
                 summary TEXT, published_at TEXT, collected_at TEXT NOT NULL,
                 first_seen_at TEXT, score INTEGER NOT NULL, tags TEXT NOT NULL,
                 content_fingerprint TEXT, duplicate_of TEXT,
+                release_importance TEXT, release_reason TEXT,
                 view INTEGER NOT NULL DEFAULT 1
             )""")
         for name, definition in (
@@ -35,11 +37,28 @@ def initialize() -> None:
             ("first_seen_at", "TEXT"),
             ("content_fingerprint", "TEXT"),
             ("duplicate_of", "TEXT"),
+            ("release_importance", "TEXT"),
+            ("release_reason", "TEXT"),
             ("view", "INTEGER NOT NULL DEFAULT 1"),
         ):
             _ensure_article_column(connection, name, definition)
         connection.execute(
             "UPDATE articles SET first_seen_at = collected_at WHERE first_seen_at IS NULL"
+        )
+        rows = connection.execute(
+            "SELECT id,title,summary,tags FROM articles"
+        ).fetchall()
+        classifications = []
+        for row in rows:
+            importance, reason = release_classification(
+                row["title"],
+                row["summary"] or "",
+                [tag for tag in row["tags"].split(",") if tag],
+            )
+            classifications.append((importance, reason, row["id"]))
+        connection.executemany(
+            "UPDATE articles SET release_importance=?,release_reason=? WHERE id=?",
+            classifications,
         )
         connection.execute(
             "CREATE INDEX IF NOT EXISTS idx_articles_published ON articles(published_at DESC)"

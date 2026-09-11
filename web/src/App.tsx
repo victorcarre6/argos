@@ -157,6 +157,7 @@ export function App() {
     collected_sources: 0,
     new_signals: null,
     priority_one_recent: 0,
+    priority_zero_recent: 0,
     last_collection: null,
     last_collection_sources: null,
     last_collection_failed_sources: null,
@@ -184,6 +185,9 @@ export function App() {
       ),
       loadResource<{ articles: Article[] }>("/articles/favorites?limit=30", (value) =>
         setFavoriteArticles(value.articles),
+      ),
+      loadResource<{ articles: Article[] }>("/articles/p0?limit=30", (value) =>
+        setPriorityZeroArticles(value.articles),
       ),
       loadResource<{ articles: Article[] }>("/articles/feedback", (value) =>
         setFeedbackArticles(value.articles),
@@ -292,6 +296,7 @@ export function App() {
           stats={stats}
           summary={summary}
           favorites={favoriteArticles}
+          priorityZero={priorityZeroArticles}
         />
       );
       break;

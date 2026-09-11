@@ -1,7 +1,10 @@
 import tempfile
 import unittest
+from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
+
+import yaml
 
 import system.configuration as configuration
 import system.settings as settings
@@ -10,6 +13,18 @@ from feeds.database import connect, initialize
 
 
 class ConfigurationTest(unittest.TestCase):
+    def test_profile_and_report_template_examples_are_valid(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        profile = yaml.safe_load(
+            (root / "config/profile.yaml.example").read_text(encoding="utf-8")
+        )
+        template = (root / "config/report_template.md.example").read_text(
+            encoding="utf-8"
+        )
+
+        self.assertEqual([], configuration.validate_profile(profile))
+        self.assertEqual([], configuration.validate_report_template(template))
+
     def setUp(self) -> None:
         initialize()
         self.client = app.test_client()
@@ -30,6 +45,48 @@ class ConfigurationTest(unittest.TestCase):
                 self.assertEqual(
                     "assistant:\n  model: test\n", path.read_text(encoding="utf-8")
                 )
+
+    def test_priority_zero_is_valid_for_sources(self) -> None:
+        config = deepcopy(settings.load_sources_config())
+        config["categories"][0]["sources"][0]["priorité"] = 0
+
+        errors = configuration.validate(config)
+
+        self.assertFalse(any("priorité" in error for error in errors), errors)
+
+    def test_profile_configuration_is_validated_before_save(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "profile.yaml"
+            path.write_text("name: Existant\n", encoding="utf-8")
+            valid = (
+                "name: Test\ninterests: []\nexclude:\n  tags: []\n  keywords: []\n"
+                "report_guidance:\n  preferred_axes: []\n"
+            )
+            with patch.dict(configuration.CONFIG_FILES, {"profile": path}):
+                refused = self.client.put(
+                    "/api/config/profile", json={"content": "name: Test\n"}
+                )
+                saved = self.client.put("/api/config/profile", json={"content": valid})
+        self.assertEqual(400, refused.status_code)
+        self.assertEqual(200, saved.status_code)
+
+    def test_report_template_requires_every_supported_variable(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "report_template.md"
+            path.write_text("ancien", encoding="utf-8")
+            valid = (
+                "# {report_title} — {generated_at}\n\n{generated_at_iso} "
+                "{signal_count}\n\n{sections}\n"
+            )
+            with patch.dict(configuration.CONFIG_FILES, {"report_template": path}):
+                refused = self.client.put(
+                    "/api/config/report_template", json={"content": "# Rapport"}
+                )
+                saved = self.client.put(
+                    "/api/config/report_template", json={"content": valid}
+                )
+        self.assertEqual(400, refused.status_code)
+        self.assertEqual(200, saved.status_code)
 
     def test_partial_ai_sections_receive_missing_defaults(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

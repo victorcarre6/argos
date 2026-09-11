@@ -6,7 +6,7 @@ import { api, jsonRequest } from "../lib/api";
 import type { Config } from "../types";
 import { SourcesView } from "./SourcesView";
 
-type ConfigName = "sources" | "ai" | "telegram" | "prompt" | "sentences" | "views";
+type ConfigName = "sources" | "ai" | "telegram" | "prompt" | "profile" | "report_template" | "sentences" | "views";
 type ConfigFile = { name: ConfigName; label: string; content: string };
 
 const CONFIGS: Array<{ name: ConfigName; label: string }> = [
@@ -14,6 +14,8 @@ const CONFIGS: Array<{ name: ConfigName; label: string }> = [
   { name: "ai", label: "IA et RAG" },
   { name: "telegram", label: "Telegram" },
   { name: "prompt", label: "Prompts" },
+  { name: "profile", label: "Profil de recherche" },
+  { name: "report_template", label: "Template du rapport" },
   { name: "sentences", label: "Phrases Telegram" },
   { name: "views", label: "Vues Flux" },
 ];
@@ -116,8 +118,8 @@ export function ConfigView({
           <Card className="p-5">
             <SectionTitle>Configuration YAML</SectionTitle>
             <p className="text-sm text-muted-foreground">
-              Les fichiers sont validés comme YAML avant leur remplacement
-              atomique.
+              Les fichiers YAML et le template Markdown sont validés avant leur
+              remplacement atomique.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {CONFIGS.map((item) => (

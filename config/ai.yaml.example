@@ -12,7 +12,7 @@ assistant:
     final_k: 6
     query_model: ""
     session_message_limit: 12
-# Index Chroma partagé et retrieval utilisé pour générer le rapport.
+# Index Chroma dérivé ; le rapport est généré directement depuis SQLite.
 rag:
   chroma_path: /app/data/chroma
   index_limit: 2000

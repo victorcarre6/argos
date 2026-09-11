@@ -61,25 +61,26 @@ class ReportHistoryTest(unittest.TestCase):
         )
 
     def test_compose_adds_date_to_title(self) -> None:
-        result = _compose_node(
-            {
-                "drafts": [
-                    {
-                        "number": 1,
-                        "title": "Sujet",
-                        "overview": "Résumé",
-                        "content": "Texte",
-                    },
-                    {
-                        "number": 5,
-                        "title": "Autre",
-                        "overview": "Aucun autre signal.",
-                        "content": "Aucun autre signal.",
-                    },
-                ],
-                "signals": [{}],
-            }
-        )
+        with patch("rag.summary_agent.load_report_title", return_value="Synthèse IA"):
+            result = _compose_node(
+                {
+                    "drafts": [
+                        {
+                            "number": 1,
+                            "title": "Sujet",
+                            "overview": "Résumé",
+                            "content": "Texte",
+                        },
+                        {
+                            "number": 5,
+                            "title": "Autre",
+                            "overview": "Aucun autre signal.",
+                            "content": "Aucun autre signal.",
+                        },
+                    ],
+                    "signals": [{}],
+                }
+            )
 
         self.assertRegex(
             result["document"],
@@ -89,6 +90,28 @@ class ReportHistoryTest(unittest.TestCase):
         self.assertIn("5. Autre", result["menu"])
         self.assertIn("Réponds le numéro de la partie", result["menu"])
         self.assertTrue(result["menu"].endswith("télécharger le rapport complet."))
+
+    def test_compose_uses_the_configured_report_title(self) -> None:
+        state = {"signals": [], "drafts": []}
+        with patch("rag.summary_agent.load_report_title", return_value="Veille Argos"):
+            result = _compose_node(state)
+        self.assertTrue(result["document"].startswith("# Veille Argos — "))
+
+    def test_compose_follows_the_report_template(self) -> None:
+        template = self.summary_path.parent / "report_template.md"
+        template.write_text(
+            "Titre: {report_title}\nDate: {generated_at}\nISO: {generated_at_iso}\n"
+            "Total: {signal_count}\n{sections}\n",
+            encoding="utf-8",
+        )
+        state = {"signals": [{"id": "1"}], "drafts": []}
+        with (
+            patch("rag.summary_agent.REPORT_TEMPLATE_PATH", template),
+            patch("rag.summary_agent.load_report_title", return_value="Veille Argos"),
+        ):
+            result = _compose_node(state)
+        self.assertTrue(result["document"].startswith("Titre: Veille Argos\n"))
+        self.assertIn("Total: 1", result["document"])
 
     def test_closing_sentence_uses_random_index(self) -> None:
         sentences = self.summary_path.parent / "sentences.yaml"

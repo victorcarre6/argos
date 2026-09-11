@@ -16,26 +16,38 @@ retrieval:
     Catégories autorisées: {categories}
     Sources autorisées: {sources}
     Clés autorisées: {keys}
-    Priorités autorisées: 1. Les dates doivent être ISO-8601.
+    Priorités autorisées: 0, 1, 2, 3. Les dates doivent être ISO-8601.
 
     Question: {question}
 
 summary:
+  report_title: "Rapport de veille RSS"
+
   plan: |-
-    Regroupe ces nouveaux signaux P1 en un à quatre axes principaux. Chaque axe
+    Regroupe ces nouveaux signaux P0/P1 en un à quatre axes principaux. Chaque axe
     possède un titre court, une phrase très concise pour le sommaire Telegram et
     les identifiants des signaux associés. N'invente aucun fait. Un identifiant
-    ne doit apparaître qu'une fois. Laisse de côté les signaux secondaires : ils
-    seront placés automatiquement dans la partie 5 « Autre ».
+    ne doit apparaître qu'une fois.
+
+    Les releases de frameworks fournies ont déjà été filtrées de manière
+    déterministe : ne tente pas de les reclassifier. Tous les P0 doivent être
+    affectés à une partie. Les P1 secondaires seront placés automatiquement dans
+    la partie 5 « Autre ».
 
     Signaux:
     {signals}
 
+    Profil de recherche et axes préférés:
+    {profile}
+
   section: |-
     Rédige en français un rapport de synthèse de veille intitulé « {title} ».
-    Analyse chacun des nouveaux signaux P1, explique son importance et rapproche-le
+    Analyse chacun des nouveaux signaux P0/P1, explique son importance et rapproche-le
     des signaux antérieurs pertinents. N'invente aucun fait. Cite les références
-    avec [1], [2], etc. Regroupe les observations en paragraphes thématiques courts.
+    avec [1], [2], etc. Le backend ajoutera leur priorité exacte. Regroupe les
+    observations en paragraphes thématiques courts.
+    Les releases présentes ont déjà été retenues par le filtre déterministe ;
+    concentre l'analyse sur leur portée structurante.
     Retourne uniquement le corps Markdown du rapport, sans
     répéter son titre.
 

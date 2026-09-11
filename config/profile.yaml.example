@@ -1,0 +1,23 @@
+name: "Exemple de profil de veille"
+
+interests:
+  - name: "Nouveaux modèles et architectures"
+    weight: 5
+    tags: [modeles]
+    keywords: [model release, open weight, new architecture, multimodal model, mixture of experts, reasoning model]
+    description: "Nouveaux modèles, architectures, capacités, méthodes d'entraînement et d'inférence."
+
+  - name: "Sécurité IA"
+    weight: 5
+    tags: [securite]
+    keywords: [prompt injection, jailbreak, agent security, MCP security, supply chain, model poisoning, dependency confusion, secret leakage]
+    description: "Sécurité des prompts, agents, outils et protocoles, chaîne d'approvisionnement, modèles, dépendances et secrets."
+
+exclude:
+  tags: []
+  keywords: []
+
+report_guidance:
+  preferred_axes:
+    - "Nouveaux modèles et architectures"
+    - "Sécurité des prompts, agents et chaînes d'approvisionnement"

@@ -12,8 +12,7 @@ from pydantic import BaseModel, Field
 
 from feeds.database import connect
 from rag.models import chat_model
-from rag.prompts import load_prompt
-from rag.retrieve import retrieve
+from rag.prompts import load_prompt, load_report_title, validate_report_template
 from system.reports import (
     REPORT_TIMEZONE,
     latest_report_path,
@@ -25,7 +24,9 @@ from system.reports import (
 from system.settings import (
     SENTENCES_PATH,
     SUMMARY_PATH,
+    REPORT_TEMPLATE_PATH,
     load_ai_config,
+    load_profile_config,
     load_sources_config,
     load_yaml,
 )
@@ -64,39 +65,63 @@ def _progress(label: str, completed: int, total: int) -> None:
         callback("summary", label, completed, total)
 
 
-def _new_p1_signals() -> list[dict[str, Any]]:
+def _new_priority_signals() -> list[dict[str, Any]]:
     config = load_sources_config()
     top_n = max(1, int(load_ai_config()["summary"]["top_n"]))
-    p1_sources = [
-        source["name"]
+    sources_by_priority = {
+        priority: [
+            source["name"]
+            for category in config.get("categories", [])
+            for source in category.get("sources", [])
+            if source.get("enabled", True) is not False
+            and source.get("priorité") == priority
+        ]
+        for priority in (0, 1)
+    }
+    if not any(sources_by_priority.values()):
+        return []
+    priority_by_source = {
+        source["name"]: source.get("priorité")
         for category in config.get("categories", [])
         for source in category.get("sources", [])
-        if source.get("enabled", True) is not False and source.get("priorité") == 1
-    ]
-    if not p1_sources:
-        return []
+        if source.get("enabled", True) is not False and source.get("priorité") in {0, 1}
+    }
     latest_report = latest_report_path(SUMMARY_PATH)
     if latest_report:
         cutoff = report_updated_at(latest_report)
     else:
         max_age_days = max(1, int(config.get("collection", {}).get("max_age_days", 14)))
         cutoff = (datetime.now(timezone.utc) - timedelta(days=max_age_days)).isoformat()
-    placeholders = ",".join("?" for _ in p1_sources)
     with connect() as connection:
-        rows = connection.execute(
-            f"""SELECT id,title,summary,url,source,category,published_at,collected_at
-            FROM articles WHERE duplicate_of IS NULL AND view = 1
-            AND source IN ({placeholders})
-            AND COALESCE(first_seen_at,collected_at) > ?
-            ORDER BY COALESCE(published_at,collected_at) DESC LIMIT ?""",
-            (*p1_sources, cutoff, top_n),
-        ).fetchall()
-    return [dict(row) for row in rows]
+        selected = []
+        for priority in (0, 1):
+            sources = sources_by_priority[priority]
+            if not sources:
+                continue
+            placeholders = ",".join("?" for _ in sources)
+            limit = "" if priority == 0 else " LIMIT ?"
+            params: tuple[Any, ...] = (*sources, cutoff)
+            if priority == 1:
+                params = (*params, top_n)
+            rows = connection.execute(
+                f"""SELECT id,title,summary,url,source,category,published_at,
+                collected_at,score FROM articles WHERE duplicate_of IS NULL
+                AND view = 1 AND source IN ({placeholders})
+                AND (release_importance IS NULL OR release_importance IN ('major','important'))
+                AND COALESCE(first_seen_at,collected_at) > ?
+                ORDER BY score DESC, COALESCE(published_at,collected_at) DESC{limit}""",
+                params,
+            ).fetchall()
+            selected.extend(
+                {**dict(row), "priorité": priority_by_source[row["source"]]}
+                for row in rows
+            )
+    return selected
 
 
 def _select_node(_state: SummaryState) -> SummaryState:
-    signals = _new_p1_signals()
-    _progress(f"Sélection des signaux P1 : {len(signals)} trouvé(s)", 1, 8)
+    signals = _new_priority_signals()
+    _progress(f"Sélection des signaux P0/P1 : {len(signals)} trouvé(s)", 1, 8)
     return {"signals": signals}
 
 
@@ -169,7 +194,10 @@ def _plan_node(state: SummaryState) -> SummaryState:
         for signal in signals
     ]
     instruction = load_prompt(
-        "summary", "plan", signals=json.dumps(catalog, ensure_ascii=False)
+        "summary",
+        "plan",
+        signals=json.dumps(catalog, ensure_ascii=False),
+        profile=json.dumps(load_profile_config(), ensure_ascii=False),
     )
     planner = chat_model().with_structured_output(SummaryPlan, method="json_schema")
     _progress("Planification des thèmes par ollama-host", 1, 8)
@@ -186,38 +214,44 @@ def _plan_node(state: SummaryState) -> SummaryState:
     return {"sections": sections, "planning_mode": mode}
 
 
-def _source_block(
-    new_signals: list[dict[str, Any]], related: list[dict[str, Any]]
-) -> str:
+def _source_block(new_signals: list[dict[str, Any]]) -> str:
     return "\n\n".join(
-        f"[{index}] [{label}] {item['title']}\n"
+        f"[{index}] [P{item['priorité']}] {item['title']}\n"
         f"Source: {item['source']} · {item['url']}\n"
         f"{str(item.get('summary') or '')[:1600]}"
-        for index, (label, item) in enumerate(
-            [
-                *(("NOUVEAU", item) for item in new_signals),
-                *(("CONTEXTE", item) for item in related),
-            ],
-            start=1,
-        )
+        for index, item in enumerate(new_signals, start=1)
     )
 
 
-def _references_markdown(
-    new_signals: list[dict[str, Any]], related: list[dict[str, Any]]
-) -> str:
+def _publication_date(item: dict[str, Any]) -> str:
+    value = str(item.get("published_at") or "")
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).strftime("%d/%m/%Y")
+    except ValueError:
+        return "date inconnue"
+
+
+def _references_markdown(new_signals: list[dict[str, Any]]) -> str:
     lines = []
-    for index, (label, item) in enumerate(
-        [
-            *(("nouveau P1", item) for item in new_signals),
-            *(("contexte", item) for item in related),
-        ],
-        start=1,
-    ):
+    for index, item in enumerate(new_signals, start=1):
         lines.append(
-            f"[{index}] [{item['title']}]({item['url']}) — {item['source']} ({label})"
+            f"[{index} – P{item['priorité']}] [{item['title']}]({item['url']}) "
+            f"— {item['source']} ({_publication_date(item)})"
         )
     return "### Sources\n\n" + "\n\n".join(lines)
+
+
+def _annotate_citations(text: str, signals: list[dict[str, Any]]) -> str:
+    priorities = {
+        index: item["priorité"] for index, item in enumerate(signals, start=1)
+    }
+
+    def replace(match: re.Match[str]) -> str:
+        index = int(match.group(1))
+        priority = priorities.get(index)
+        return f"[{index} – P{priority}]" if priority is not None else match.group(0)
+
+    return re.sub(r"\[(\d+)]", replace, text)
 
 
 def _draft_node(state: SummaryState) -> SummaryState:
@@ -233,19 +267,15 @@ def _draft_node(state: SummaryState) -> SummaryState:
                 index + 2,
                 len(state["sections"]) + 4,
             )
-            query = f"{section['title']}: " + "; ".join(
-                signal["title"] for signal in new_signals
-            )
-            new_ids = set(section["signal_ids"])
-            related = [item for item in retrieve(query) if item["id"] not in new_ids]
             instruction = load_prompt(
                 "summary",
                 "section",
                 title=section["title"],
-                references=_source_block(new_signals, related),
+                references=_source_block(new_signals),
             )
             response = chat_model().invoke(instruction)
-            content = f"{str(response.content).strip()}\n\n{_references_markdown(new_signals, related)}"
+            analysis = _annotate_citations(str(response.content).strip(), new_signals)
+            content = f"{analysis}\n\n{_references_markdown(new_signals)}"
         drafts.append({**section, "content": content})
     return {"drafts": drafts}
 
@@ -272,13 +302,24 @@ def _closing_sentence() -> str:
 
 def _compose_node(state: SummaryState) -> SummaryState:
     generated_at = datetime.now(REPORT_TIMEZONE)
+    report_title = load_report_title()
     sections = "\n\n".join(
         f"## {draft['number']}. {draft['title']}\n\n{draft['content'].strip()}"
         for draft in state["drafts"]
     )
+    template = REPORT_TEMPLATE_PATH.read_text(encoding="utf-8")
+    errors = validate_report_template(template)
+    if errors:
+        raise ValueError(errors[0])
     document = (
-        f"# Synthèse IA — {generated_at.strftime('%d/%m/%Y %H:%M %Z')}\n\n"
-        f"> Générée le {generated_at.isoformat()} à partir de {len(state['signals'])} nouveaux signaux P1.\n\n{sections}\n"
+        template.format(
+            report_title=report_title,
+            generated_at=generated_at.strftime("%d/%m/%Y %H:%M %Z"),
+            generated_at_iso=generated_at.isoformat(),
+            signal_count=len(state["signals"]),
+            sections=sections,
+        ).rstrip()
+        + "\n"
     )
     menu_lines = []
     for draft in state["drafts"]:

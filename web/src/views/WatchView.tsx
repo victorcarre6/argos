@@ -233,7 +233,7 @@ export function WatchView({
             ariaLabel="Filtrer par catégorie"
           />
           <TagFilter
-            options={["1", "2", "3"]}
+            options={["0", "1", "2", "3"]}
             selected={priorities.map(String)}
             onAdd={(value) => setPriorities((current) => current.includes(Number(value) as Priority) ? current : [...current, Number(value) as Priority])}
             onRemove={(value) => setPriorities((current) => current.filter((item) => item !== Number(value)))}

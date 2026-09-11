@@ -22,12 +22,14 @@ const SOURCE_KEYS = [
 ];
 
 const PRIORITY_BADGE: Record<Priority, string> = {
+  0: "bg-fuchsia-500/15 text-fuchsia-600",
   1: "bg-red-500/15 text-red-600",
   2: "bg-emerald-500/15 text-emerald-600",
   3: "bg-muted text-muted-foreground",
 };
 
 const PRIORITY_BORDER: Record<Priority, string> = {
+  0: "border-fuchsia-400/60",
   1: "border-red-400/50",
   2: "border-emerald-400/40",
   3: "border-border",
@@ -98,6 +100,7 @@ function SourceEditor({
             }
             className="mt-1 h-9 w-full rounded-md border border-border bg-background px-2 text-sm"
           >
+            <option value={0}>P0</option>
             <option value={1}>P1</option>
             <option value={2}>P2</option>
             <option value={3}>P3</option>
@@ -167,7 +170,7 @@ function CategorySummary({ category }: { category: Category }) {
         </span>
       </span>
       <span className="hidden flex-wrap items-center gap-2 sm:flex">
-        {([1, 2, 3] as Priority[]).map((priority) => (
+        {([0, 1, 2, 3] as Priority[]).map((priority) => (
           <span key={priority} className="inline-flex items-center gap-1">
             <PriorityLabel priority={priority} />
             <span className="text-xs text-muted-foreground">

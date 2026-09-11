@@ -5,7 +5,7 @@ export type Tab =
   | "health"
   | "assistant"
   | "config";
-export type Priority = 1 | 2 | 3;
+export type Priority = 0 | 1 | 2 | 3;
 
 export type Source = {
   name: string;
@@ -45,6 +45,15 @@ export type Article = {
   priorité: Priority;
   view: boolean;
   candidate: "good" | "bad" | null;
+  release_importance?:
+    | "major"
+    | "important"
+    | "minor"
+    | "patch"
+    | "prerelease"
+    | "unknown"
+    | null;
+  release_reason?: string | null;
   feedback_created_at?: string;
   feedback_updated_at?: string;
 };
@@ -67,6 +76,7 @@ export type Stats = {
   collected_sources: number;
   new_signals: number | null;
   priority_one_recent: number;
+  priority_zero_recent: number;
   last_collection: string | null;
   last_collection_sources: number | null;
   last_collection_failed_sources: number | null;
@@ -167,6 +177,7 @@ export type AppHealth = {
   uptime_seconds: number;
   storage_bytes: number;
   signals_total: number;
+  signals_p0: number;
   signals_p1: number;
   sources_healthy: number;
   sources_failing: number;

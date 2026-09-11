@@ -94,26 +94,32 @@ def download_summary() -> Any:
 @blueprint.get("/api/health/app")
 def app_health() -> Any:
     config = load_sources_config()
-    p1_sources = [
-        source["name"]
-        for category in config.get("categories", [])
-        for source in category.get("sources", [])
-        if source.get("priorité") == 1
-    ]
+    priority_sources = {
+        priority: [
+            source["name"]
+            for category in config.get("categories", [])
+            for source in category.get("sources", [])
+            if source.get("enabled", True) is not False
+            and source.get("priorité") == priority
+        ]
+        for priority in (0, 1)
+    }
     with connect() as connection:
         signals_total = connection.execute(
             "SELECT COUNT(*) FROM articles WHERE duplicate_of IS NULL"
         ).fetchone()[0]
-        placeholders = ",".join("?" for _ in p1_sources)
-        signals_p1 = (
-            connection.execute(
-                f"""SELECT COUNT(*) FROM articles
-                WHERE duplicate_of IS NULL AND source IN ({placeholders})""",
-                p1_sources,
-            ).fetchone()[0]
-            if p1_sources
-            else 0
-        )
+        signals_by_priority = {}
+        for priority, sources in priority_sources.items():
+            placeholders = ",".join("?" for _ in sources)
+            signals_by_priority[priority] = (
+                connection.execute(
+                    f"""SELECT COUNT(*) FROM articles
+                    WHERE duplicate_of IS NULL AND source IN ({placeholders})""",
+                    sources,
+                ).fetchone()[0]
+                if sources
+                else 0
+            )
         failing = connection.execute(
             "SELECT COUNT(*) FROM source_health WHERE last_error IS NOT NULL"
         ).fetchone()[0]
@@ -124,7 +130,8 @@ def app_health() -> Any:
         uptime_seconds=int((datetime.now(timezone.utc) - STARTED_AT).total_seconds()),
         storage_bytes=_storage_bytes(),
         signals_total=signals_total,
-        signals_p1=signals_p1,
+        signals_p0=signals_by_priority[0],
+        signals_p1=signals_by_priority[1],
         sources_healthy=healthy,
         sources_failing=failing,
         assistant=assistant_status(),

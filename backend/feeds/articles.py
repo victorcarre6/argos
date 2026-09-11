@@ -10,6 +10,9 @@ from feeds.database import connect
 from system.settings import load_sources_config, utcnow
 
 blueprint = Blueprint("articles", __name__)
+VISIBLE_RELEASES = (
+    "(release_importance IS NULL OR release_importance IN ('major','important'))"
+)
 
 
 def _source_metadata() -> dict[str, dict[str, Any]]:
@@ -54,7 +57,7 @@ def articles() -> Any:
     category = request.args.get("category")
     search = request.args.get("search", "").strip()
     include_duplicates = request.args.get("duplicates") == "true"
-    clauses = ["view = 1"]
+    clauses = ["view = 1", VISIBLE_RELEASES]
     if not include_duplicates:
         clauses.append("duplicate_of IS NULL")
     params: list[Any] = []
@@ -116,6 +119,48 @@ def favorite_articles() -> Any:
         key=lambda article: str(article.get("collected_at") or ""), reverse=True
     )
     return jsonify(articles=favorites[:limit], total=len(favorites))
+
+
+@blueprint.get("/api/articles/p0")
+def priority_zero_articles() -> Any:
+    limit = min(max(request.args.get("limit", 30, type=int), 1), 30)
+    p0_sources = {
+        source["name"]
+        for category in load_sources_config().get("categories", [])
+        for source in category.get("sources", [])
+        if source.get("enabled", True) is not False and source.get("priorité") == 0
+    }
+    if not p0_sources:
+        return jsonify(articles=[], total=0)
+    placeholders = ",".join("?" for _ in p0_sources)
+    with connect() as connection:
+        total = connection.execute(
+            f"""SELECT COUNT(*) FROM articles WHERE duplicate_of IS NULL
+            AND view = 1 AND {VISIBLE_RELEASES} AND source IN ({placeholders})""",
+            tuple(p0_sources),
+        ).fetchone()[0]
+        rows = connection.execute(
+            f"""SELECT articles.*,
+            (SELECT candidate FROM signal_feedback
+             WHERE article_id=articles.id) AS candidate
+            FROM articles WHERE duplicate_of IS NULL AND view = 1
+            AND {VISIBLE_RELEASES} AND source IN ({placeholders})
+            ORDER BY COALESCE(published_at,collected_at) DESC LIMIT ?""",
+            (*p0_sources, limit),
+        ).fetchall()
+    metadata = _source_metadata()
+    return jsonify(
+        total=total,
+        articles=[
+            {
+                **dict(row),
+                "tags": [tag for tag in row["tags"].split(",") if tag],
+                "view": bool(row["view"]),
+                **metadata.get(row["source"], {"keys": [], "priorité": 3}),
+            }
+            for row in rows
+        ],
+    )
 
 
 @blueprint.get("/api/articles/feedback")
@@ -180,12 +225,18 @@ def stats() -> Any:
         for category in config.get("categories", [])
         for source in category.get("sources", [])
     )
-    p1_sources = [
-        source["name"]
-        for category in config.get("categories", [])
-        for source in category.get("sources", [])
-        if source.get("enabled", True) is not False and source.get("priorité") == 1
-    ]
+    priority_sources = {
+        priority: [
+            source["name"]
+            for category in config.get("categories", [])
+            for source in category.get("sources", [])
+            if source.get("enabled", True) is not False
+            and source.get("priorité") == priority
+        ]
+        for priority in (0, 1)
+    }
+    p1_sources = priority_sources[1]
+    p0_sources = priority_sources[0]
     max_age_days = max(1, int(config.get("collection", {}).get("max_age_days", 14)))
     cutoff = (datetime.now(timezone.utc) - timedelta(days=max_age_days)).isoformat()
     with connect() as connection:
@@ -210,6 +261,18 @@ def stats() -> Any:
             if p1_sources
             else 0
         )
+        p0_placeholders = ",".join("?" for _ in p0_sources)
+        priority_zero_recent = (
+            connection.execute(
+                f"""SELECT COUNT(*) FROM articles WHERE duplicate_of IS NULL
+                AND view = 1
+                AND source IN ({p0_placeholders})
+                AND COALESCE(published_at,collected_at) >= ?""",
+                (*p0_sources, cutoff),
+            ).fetchone()[0]
+            if p0_sources
+            else 0
+        )
         last_run = connection.execute(
             """SELECT finished_at,result_json FROM collection_runs
             WHERE finished_at IS NOT NULL ORDER BY id DESC LIMIT 1"""
@@ -227,6 +290,7 @@ def stats() -> Any:
         collected_sources=collected_sources,
         new_signals=last_result.get("new"),
         priority_one_recent=priority_one_recent,
+        priority_zero_recent=priority_zero_recent,
         last_collection=last_run["finished_at"] if last_run else latest,
         last_collection_sources=last_sources,
         last_collection_failed_sources=last_failed,

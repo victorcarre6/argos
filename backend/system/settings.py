@@ -12,6 +12,12 @@ CONFIG_PATH = Path(os.environ.get("SOURCES_CONFIG", ROOT / "config/sources.yml")
 AI_CONFIG_PATH = Path(os.environ.get("AI_CONFIG", ROOT / "config/ai.yaml"))
 TELEGRAM_PATH = Path(os.environ.get("TELEGRAM_CONFIG", ROOT / "config/telegram.yaml"))
 PROMPT_CONFIG_PATH = Path(os.environ.get("PROMPT_CONFIG", ROOT / "config/prompt.yaml"))
+PROFILE_CONFIG_PATH = Path(
+    os.environ.get("PROFILE_CONFIG", ROOT / "config/profile.yaml")
+)
+REPORT_TEMPLATE_PATH = Path(
+    os.environ.get("REPORT_TEMPLATE_CONFIG", ROOT / "config/report_template.md")
+)
 SENTENCES_PATH = Path(
     os.environ.get("SENTENCES_CONFIG", ROOT / "config/sentences.yaml")
 )
@@ -59,6 +65,10 @@ def load_sources_config() -> dict[str, Any]:
     data.setdefault("storage", {"retention_days": 60})
     data.setdefault("collection", {"max_age_days": 14})
     return data
+
+
+def load_profile_config() -> dict[str, Any]:
+    return load_yaml(PROFILE_CONFIG_PATH)
 
 
 def _section_with_defaults(

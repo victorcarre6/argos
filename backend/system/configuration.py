@@ -11,12 +11,14 @@ from flask import Blueprint, jsonify, request
 
 from feeds.database import connect
 from feeds.collection import _source_tags
-from rag.prompts import validate_prompt_config
+from rag.prompts import validate_prompt_config, validate_report_template
 from system.settings import (
     AI_CONFIG_PATH,
     CONFIG_PATH,
     DATABASE_PATH,
     PROMPT_CONFIG_PATH,
+    PROFILE_CONFIG_PATH,
+    REPORT_TEMPLATE_PATH,
     SENTENCES_PATH,
     SOURCE_KEYS,
     TELEGRAM_PATH,
@@ -34,11 +36,58 @@ CONFIG_FILES = {
     "ai": AI_CONFIG_PATH,
     "telegram": TELEGRAM_PATH,
     "prompt": PROMPT_CONFIG_PATH,
+    "profile": PROFILE_CONFIG_PATH,
+    "report_template": REPORT_TEMPLATE_PATH,
     "sentences": SENTENCES_PATH,
     "views": VIEWS_PATH,
 }
 
 VIEW_SORTS = {"published", "collected", "score"}
+
+
+def validate_profile(data: Any) -> list[str]:
+    if not isinstance(data, dict):
+        return ["La racine du profil doit être un objet"]
+    errors = []
+    if not str(data.get("name", "")).strip():
+        errors.append("name est requis")
+    interests = data.get("interests")
+    if not isinstance(interests, list):
+        errors.append("interests doit être une liste")
+    else:
+        for index, interest in enumerate(interests):
+            path = f"interests[{index}]"
+            if not isinstance(interest, dict):
+                errors.append(f"{path} doit être un objet")
+                continue
+            if not str(interest.get("name", "")).strip():
+                errors.append(f"{path}.name est requis")
+            if interest.get("weight") not in {1, 2, 3, 4, 5}:
+                errors.append(f"{path}.weight doit valoir de 1 à 5")
+            for field in ("tags", "keywords"):
+                values = interest.get(field)
+                if not isinstance(values, list) or not all(
+                    isinstance(value, str) and value.strip() for value in values
+                ):
+                    errors.append(f"{path}.{field} doit être une liste de chaînes")
+            if not isinstance(interest.get("description", ""), str):
+                errors.append(f"{path}.description doit être une chaîne")
+    excluded = data.get("exclude")
+    if not isinstance(excluded, dict):
+        errors.append("exclude doit être un objet")
+    else:
+        for field in ("tags", "keywords"):
+            values = excluded.get(field)
+            if not isinstance(values, list) or not all(
+                isinstance(value, str) and value.strip() for value in values
+            ):
+                errors.append(f"exclude.{field} doit être une liste de chaînes")
+    axes = data.get("report_guidance", {}).get("preferred_axes")
+    if not isinstance(axes, list) or not all(
+        isinstance(axis, str) and axis.strip() for axis in axes
+    ):
+        errors.append("report_guidance.preferred_axes doit être une liste de chaînes")
+    return errors
 
 
 def validate_views(data: Any) -> list[str]:
@@ -66,7 +115,7 @@ def validate_views(data: Any) -> list[str]:
             view.get("compact"), bool
         ):
             return [f"views[{index}] doit définir favorites_only et compact"]
-        if any(priority not in {1, 2, 3} for priority in view["priorities"]):
+        if any(priority not in {0, 1, 2, 3} for priority in view["priorities"]):
             return [f"views[{index}].priorities est invalide"]
     return []
 
@@ -133,8 +182,8 @@ def validate(data: Any) -> list[str]:
                 errors.append(
                     f"{path}.keys doit contenir uniquement les clés autorisées"
                 )
-            if source.get("priorité") not in {1, 2, 3}:
-                errors.append(f"{path}.priorité doit valoir 1, 2 ou 3")
+            if source.get("priorité") not in {0, 1, 2, 3}:
+                errors.append(f"{path}.priorité doit valoir 0, 1, 2 ou 3")
             source_tags = _source_tags(source)
             if not source_tags:
                 errors.append(f"{path} doit hériter d'au moins un tag")
@@ -181,7 +230,15 @@ def save_config_file(name: str) -> Any:
         return jsonify(error="Configuration inconnue"), 404
     content = (request.get_json(silent=True) or {}).get("content")
     if not isinstance(content, str):
-        return jsonify(error="Contenu YAML manquant"), 400
+        return jsonify(error="Contenu manquant"), 400
+    if name == "report_template":
+        errors = validate_report_template(content)
+        if errors:
+            return jsonify(error="Template invalide", details=errors), 400
+        temporary = path.with_suffix(path.suffix + ".tmp")
+        temporary.write_text(content.rstrip() + "\n", encoding="utf-8")
+        temporary.replace(path)
+        return jsonify(status="saved")
     try:
         parsed = yaml.safe_load(content) or {}
     except yaml.YAMLError as exc:
@@ -196,6 +253,10 @@ def save_config_file(name: str) -> Any:
         errors = validate_prompt_config(parsed)
         if errors:
             return jsonify(error="Prompts invalides", details=errors), 400
+    if name == "profile":
+        errors = validate_profile(parsed)
+        if errors:
+            return jsonify(error="Profil invalide", details=errors), 400
     if name == "sentences":
         errors = validate_sentences(parsed)
         if errors:

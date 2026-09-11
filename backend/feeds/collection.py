@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import logging
 import math
 import re
 import sqlite3
@@ -18,14 +19,17 @@ import feedparser
 import requests
 
 from feeds.database import connect
+from feeds.releases import release_classification
 from system.settings import (
     MAX_ITEMS,
+    load_profile_config,
     load_sources_config,
     utcnow,
 )
 from system.state import collection_state, state_lock
 
 ProgressCallback = Callable[[str, str, int, int], None]
+logger = logging.getLogger("collect")
 SOURCE_KEY_TAGS = {
     "recherche": "recherche",
     "LLM": "llm",
@@ -120,6 +124,7 @@ def _score(
     max_age_days: int,
     now: datetime | None = None,
     forced_tags: list[str] | None = None,
+    profile: dict[str, Any] | None = None,
 ) -> tuple[int, list[str]]:
     text = f"{title} {summary}".casefold()
     tags = [
@@ -133,8 +138,29 @@ def _score(
     for tag in forced_tags or []:
         if tag in taxonomy and tag not in tags:
             tags.append(tag)
-    relevance = min(60, 10 + len(tags) * 10)
-    priority_points = {1: 25, 2: 12, 3: 0}.get(priority, 0)
+    profile_bonus = 0
+    for interest in (profile or {}).get("interests", []):
+        interest_tags = set(interest.get("tags", []))
+        keywords = [str(value).casefold() for value in interest.get("keywords", [])]
+        if interest_tags.intersection(tags) or any(
+            keyword in text for keyword in keywords
+        ):
+            profile_bonus += int(interest.get("weight", 0)) * 2
+    excluded = (profile or {}).get("exclude", {})
+    excluded_tags = set(excluded.get("tags", []))
+    excluded_keywords = [
+        str(value).casefold() for value in excluded.get("keywords", [])
+    ]
+    exclusion_penalty = (
+        30
+        if excluded_tags.intersection(tags)
+        or any(keyword in text for keyword in excluded_keywords)
+        else 0
+    )
+    relevance = max(
+        0, min(60, 10 + len(tags) * 10 + min(20, profile_bonus) - exclusion_penalty)
+    )
+    priority_points = {0: 35, 1: 25, 2: 12, 3: 0}.get(priority, 0)
     reference = published_at or collected_at
     freshness = 0
     try:
@@ -158,10 +184,13 @@ def _source_tags(source: dict[str, Any]) -> list[str]:
         tag = SOURCE_KEY_TAGS.get(key)
         if tag and tag not in tags:
             tags.append(tag)
-    if (
+    is_release_feed = bool(
         re.search(r"\breleases\b", str(source.get("name", "")), re.I)
-        and "releases" not in tags
-    ):
+        or re.search(
+            r"/releases(?:\.atom)?(?:[?#]|$)", str(source.get("url", "")), re.I
+        )
+    )
+    if is_release_feed and "releases" not in tags:
         tags.append("releases")
     return tags
 
@@ -172,6 +201,7 @@ def fetch_source(
     force: bool = False,
     max_age_days: int | None = None,
     taxonomy: dict[str, list[str]] | None = None,
+    profile: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     name = str(source.get("name", "source"))
     url = str(source.get("url", ""))
@@ -236,6 +266,10 @@ def fetch_source(
                 now,
                 max_age_days,
                 forced_tags=_source_tags(source),
+                profile=profile,
+            )
+            release_importance, release_reason = release_classification(
+                title, summary, tags
             )
             articles.append(
                 {
@@ -251,6 +285,8 @@ def fetch_source(
                     "first_seen_at": now,
                     "score": score,
                     "tags": tags,
+                    "release_importance": release_importance,
+                    "release_reason": release_reason,
                     "content_fingerprint": hashlib.sha256(
                         f"{title.lower()}|{summary.lower()}".encode()
                     ).hexdigest(),
@@ -336,16 +372,19 @@ def _persist_articles(items: list[dict[str, Any]]) -> dict[str, Any]:
             connection.execute(
                 """INSERT INTO articles (
                     id,title,url,normalized_url,source,category,summary,published_at,
-                    collected_at,first_seen_at,score,tags,content_fingerprint,duplicate_of
+                    collected_at,first_seen_at,score,tags,content_fingerprint,duplicate_of,
+                    release_importance,release_reason
                 ) VALUES (
                     :id,:title,:url,:normalized_url,:source,:category,:summary,
                     :published_at,:collected_at,:first_seen_at,:score,:tags,
-                    :content_fingerprint,:duplicate_of
+                    :content_fingerprint,:duplicate_of,:release_importance,:release_reason
                 ) ON CONFLICT(id) DO UPDATE SET
                     collected_at=excluded.collected_at, summary=excluded.summary,
                     published_at=excluded.published_at, score=excluded.score,
                     tags=excluded.tags, content_fingerprint=excluded.content_fingerprint,
-                    duplicate_of=excluded.duplicate_of""",
+                    duplicate_of=excluded.duplicate_of,
+                    release_importance=excluded.release_importance,
+                    release_reason=excluded.release_reason""",
                 {**item, "tags": ",".join(item["tags"])},
             )
     return {
@@ -370,6 +409,7 @@ def _prune_articles(config: dict[str, Any]) -> int:
 def _refresh_scores(config: dict[str, Any], now: datetime | None = None) -> int:
     max_age_days = max(1, int(config.get("collection", {}).get("max_age_days", 14)))
     taxonomy = config.get("tags", {})
+    profile = load_profile_config()
     sources = {
         source["name"]: {
             "category": category["name"],
@@ -400,10 +440,25 @@ def _refresh_scores(config: dict[str, Any], now: datetime | None = None) -> int:
                 max_age_days,
                 now,
                 metadata.get("tags", []),
+                profile,
             )
-            updates.append((score, ",".join(tags), metadata["category"], row["id"]))
+            release_importance, release_reason = release_classification(
+                row["title"], row["summary"] or "", tags
+            )
+            updates.append(
+                (
+                    score,
+                    ",".join(tags),
+                    metadata["category"],
+                    release_importance,
+                    release_reason,
+                    row["id"],
+                )
+            )
         connection.executemany(
-            "UPDATE articles SET score=?,tags=?,category=? WHERE id=?", updates
+            """UPDATE articles SET score=?,tags=?,category=?,release_importance=?,
+            release_reason=? WHERE id=?""",
+            updates,
         )
     return len(updates)
 
@@ -451,14 +506,16 @@ def _refresh_ai_outputs(
     try:
         index_result = sync_index(progress=progress)
     except Exception as exc:
+        logger.warning("Index RAG en échec : %s", exc)
         errors.append(f"Index RAG: {exc}")
-        return index_status(), None, None
+        index_result = index_status()
 
     try:
         from rag.summary_agent import generate_summary
 
         summary_result = generate_summary(progress=progress)
     except Exception as exc:
+        logger.warning("Synthèse en échec : %s", exc)
         errors.append(f"AI Summary: {exc}")
         return index_result, None, None
 
@@ -467,6 +524,7 @@ def _refresh_ai_outputs(
 
         return index_result, summary_result, send_summary_if_pending(progress=progress)
     except Exception as exc:
+        logger.warning("Livraison Telegram en échec : %s", exc)
         errors.append(f"Telegram: {exc}")
         return index_result, summary_result, None
 
@@ -493,6 +551,7 @@ def collect(trigger: str = "manual") -> None:
         config = load_sources_config()
         max_age_days = max(1, int(config.get("collection", {}).get("max_age_days", 14)))
         taxonomy = config.get("tags", {})
+        profile = load_profile_config()
         tasks = [
             (category, source)
             for category in config["categories"]
@@ -501,6 +560,7 @@ def collect(trigger: str = "manual") -> None:
         ]
         articles = []
         errors = []
+        logger.info("Collecte %s démarrée : %d sources", trigger, len(tasks))
         with state_lock:
             collection_state["progress"] = {
                 "stage": "fetch",
@@ -513,7 +573,13 @@ def collect(trigger: str = "manual") -> None:
         with ThreadPoolExecutor(max_workers=min(6, max(1, len(tasks)))) as executor:
             futures = {
                 executor.submit(
-                    fetch_source, category, source, False, max_age_days, taxonomy
+                    fetch_source,
+                    category,
+                    source,
+                    False,
+                    max_age_days,
+                    taxonomy,
+                    profile,
                 ): source.get("name", "source")
                 for category, source in tasks
             }
@@ -522,6 +588,11 @@ def collect(trigger: str = "manual") -> None:
                 save_source_health(result["health"])
                 articles.extend(result["articles"])
                 if result["health"]["last_error"]:
+                    logger.warning(
+                        "Source %s en échec : %s",
+                        futures[future],
+                        result["health"]["last_error"],
+                    )
                     errors.append(
                         f"{futures[future]}: {result['health']['last_error']}"
                     )
@@ -559,8 +630,16 @@ def collect(trigger: str = "manual") -> None:
         }
         with state_lock:
             collection_state.update(running=False, finished_at=utcnow(), result=result)
+        logger.info(
+            "Collecte terminée : %d nouveaux, %d doublons, %d purgés, %d sources en échec",
+            stored["new"],
+            stored["duplicates"],
+            pruned,
+            result["failed_sources"],
+        )
         _finish_run(run_id, "completed_with_errors" if errors else "completed", result)
     except Exception as exc:
         with state_lock:
             collection_state.update(running=False, finished_at=utcnow(), error=str(exc))
+        logger.error("Collecte interrompue : %s", exc)
         _finish_run(run_id, "failed", error=str(exc))

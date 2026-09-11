@@ -45,12 +45,48 @@ class RagMetadataTest(unittest.TestCase):
         old = (now - timedelta(days=14)).isoformat()
         taxonomy = {"Agents": ["agent", "agentic"], "RAG": ["RAG"]}
         p1, tags = _score("Agent RAG", "", taxonomy, 1, recent, recent, 14, now)
+        p0, _ = _score("Agent RAG", "", taxonomy, 0, recent, recent, 14, now)
         p3, _ = _score("Agent RAG", "", taxonomy, 3, recent, recent, 14, now)
         stale, _ = _score("Agent RAG", "", taxonomy, 1, old, old, 14, now)
         self.assertEqual(["Agents", "RAG"], tags)
         self.assertEqual(70, p1)
+        self.assertEqual(80, p0)
         self.assertEqual(45, p3)
         self.assertEqual(59, stale)
+
+    def test_profile_interests_and_exclusions_adjust_relevance(self) -> None:
+        now = datetime(2026, 8, 11, tzinfo=timezone.utc)
+        taxonomy = {"Agents": ["agent"]}
+        profile = {
+            "interests": [
+                {"weight": 5, "tags": ["Agents"], "keywords": []},
+            ],
+            "exclude": {"tags": [], "keywords": ["commercial"]},
+        }
+        interested, _ = _score(
+            "Agent framework",
+            "",
+            taxonomy,
+            3,
+            now.isoformat(),
+            now.isoformat(),
+            14,
+            now,
+            profile=profile,
+        )
+        excluded, _ = _score(
+            "Agent commercial",
+            "",
+            taxonomy,
+            3,
+            now.isoformat(),
+            now.isoformat(),
+            14,
+            now,
+            profile=profile,
+        )
+        self.assertEqual(45, interested)
+        self.assertEqual(15, excluded)
 
     def test_tag_aliases_are_normalized_and_respect_word_boundaries(self) -> None:
         now = datetime(2026, 8, 11, tzinfo=timezone.utc)
@@ -91,6 +127,16 @@ class RagMetadataTest(unittest.TestCase):
         self.assertEqual(
             ["agents"],
             _source_tags({"name": "LangChain Blog", "keys": ["IA Agentique"]}),
+        )
+        self.assertEqual(
+            ["agents", "releases"],
+            _source_tags(
+                {
+                    "name": "Framework Blog",
+                    "url": "https://github.com/example/framework/releases.atom",
+                    "keys": ["IA Agentique"],
+                }
+            ),
         )
         score, tags = _score(
             "v1.2.0",

@@ -55,12 +55,13 @@ class BackendStructureTest(unittest.TestCase):
         self.assertNotIn("chat_id", payload)
         self.assertIn("storage_bytes", health)
         self.assertIn("signals_total", health)
+        self.assertIn("signals_p0", health)
         self.assertIn("signals_p1", health)
 
     def test_automation_status_is_read_from_the_systemd_timer(self) -> None:
         timer_path = Path(temporary_directory.name) / "argos-collect.timer"
         timer_path.write_text(
-            "[Timer]\nOnCalendar=*-*-* 09,13:30:00\nPersistent=true\n",
+            "[Timer]\nOnCalendar=*-*-* 09:15:00\nPersistent=true\n",
             encoding="utf-8",
         )
         original = health_module.TIMER_PATH
@@ -69,7 +70,8 @@ class BackendStructureTest(unittest.TestCase):
             payload = health_module.automation_status()
         finally:
             health_module.TIMER_PATH = original
-        self.assertEqual(["09:30", "13:30"], payload["times"])
+        self.assertEqual("*-*-* 09:15:00", payload["calendar"])
+        self.assertEqual(["09:15"], payload["times"])
         self.assertTrue(payload["persistent"])
 
     def test_summary_reads_the_fixed_markdown_file(self) -> None:
@@ -124,6 +126,7 @@ class BackendStructureTest(unittest.TestCase):
         self.assertIn("collected_sources", payload)
         self.assertIn("new_signals", payload)
         self.assertIn("priority_one_recent", payload)
+        self.assertIn("priority_zero_recent", payload)
         self.assertIn("last_collection_successful_sources", payload)
 
     def test_initialize_backfills_historical_first_seen_dates(self) -> None:
@@ -138,6 +141,22 @@ class BackendStructureTest(unittest.TestCase):
                 "SELECT first_seen_at FROM articles WHERE id='historical'"
             ).fetchone()[0]
         self.assertEqual("2026-08-10T08:00:00+00:00", first_seen)
+
+    def test_initialize_classifies_historical_release_articles(self) -> None:
+        with connect() as connection:
+            connection.execute("""INSERT OR REPLACE INTO articles
+                (id,title,url,source,category,summary,collected_at,score,tags)
+                VALUES ('historical-release','Framework v3.0.0',
+                'https://release.example','Releases','Test','Stable',
+                '2026-08-10T08:00:00+00:00',1,'releases')""")
+        initialize()
+        with connect() as connection:
+            row = connection.execute(
+                """SELECT release_importance,release_reason FROM articles
+                WHERE id='historical-release'"""
+            ).fetchone()
+        self.assertEqual("major", row["release_importance"])
+        self.assertEqual("stable_major_version", row["release_reason"])
 
     def test_collection_history_exposes_trigger_and_result(self) -> None:
         run_id = _start_run("systemd")
@@ -205,6 +224,7 @@ class BackendStructureTest(unittest.TestCase):
             "/api/storage/chroma",
             "/api/articles",
             "/api/articles/favorites",
+            "/api/articles/p0",
             "/api/articles/<article_id>/view",
             "/api/articles/<article_id>/feedback",
             "/api/articles/feedback",
@@ -293,6 +313,59 @@ class BackendStructureTest(unittest.TestCase):
         payload = self.client.get("/api/articles/favorites?limit=1").get_json()
         self.assertEqual(1, len(payload["articles"]))
         self.assertEqual("newer", payload["articles"][0]["id"])
+
+    def test_priority_zero_articles_are_visible_recent_and_limited(self) -> None:
+        with connect() as connection:
+            connection.execute("""INSERT OR REPLACE INTO articles
+                (id,title,url,source,category,collected_at,score,tags,view)
+                VALUES ('p0-older','Older','https://p0.example/older','Urgent','Test',
+                '2099-08-10T10:00:00+00:00',90,'agent',1),
+                ('p0-newer','Newer','https://p0.example/newer','Urgent','Test',
+                '2099-08-11T10:00:00+00:00',95,'agent',1)""")
+        config = {
+            "categories": [
+                {"sources": [{"name": "Urgent", "priorité": 0, "enabled": True}]}
+            ]
+        }
+        with patch("feeds.articles.load_sources_config", return_value=config):
+            payload = self.client.get("/api/articles/p0?limit=1").get_json()
+        self.assertEqual(2, payload["total"])
+        self.assertEqual("p0-newer", payload["articles"][0]["id"])
+        self.assertEqual(0, payload["articles"][0]["priorité"])
+
+    def test_flux_and_priority_zero_hide_non_significant_releases(self) -> None:
+        with connect() as connection:
+            connection.execute("""INSERT OR REPLACE INTO articles
+                (id,title,url,source,category,collected_at,score,tags,view,
+                 release_importance,release_reason) VALUES
+                ('release-major','Framework 4.0.0','https://release.example/major',
+                 'Release P0','Test','2099-08-12T10:00:00+00:00',90,'releases',1,
+                 'major','stable_major_version'),
+                ('release-patch','Framework 4.0.1','https://release.example/patch',
+                 'Release P0','Test','2099-08-12T11:00:00+00:00',90,'releases',1,
+                 'patch','patch_version')""")
+        visible_ids = {
+            article["id"]
+            for article in self.client.get("/api/articles?limit=500").get_json()[
+                "articles"
+            ]
+        }
+        config = {
+            "categories": [
+                {"sources": [{"name": "Release P0", "priorité": 0, "enabled": True}]}
+            ]
+        }
+        with patch("feeds.articles.load_sources_config", return_value=config):
+            p0_ids = {
+                article["id"]
+                for article in self.client.get("/api/articles/p0").get_json()[
+                    "articles"
+                ]
+            }
+        self.assertIn("release-major", visible_ids)
+        self.assertNotIn("release-patch", visible_ids)
+        self.assertIn("release-major", p0_ids)
+        self.assertNotIn("release-patch", p0_ids)
 
 
 if __name__ == "__main__":

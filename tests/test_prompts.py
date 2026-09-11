@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import yaml
 
-from rag.prompts import load_prompt, validate_prompt_config
+from rag.prompts import load_prompt, load_report_title, validate_prompt_config
 
 
 class PromptConfigurationTest(unittest.TestCase):
@@ -22,11 +22,28 @@ class PromptConfigurationTest(unittest.TestCase):
                 rendered = load_prompt("assistant", "system", context="signal")
         self.assertEqual("Contexte: signal", rendered)
 
+    def test_report_title_is_loaded_from_prompt_configuration(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "prompt.yaml"
+            path.write_text('summary:\n  report_title: "Veille Argos"\n')
+            with patch("rag.prompts.PROMPT_CONFIG_PATH", path):
+                title = load_report_title()
+        self.assertEqual("Veille Argos", title)
+
+    def test_missing_report_title_uses_backward_compatible_default(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "prompt.yaml"
+            path.write_text("summary:\n  plan: '{signals} {profile}'\n")
+            with patch("rag.prompts.PROMPT_CONFIG_PATH", path):
+                title = load_report_title()
+        self.assertEqual("Rapport de veille RSS", title)
+
     def test_prompt_validation_rejects_missing_variables(self) -> None:
         config = {
             "assistant": {"system": "Sans variable"},
             "retrieval": {"query_plan": "{question}"},
             "summary": {
+                "report_title": "Synthèse IA",
                 "plan": "{signals}",
                 "section": "{title} {references}",
             },

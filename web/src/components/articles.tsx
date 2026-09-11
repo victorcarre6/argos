@@ -5,12 +5,14 @@ import type { Article, Priority } from "../types";
 import { Button, Card, Pill } from "./ui";
 
 const PRIORITY_BORDER: Record<Priority, string> = {
+  0: "border-fuchsia-400/80",
   1: "border-red-400/70",
   2: "border-emerald-400/60",
   3: "",
 };
 
 const PRIORITY_BADGE: Record<Priority, string> = {
+  0: "bg-fuchsia-500/15 text-fuchsia-600",
   1: "bg-red-500/15 text-red-600",
   2: "bg-emerald-500/15 text-emerald-600",
   3: "bg-muted text-muted-foreground",
@@ -181,6 +183,16 @@ export function Reader({
         <p className="mt-5 whitespace-pre-line text-sm leading-6 text-muted-foreground">
           {article.summary || "Le flux ne fournit pas de résumé."}
         </p>
+        {article.release_importance && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Pill tone="brand">
+              Release importance : {article.release_importance}
+            </Pill>
+            {article.release_reason && (
+              <Pill tone="brand">Raison : {article.release_reason}</Pill>
+            )}
+          </div>
+        )}
         <div className="mt-5 flex items-center justify-between border-t border-border pt-4 text-sm">
           <span>
             {article.source} ·{" "}

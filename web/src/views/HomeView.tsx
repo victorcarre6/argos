@@ -12,11 +12,13 @@ export function HomeView({
   stats,
   summary,
   favorites,
+  priorityZero,
 }: {
   config: Config;
   stats: Stats;
   summary: SummaryDocument;
   favorites: Article[];
+  priorityZero: Article[];
 }) {
   const [reader, setReader] = useState<Article | null>(null);
   const recentFavorites = useMemo(
@@ -48,8 +50,13 @@ export function HomeView({
           </div>
         </Card>
         <Card className="p-4">
-          <Label>Signaux P1</Label>
-          <div className="text-2xl font-semibold">{stats.priority_one_recent}</div>
+          <Label>Signaux prioritaires</Label>
+          <div className="flex items-baseline gap-3">
+            <span className="text-2xl font-semibold">{stats.priority_zero_recent}</span>
+            <span className="text-xs text-muted-foreground">P0</span>
+            <span className="text-2xl font-semibold">{stats.priority_one_recent}</span>
+            <span className="text-xs text-muted-foreground">P1</span>
+          </div>
           <div className="text-xs text-muted-foreground">
             sur {config.collection?.max_age_days ?? "—"} jours
           </div>
@@ -82,6 +89,26 @@ export function HomeView({
         ) : (
           <div className="mt-4">
             <Empty>Aucun signal étoilé.</Empty>
+          </div>
+        )}
+      </Card>
+
+      <Card className="p-6">
+        <SectionTitle>Flux P0</SectionTitle>
+        {priorityZero.length ? (
+          <div className="max-h-[28.5rem] space-y-2 overflow-y-auto pr-2">
+            {priorityZero.map((article) => (
+              <ArticleCard
+                key={article.id}
+                article={article}
+                compact
+                onRead={setReader}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-4">
+            <Empty>Aucun signal P0.</Empty>
           </div>
         )}
       </Card>

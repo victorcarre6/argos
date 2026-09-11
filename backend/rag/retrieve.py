@@ -46,7 +46,7 @@ def _query_plan(prompt: str, config: dict[str, Any]) -> QueryPlan:
     plan.categories = [item for item in plan.categories if item in categories]
     plan.sources = [item for item in plan.sources if item in sources]
     plan.keys = [item for item in plan.keys if item in SOURCE_KEYS]
-    plan.priorities = [item for item in plan.priorities if item in {1, 2, 3}]
+    plan.priorities = [item for item in plan.priorities if item in {0, 1, 2, 3}]
     return plan
 
 

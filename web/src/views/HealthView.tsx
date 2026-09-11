@@ -73,7 +73,7 @@ export function HealthView({
               {appHealth?.signals_total ?? "—"}
             </span>
             <span className="text-xs text-muted-foreground">
-              ({appHealth?.signals_p1 ?? "—"} P1)
+              ({appHealth?.signals_p0 ?? "—"} P0 · {appHealth?.signals_p1 ?? "—"} P1)
             </span>
           </div>
         </Card>

@@ -104,14 +104,14 @@ categories:
     - LLM
     - IA Agentique
     name: OpenAI
-    priorité: 1
+    priorité: 0
     url: https://openai.com/news/rss.xml
   - keys:
     - recherche
     - LLM
     - IA Agentique
     name: Anthropic Research
-    priorité: 1
+    priorité: 0
     url: https://raw.githubusercontent.com/0xSMW/rss-feeds/main/feeds/feed_anthropic_research.xml
   - keys:
     - recherche
@@ -124,13 +124,13 @@ categories:
     - LLM
     - Deep Learning
     name: Google AI
-    priorité: 1
+    priorité: 0
     url: https://blog.google/technology/ai/rss/
   - keys:
     - recherche
     - LLM
     name: Meta AI
-    priorité: 1
+    priorité: 0
     url: https://engineering.fb.com/feed/
   - keys:
     - recherche
@@ -141,7 +141,7 @@ categories:
   - keys:
     - LLM
     name: Mistral AI
-    priorité: 1
+    priorité: 0
     url: https://github.com/mistralai/client-python/releases.atom
   - keys:
     - LLM
@@ -171,7 +171,7 @@ categories:
     - Cloud
     - LLM
     name: Alibaba
-    priorité: 1
+    priorité: 0
     url: https://github.com/QwenLM/Qwen3/releases.atom
   - keys:
     - LLM
@@ -210,7 +210,7 @@ categories:
     - Orchestration
     - RAG
     name: LangChain Blog
-    priorité: 1
+    priorité: 0
     url: https://blog.langchain.com/rss/
   - keys:
     - IA Agentique
@@ -258,12 +258,6 @@ categories:
   - keys:
     - IA Agentique
     - RAG
-    name: Haystack Blog
-    priorité: 3
-    url: https://github.com/deepset-ai/haystack/releases.atom
-  - keys:
-    - IA Agentique
-    - RAG
     name: LlamaIndex Releases
     priorité: 2
     url: https://github.com/run-llama/llama_index/releases.atom
@@ -279,7 +273,7 @@ categories:
     - Orchestration
     - Monitoring
     name: OpenAI Agents SDK
-    priorité: 2
+    priorité: 3
     url: https://github.com/openai/openai-agents-python/releases.atom
   - keys:
     - IA Agentique
@@ -296,14 +290,6 @@ categories:
     priorité: 3
     url: https://github.com/huggingface/smolagents/releases.atom
   - keys:
-    - recherche
-    - LLM
-    - RAG
-    - Orchestration
-    name: DSPy Releases
-    priorité: 3
-    url: https://github.com/stanfordnlp/dspy/releases.atom
-  - keys:
     - LLM
     - IA Agentique
     - Orchestration
@@ -312,44 +298,10 @@ categories:
     url: https://github.com/pydantic/pydantic-ai/releases.atom
   - keys:
     - LLM
-    - IA Agentique
-    - Orchestration
-    name: Agno Releases
-    priorité: 3
-    url: https://github.com/agno-agi/agno/releases.atom
-  - keys:
-    - recherche
-    - IA Agentique
-    - Orchestration
-    name: CAMEL-AI Releases
-    priorité: 3
-    url: https://github.com/camel-ai/camel/releases.atom
-  - keys:
-    - LLM
-    - IA Agentique
-    - RAG
-    name: Letta Releases
-    priorité: 3
-    url: https://github.com/letta-ai/letta/releases.atom
-  - keys:
-    - IA Agentique
-    - Orchestration
-    - Ops
-    name: Mastra Releases
-    priorité: 3
-    url: https://github.com/mastra-ai/mastra/releases.atom
-  - keys:
-    - LLM
     - Deep Learning
     name: Transformers Releases
     priorité: 2
     url: https://github.com/huggingface/transformers/releases.atom
-  - keys:
-    - Deep Learning
-    - Ops
-    name: ONNX Releases
-    priorité: 3
-    url: https://github.com/onnx/onnx/releases.atom
   - keys:
     - LLM
     - Ops
@@ -369,11 +321,6 @@ categories:
     name: RAGFlow Releases
     priorité: 3
     url: https://github.com/infiniflow/ragflow/releases.atom
-  - keys:
-    - RAG
-    name: Unstructured Blog
-    priorité: 3
-    url: https://github.com/Unstructured-IO/unstructured/releases.atom
   - keys:
     - RAG
     - recherche
@@ -405,24 +352,11 @@ categories:
     priorité: 2
     url: https://www.elastic.co/blog/feed
   - keys:
-    - recherche
-    - RAG
-    - Monitoring
-    name: OpenSearch Blog
-    priorité: 2
-    url: https://opensearch.org/blog/feed/
-  - keys:
     - Cloud
     - RAG
     name: MongoDB Blog
     priorité: 2
     url: https://www.mongodb.com/blog/rss.xml
-  - keys:
-    - Cloud
-    - Ops
-    name: Confluent Blog
-    priorité: 2
-    url: https://github.com/confluentinc/confluent-kafka-python/releases.atom
   - keys:
     - LLM
     - Ops
@@ -469,12 +403,6 @@ categories:
     name: Mistral Inference Releases
     priorité: 3
     url: https://github.com/mistralai/mistral-inference/releases.atom
-  - keys:
-    - LLM
-    - Ops
-    name: BentoML Blog
-    priorité: 3
-    url: https://github.com/bentoml/BentoML/releases.atom
   - keys:
     - Ops
     - Cloud
@@ -581,23 +509,10 @@ categories:
     url: https://github.com/opendatahub-io/opendatahub-operator/releases.atom
   - keys:
     - Ops
-    - Orchestration
-    - Cloud
-    name: Anyscale Blog
-    priorité: 2
-    url: https://www.anyscale.com/blog/rss.xml
-  - keys:
-    - Ops
     - Monitoring
     name: Weights & Biases Fully Connected
     priorité: 2
     url: https://wandb.ai/fully-connected/rss.xml
-  - keys:
-    - Monitoring
-    - Ops
-    name: Arize AI Blog
-    priorité: 3
-    url: https://github.com/Arize-ai/phoenix/releases.atom
   - keys:
     - Monitoring
     - LLM
@@ -663,7 +578,7 @@ categories:
     - Cybersécurité
     - recherche
     name: UK AISI Inspect AI Releases
-    priorité: 2
+    priorité: 3
     url: https://github.com/UKGovernmentBEIS/inspect_ai/releases.atom
   - keys:
     - LLM
@@ -706,7 +621,7 @@ categories:
     - IA Agentique
     - Cybersécurité
     name: OWASP GenAI Security Project
-    priorité: 1
+    priorité: 0
     url: https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/releases.atom
 - color: '#059669'
   name: Appels à projets et financements
@@ -715,14 +630,14 @@ categories:
     - recherche
     - Appels à projets
     name: ANR
-    priorité: 1
+    priorité: 0
     url: https://anr.fr/rss/?aap
   - keys:
     - recherche
     - Appels à projets
     - Politique
     name: European Innovation Council
-    priorité: 1
+    priorité: 0
     url: https://eic.ec.europa.eu/node/2/rss_en
   - keys:
     - Appels à projets
@@ -736,33 +651,33 @@ categories:
     - Appels à projets
     - Politique
     name: European Research Executive Agency
-    priorité: 1
+    priorité: 0
     url: https://rea.ec.europa.eu/node/2/rss_en
   - keys:
     - recherche
     - Appels à projets
     - Politique
     name: Commission européenne — Recherche et innovation
-    priorité: 1
+    priorité: 0
     url: https://research-and-innovation.ec.europa.eu/node/2/rss_en
   - keys:
     - HPC
     - Appels à projets
     - Politique
     name: EuroHPC JU
-    priorité: 1
+    priorité: 0
     url: https://eurohpc-ju.europa.eu/node/205/rss_en
   - keys:
     - recherche
     - Appels à projets
     name: UK Research and Innovation
-    priorité: 1
+    priorité: 3
     url: https://www.ukri.org/opportunity/feed/
   - keys:
     - recherche
     - Appels à projets
     name: US NSF — Funding opportunities
-    priorité: 1
+    priorité: 3
     url: https://www.nsf.gov/rss/rss_www_funding_pgm_annc_inf.xml
 - color: '#be123c'
   name: Institutions publiques et politiques
@@ -840,7 +755,7 @@ categories:
 collection:
   max_age_days: 7
 storage:
-  retention_days: 30
+  retention_days: 60
 tags:
   agents:
   - agent
@@ -926,16 +841,16 @@ tags:
   - paper
   - benchmark
   - search
-  releases:
-  - release
-  - releases
-  - changelog
   reglementation:
   - AI policy
   - regulation
   - governance
   - standards
   - public sector
+  releases:
+  - release
+  - releases
+  - changelog
   securite:
   - AI security
   - LLM security
