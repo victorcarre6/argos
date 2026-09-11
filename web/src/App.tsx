@@ -99,15 +99,13 @@ function AppShell({
       <header className="border-b border-border bg-background/80 backdrop-blur">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-success text-white">
-              <Rss className="size-4" />
-            </div>
+            <img className="size-8" src="/favicon.svg" alt="" />
             <a
-              href="http://192.0.2.50:3141"
+              href="http://192.0.2.51:3141"
               target="_blank"
               rel="noreferrer"
-              title="Ouvrir l'accueil docker-host"
-              aria-label="Ouvrir l'accueil docker-host"
+              title="Ouvrir l'accueil Omphalos"
+              aria-label="Ouvrir l'accueil Omphalos"
               className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               <House className="size-4" />
@@ -151,6 +149,7 @@ export function App() {
   const [config, setConfig] = useState<Config>(EMPTY_CONFIG);
   const [articles, setArticles] = useState<Article[]>([]);
   const [favoriteArticles, setFavoriteArticles] = useState<Article[]>([]);
+  const [priorityZeroArticles, setPriorityZeroArticles] = useState<Article[]>([]);
   const [feedbackArticles, setFeedbackArticles] = useState<Article[]>([]);
   const [stats, setStats] = useState<Stats>({
     total: 0,
