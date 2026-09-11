@@ -8,11 +8,14 @@ services:
       PROMPT_CONFIG: /app/config/prompt.yaml
       TIMER_CONFIG: /app/systemd/argos-collect.timer
       DATABASE_PATH: /app/data/monitoring.db
+      LOG_DIR: /var/log/app
+      PYTHONUNBUFFERED: "1"
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
     volumes:
       - ./config:/app/config
       - ./data:/app/data
       - ./systemd/argos-collect.timer:/app/systemd/argos-collect.timer:ro
+      - ${NAS_LOGS:-/srv/share/logs}/argos:/var/log/app
     restart: unless-stopped
     mem_limit: 700m
 
