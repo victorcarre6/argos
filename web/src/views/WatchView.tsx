@@ -187,12 +187,12 @@ export function WatchView({
         </div>
       )}
 
-      <Card className="p-4">
+      <div className="panel p-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <SectionTitle>Derniers signaux</SectionTitle>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button
               variant="secondary"
               onClick={resetView}
@@ -246,7 +246,7 @@ export function WatchView({
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="<str> <et|ou> <str>"
-              className="filter-text-field w-full rounded-md border border-border bg-background py-1 pl-9 pr-3 text-sm"
+              className="filter-text-field w-full rounded-md py-1 pl-9 pr-3 text-sm"
             />
           </div>
           <select
@@ -254,7 +254,7 @@ export function WatchView({
             onChange={(event) =>
               setSort(event.target.value as "published" | "collected" | "score")
             }
-            className="h-9 shrink-0 rounded-md border border-border bg-background px-3 text-sm"
+            className="h-9 shrink-0 rounded-md px-3 text-sm"
           >
             <option value="published">Plus récente publication</option>
             <option value="collected">Plus récente importation</option>
@@ -291,7 +291,7 @@ export function WatchView({
             onClick={() => setFavoritesOnly((current) => !current)}
             aria-pressed={favoritesOnly}
             title="Filtrer les favoris"
-            className={favoritesOnly ? "text-amber-500" : "text-muted-foreground"}
+            className={favoritesOnly ? "text-warning" : "text-muted-foreground"}
             iconStart={
               <Star
                 className="size-4"
@@ -302,7 +302,7 @@ export function WatchView({
             Favoris
           </Button>
         </div>
-      </Card>
+      </div>
 
       <div className="flex min-h-10 flex-wrap items-center gap-2" aria-label="Raccourcis d'affichage">
         {savedViews.map((view) => (

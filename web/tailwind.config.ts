@@ -1,33 +1,39 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Semantic color tokens backed by the CSS variables in `src/theme.css`
- * (oklch, light/dark via prefers-color-scheme). `<alpha-value>` lets you use
- * Tailwind opacity modifiers, e.g. `bg-brand/12`, `bg-success/15`.
+ * Semantic color names kept for the components, backed by the « verre et mire »
+ * tokens of `src/theme.css`. `<alpha-value>` keeps Tailwind opacity modifiers
+ * working (`bg-success/15`) through color-mix.
  */
-const TOKENS = [
-  "background",
-  "foreground",
-  "muted",
-  "muted-foreground",
-  "secondary",
-  "secondary-foreground",
-  "accent",
-  "border",
-  "brand",
-  "brand-foreground",
-  "success",
-  "error",
-  "warning",
-] as const;
+const ALIASES = {
+  background: "var(--ground)",
+  foreground: "var(--ink)",
+  muted: "var(--surface)",
+  "muted-foreground": "var(--muted)",
+  secondary: "var(--surface)",
+  "secondary-foreground": "var(--muted)",
+  accent: "var(--surface)",
+  brand: "var(--accent)",
+  "brand-foreground": "var(--ground)",
+  success: "var(--status-ok)",
+  error: "var(--status-critical)",
+  warning: "var(--status-warning)",
+  "series-1": "var(--series-1)",
+  "series-2": "var(--series-2)",
+  "series-3": "var(--series-3)",
+  "series-4": "var(--series-4)",
+};
 
-const colors = Object.fromEntries(
-  TOKENS.map((t) => [t, `oklch(var(--${t}) / <alpha-value>)`]),
+const colors: Record<string, string> = Object.fromEntries(
+  Object.entries(ALIASES).map(([name, token]) => [
+    name,
+    `color-mix(in srgb, ${token} calc(<alpha-value> * 100%), transparent)`,
+  ]),
 );
+colors.border = "rgb(var(--tint) / calc(<alpha-value> * 0.12))";
 
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
-  darkMode: "media",
   theme: {
     extend: { colors },
   },

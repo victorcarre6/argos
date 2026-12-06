@@ -7,6 +7,10 @@ import { Card, Empty, Label, TabBar } from "../components/ui";
 import type { Article, Priority } from "../types";
 
 type FeedbackFilter = "all" | "good" | "bad";
+// échelle critique → ok, interpolée entre deux jetons d'état (valable dans les deux thèmes)
+const ACCEPTANCE_SCALE = [0, 25, 50, 75, 100].map(
+  (share) => `color-mix(in srgb, var(--status-ok) ${share}%, var(--status-critical))`,
+);
 type AcceptanceRow = { name: string; good: number; bad: number; total: number; rate: number };
 
 function acceptanceRows(feedback: Article[], values: (article: Article) => string[]) {
@@ -28,7 +32,7 @@ function acceptanceRows(feedback: Article[], values: (article: Article) => strin
 
 function AcceptanceChart({ title, rows }: { title: string; rows: AcceptanceRow[] }) {
   return (
-    <Card className="p-5">
+    <div className="panel p-5">
       <Label>{title}</Label>
       {rows.length ? <div className="mt-3 max-h-72 space-y-2 overflow-y-auto pr-2">
         {rows.map((row) => (
@@ -41,7 +45,7 @@ function AcceptanceChart({ title, rows }: { title: string; rows: AcceptanceRow[]
           </div>
         ))}
       </div> : <div className="mt-3"><Empty>Aucune donnée.</Empty></div>}
-    </Card>
+    </div>
   );
 }
 
@@ -53,7 +57,7 @@ function ScoreDistribution({ feedback }: { feedback: Article[] }) {
   }), [feedback]);
   const maximum = Math.max(1, ...buckets.flatMap((bucket) => [bucket.good, bucket.bad]));
   return (
-    <Card className="p-5">
+    <div className="panel p-5">
       <Label>Distribution des scores</Label>
       <div className="mt-4 flex h-52 items-end gap-2" aria-label="Histogramme des scores favoris et masqués">
         {buckets.map((bucket) => <div key={bucket.label} className="flex min-w-0 flex-1 flex-col items-center gap-1">
@@ -65,7 +69,7 @@ function ScoreDistribution({ feedback }: { feedback: Article[] }) {
         </div>)}
       </div>
       <div className="mt-2 flex justify-center gap-4 text-xs"><span className="text-success">■ Favoris</span><span className="text-error">■ Masqués</span></div>
-    </Card>
+    </div>
   );
 }
 
@@ -102,7 +106,7 @@ function FeedbackHeatmap({ feedback }: { feedback: Article[] }) {
     chart: {
       type: "heatmap",
       background: "transparent",
-      foreColor: "#a9b3c1",
+      foreColor: "var(--muted)",
       toolbar: { show: false },
       animations: { enabled: false },
     },
@@ -113,33 +117,33 @@ function FeedbackHeatmap({ feedback }: { feedback: Article[] }) {
         enableShades: false,
         colorScale: {
           ranges: [
-            { from: -1, to: -1, color: "#374151", name: "Aucune décision" },
-            { from: 0, to: 19, color: "#dc2626", name: "0–19 %" },
-            { from: 20, to: 39, color: "#f97316", name: "20–39 %" },
-            { from: 40, to: 59, color: "#eab308", name: "40–59 %" },
-            { from: 60, to: 79, color: "#84cc16", name: "60–79 %" },
-            { from: 80, to: 100, color: "#16a34a", name: "80–100 %" },
+            { from: -1, to: -1, color: "var(--chart-grid)", name: "Aucune décision" },
+            { from: 0, to: 19, color: ACCEPTANCE_SCALE[0], name: "0–19 %" },
+            { from: 20, to: 39, color: ACCEPTANCE_SCALE[1], name: "20–39 %" },
+            { from: 40, to: 59, color: ACCEPTANCE_SCALE[2], name: "40–59 %" },
+            { from: 60, to: 79, color: ACCEPTANCE_SCALE[3], name: "60–79 %" },
+            { from: 80, to: 100, color: ACCEPTANCE_SCALE[4], name: "80–100 %" },
           ],
         },
       },
     },
     dataLabels: {
       enabled: true,
-      style: { colors: ["#f8fafc"], fontSize: "10px", fontWeight: 600 },
+      style: { colors: ["var(--band-label)"], fontSize: "10px", fontWeight: 600 },
       formatter: (value) => Number(value) < 0 ? "—" : `${value}%`,
     },
-    grid: { borderColor: "#263244", padding: { left: 8, right: 8 } },
+    grid: { borderColor: "var(--chart-grid)", padding: { left: 8, right: 8 } },
     legend: {
       show: false,
     },
-    stroke: { width: 2, colors: ["#111827"] },
+    stroke: { width: 2, colors: ["var(--surface)"] },
     xaxis: {
       type: "category",
-      labels: { rotate: -45, rotateAlways: true, trim: false, style: { colors: "#a9b3c1", fontSize: "11px" } },
-      axisBorder: { color: "#334155" },
-      axisTicks: { color: "#334155" },
+      labels: { rotate: -45, rotateAlways: true, trim: false, style: { colors: "var(--muted)", fontSize: "11px" } },
+      axisBorder: { color: "var(--chart-grid)" },
+      axisTicks: { color: "var(--chart-grid)" },
     },
-    yaxis: { labels: { maxWidth: 190, style: { colors: "#d1d5db", fontSize: "12px" } } },
+    yaxis: { labels: { maxWidth: 190, style: { colors: "var(--ink)", fontSize: "12px" } } },
     tooltip: {
       theme: "dark",
       custom: ({ seriesIndex, dataPointIndex }) => {
@@ -155,7 +159,7 @@ function FeedbackHeatmap({ feedback }: { feedback: Article[] }) {
   }), [categories, cells, tags]);
 
   return (
-    <Card className="p-5">
+    <div className="panel p-5">
       <Label>Heatmap catégories × tags</Label>
       {categories.length && tags.length ? (
         <div className="mt-3 overflow-x-auto">
@@ -166,14 +170,14 @@ function FeedbackHeatmap({ feedback }: { feedback: Article[] }) {
             <div className="flex h-64 shrink-0 items-stretch gap-2" aria-label="Échelle continue du taux d’acceptation, de 0 à 100 pour cent">
               <div className="flex flex-col justify-between text-xs text-muted-foreground"><span>100 %</span><span>0 %</span></div>
               <div
-                className="w-4 rounded-full ring-1 ring-white/10"
-                style={{ background: "linear-gradient(to top, #dc2626 0%, #f97316 25%, #eab308 50%, #84cc16 75%, #16a34a 100%)" }}
+                className="w-4 rounded-full ring-1 ring-[color:var(--border)]"
+                style={{ background: `linear-gradient(to top, ${ACCEPTANCE_SCALE.join(", ")})` }}
               />
             </div>
           </div>
         </div>
       ) : <div className="mt-3"><Empty>Aucune donnée pour construire la heatmap.</Empty></div>}
-    </Card>
+    </div>
   );
 }
 

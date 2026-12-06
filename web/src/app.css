@@ -1,0 +1,25 @@
+/* Styles propres à Argos, uniquement des jetons de theme.css. */
+
+/* barre d'onglets : verre plat, l'onglet actif porte l'accent, un trait et un poids plus fort */
+.tabbar {
+  background: var(--glass-sheen), var(--glass-deep);
+  border: 1px solid;
+  border-color: var(--glass-edge);
+  border-radius: 12px;
+  box-shadow: var(--glass-inset);
+}
+.tab-active {
+  font-weight: 600;
+  color: var(--ink);
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+/* bouton réduit à son contenu : retire le verre des contrôles (icône seule, pastille enveloppante, lien-titre) */
+.bare {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

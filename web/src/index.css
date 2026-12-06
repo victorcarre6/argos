@@ -8,17 +8,6 @@
   }
 }
 
-body {
-  margin: 0;
-  background: oklch(var(--background));
-  color: oklch(var(--foreground));
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-
-input,
-select {
-  color: oklch(var(--foreground));
-}
 
 .markdown h1,
 .markdown h2,
@@ -37,13 +26,13 @@ select {
 .markdown ol { margin: 0.75rem 0; padding-left: 1.5rem; list-style: decimal; }
 .markdown blockquote {
   margin: 1rem 0;
-  border-left: 3px solid oklch(var(--success));
+  border-left: 3px solid var(--status-ok);
   padding-left: 1rem;
-  color: oklch(var(--muted-foreground));
+  color: var(--muted);
 }
 .markdown code {
   border-radius: 0.25rem;
-  background: oklch(var(--muted));
+  background: var(--surface);
   padding: 0.125rem 0.3rem;
   font-size: 0.875em;
 }
@@ -51,22 +40,22 @@ select {
   margin: 1rem 0;
   overflow-x: auto;
   border-radius: 0.5rem;
-  background: oklch(var(--muted));
+  background: var(--surface);
   padding: 1rem;
 }
 .markdown pre code { padding: 0; }
-.markdown a { color: oklch(var(--success)); text-decoration: underline; }
+.markdown a { color: var(--status-ok); text-decoration: underline; }
 
 .argos-chart-tooltip {
   max-width: 24rem;
   padding: 0.65rem 0.8rem;
-  color: #e5e7eb;
+  color: var(--ink);
   line-height: 1.45;
 }
 
 .apexcharts-tooltip,
 .apexcharts-menu {
-  border-color: #334155 !important;
-  background: #111827 !important;
-  color: #e5e7eb !important;
+  border-color: var(--chart-grid) !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
 }

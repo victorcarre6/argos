@@ -74,7 +74,7 @@ export function HomeView({
         </Card>
       </section>
 
-      <Card className="p-6">
+      <div className="panel p-6">
         <SectionTitle>Flux favoris</SectionTitle>
         {recentFavorites.length ? (
           <div className="max-h-[28.5rem] space-y-2 overflow-y-auto pr-2">
@@ -92,9 +92,9 @@ export function HomeView({
             <Empty>Aucun signal étoilé.</Empty>
           </div>
         )}
-      </Card>
+      </div>
 
-      <Card className="p-6">
+      <div className="panel p-6">
         <SectionTitle>Flux P0</SectionTitle>
         {priorityZero.length ? (
           <div className="max-h-[28.5rem] space-y-2 overflow-y-auto pr-2">
@@ -112,9 +112,9 @@ export function HomeView({
             <Empty>Aucun signal P0.</Empty>
           </div>
         )}
-      </Card>
+      </div>
 
-      <Card className="p-6">
+      <div className="panel p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-center gap-2 [&>h3]:mb-0">
             <SectionTitle>Dernier rapport</SectionTitle>
@@ -145,7 +145,7 @@ export function HomeView({
             <Empty>Aucun rapport disponible.</Empty>
           </div>
         )}
-      </Card>
+      </div>
       {reader && <Reader article={reader} close={() => setReader(null)} />}
     </div>
   );

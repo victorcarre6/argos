@@ -7,7 +7,7 @@ import {
 } from "react";
 import ReactMarkdown from "react-markdown";
 
-import { Button, Card, Pill, SectionTitle } from "../components/ui";
+import { Button, Pill, SectionTitle } from "../components/ui";
 import { api, jsonRequest, WATCH_MODE } from "../lib/api";
 import { formatDate } from "../lib/format";
 import type {
@@ -153,7 +153,7 @@ export function AssistantView({
 
   return (
     <div className="space-y-5">
-      <Card className="flex h-[42rem] flex-col overflow-hidden">
+      <div className="panel flex h-[42rem] flex-col overflow-hidden p-0">
         <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
           <div className="flex items-center gap-3">
             <div className="flex size-9 items-center justify-center rounded-lg bg-brand/10 text-brand">
@@ -178,7 +178,7 @@ export function AssistantView({
         </div>
 
         <div
-          className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-muted/30 p-5"
+          className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-5"
           aria-live="polite"
         >
           {!messages.length && (
@@ -199,7 +199,7 @@ export function AssistantView({
                 className={`mt-1 flex size-7 shrink-0 items-center justify-center rounded-full ${
                   message.role === "user"
                     ? "bg-brand text-brand-foreground"
-                    : "border border-border bg-background text-brand"
+                    : "border border-border bg-muted text-brand"
                 }`}
               >
                 {message.role === "user" ? (
@@ -214,7 +214,7 @@ export function AssistantView({
                     ? "bg-brand text-brand-foreground"
                     : message.error
                       ? "border border-error/30 bg-error/10 text-error"
-                      : "border border-border bg-background"
+                      : "border border-border bg-muted"
                 } ${message.pending ? "animate-pulse text-muted-foreground" : ""}`}
               >
                 {message.role === "assistant" && !message.pending ? (
@@ -238,7 +238,7 @@ export function AssistantView({
           <div ref={bottomRef} />
         </div>
 
-        <div className="border-t border-border bg-background p-4">
+        <div className="border-t border-border p-4">
           <div className="flex items-end gap-3 rounded-lg border border-border bg-muted/30 p-2 focus-within:border-brand">
             <textarea
               value={prompt}
@@ -261,9 +261,9 @@ export function AssistantView({
             Entrée pour envoyer · Maj + Entrée pour aller à la ligne
           </p>
         </div>
-      </Card>
+      </div>
 
-      <Card className="p-6">
+      <div className="panel p-6">
         <div className="flex items-start gap-3">
           <Send className="mt-0.5 size-6 text-success" />
           <div className="min-w-0 flex-1">
@@ -318,9 +318,9 @@ export function AssistantView({
             </dl>
           </div>
         </div>
-      </Card>
+      </div>
 
-      <Card className="p-6">
+      <div className="panel p-6">
         <div className="flex items-start gap-3">
           <Clock3 className="mt-0.5 size-6 text-success" />
           <div className="min-w-0 flex-1">
@@ -351,7 +351,7 @@ export function AssistantView({
             </dl>
           </div>
         </div>
-      </Card>
+      </div>
     </div>
   );
 }

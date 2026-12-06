@@ -5,16 +5,16 @@ import type { Article, Priority } from "../types";
 import { Button, Card, Pill } from "./ui";
 
 const PRIORITY_BORDER: Record<Priority, string> = {
-  0: "border-fuchsia-400/80",
-  1: "border-red-400/70",
-  2: "border-emerald-400/60",
+  0: "border-series-3/80",
+  1: "border-error/70",
+  2: "border-success/60",
   3: "",
 };
 
 const PRIORITY_BADGE: Record<Priority, string> = {
-  0: "bg-fuchsia-500/15 text-fuchsia-600",
-  1: "bg-red-500/15 text-red-600",
-  2: "bg-emerald-500/15 text-emerald-600",
+  0: "bg-series-3/15 text-series-3",
+  1: "bg-error/15 text-error",
+  2: "bg-success/15 text-success",
   3: "bg-muted text-muted-foreground",
 };
 
@@ -46,7 +46,7 @@ export function ArticleCard({
       {onHide && (
         <button
           type="button"
-          className="absolute right-2 top-2 rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="bare absolute right-2 top-2 rounded p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           onClick={() => onHide(article)}
           aria-label={`Retirer ${article.title} de la vue`}
           title="Retirer de la vue"
@@ -57,10 +57,10 @@ export function ArticleCard({
       {onFavorite && (
         <button
           type="button"
-          className={`absolute right-9 top-2 rounded p-1 transition-colors hover:bg-muted ${
+          className={`bare absolute right-9 top-2 rounded p-1 transition-colors hover:bg-muted ${
             article.candidate === "good"
-              ? "text-amber-500"
-              : "text-muted-foreground hover:text-amber-500"
+              ? "text-warning"
+              : "text-muted-foreground hover:text-warning"
           }`}
           onClick={() => onFavorite(article)}
           aria-label={`Marquer ${article.title} comme bon candidat`}
@@ -83,7 +83,7 @@ export function ArticleCard({
               onClick={() => onCategoryFilter?.(article.category)}
               aria-label={`Filtrer par la catégorie ${article.category}`}
               title="Filtrer par cette catégorie"
-              className="rounded-full transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              className="bare rounded-full p-0 transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               <Pill tone={article.score >= 55 ? "brand" : "neutral"}>
                 {article.category}
@@ -96,14 +96,14 @@ export function ArticleCard({
                 onClick={() => onTagFilter?.(tag)}
                 aria-label={`Ajouter le tag ${tag} aux filtres`}
                 title="Ajouter ce tag aux filtres"
-                className="rounded-full transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="bare rounded-full p-0 transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 <Pill tone="success">{tag}</Pill>
               </button>
             ))}
           </div>
           <button
-            className="text-left font-semibold hover:text-brand"
+            className="bare p-0 text-left font-semibold hover:text-brand"
             onClick={() => onRead(article)}
           >
             {article.title}
@@ -170,7 +170,7 @@ export function Reader({
       role="dialog"
       aria-modal="true"
     >
-      <div className="mx-auto mt-8 max-w-3xl rounded-xl border border-border bg-background p-6 shadow-xl">
+      <div className="mx-auto mt-8 max-w-3xl rounded-xl border border-border bg-muted p-6 shadow-xl">
         <div className="flex items-start justify-between gap-4">
           <div>
             <Pill tone="brand">{article.category}</Pill>

@@ -17,7 +17,7 @@ function SelectedFilters({
       <button
         type="button"
         onClick={() => onRemove(value)}
-        className="rounded-full p-0.5 hover:bg-success/15"
+        className="bare rounded-full p-0.5 hover:bg-success/15"
         aria-label={`Retirer le filtre ${value}`}
       >
         <X className="size-3" />
@@ -77,7 +77,7 @@ export function SourceFilter({
           placeholder="Toutes les sources"
           aria-label="Filtrer par source"
           aria-expanded={open && suggestions.length > 0}
-          className="filter-text-field w-full rounded-md border border-border bg-background px-3 text-sm"
+          className="filter-text-field w-full rounded-md px-3 text-sm"
         />
         {open && suggestions.length > 0 && (
           <div className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-md border border-border bg-background p-1 shadow-lg">
@@ -121,7 +121,7 @@ export function TagFilter({
         value=""
         onChange={(event) => event.target.value && onAdd(event.target.value)}
         aria-label={ariaLabel}
-        className="h-9 min-w-48 rounded-md border border-border bg-background px-3 text-sm"
+        className="h-9 min-w-48 rounded-md px-3 text-sm"
       >
         <option value="">{placeholder}</option>
         {options

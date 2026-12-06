@@ -109,8 +109,8 @@ function AppShell({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <header className="border-b border-border bg-background/80 backdrop-blur">
+    <div className="flex min-h-screen flex-col text-foreground">
+      <header className="border-b border-border">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2">
             <img className="size-8" src="/favicon.svg" alt="" />
@@ -146,7 +146,7 @@ function AppShell({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-6 pb-16 pt-6">
         <TabBar
           items={NAVIGATION}
           value={tab}

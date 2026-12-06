@@ -1,7 +1,7 @@
 import { Database, Save, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { Button, Card, SectionTitle, TabBar } from "../components/ui";
+import { Button, SectionTitle, TabBar } from "../components/ui";
 import { api, jsonRequest } from "../lib/api";
 import type { Config } from "../types";
 import { SourcesView } from "./SourcesView";
@@ -115,7 +115,7 @@ export function ConfigView({
         />
       ) : (
         <>
-          <Card className="p-5">
+          <div className="panel p-5">
             <SectionTitle>Configuration YAML</SectionTitle>
             <p className="text-sm text-muted-foreground">
               Les fichiers YAML et le template Markdown sont validés avant leur
@@ -136,7 +136,7 @@ export function ConfigView({
               aria-label={`Configuration ${current?.label ?? selected}`}
               value={current?.content ?? ""}
               onChange={(event) => updateContent(event.target.value)}
-              className="mt-4 min-h-[32rem] w-full rounded-md border border-border bg-background p-3 font-mono text-xs"
+              className="mt-4 min-h-[32rem] w-full rounded-md border border-border bg-muted p-3 font-mono text-xs"
               spellCheck={false}
             />
             <Button
@@ -147,9 +147,9 @@ export function ConfigView({
             >
               Enregistrer {current?.label ?? ""}
             </Button>
-          </Card>
+          </div>
 
-          <Card className="border-error/30 p-5">
+          <div className="panel border-error/30 p-5">
             <SectionTitle>Zone destructive</SectionTitle>
             <p className="text-sm text-muted-foreground">
               SQLite contient les articles et analyses. Chroma contient l’index
@@ -173,7 +173,7 @@ export function ConfigView({
                 Vider Chroma
               </Button>
             </div>
-          </Card>
+          </div>
           {message && <p className="text-sm text-muted-foreground">{message}</p>}
         </>
       )}

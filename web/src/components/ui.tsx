@@ -9,10 +9,9 @@ type ButtonVariant = "primary" | "secondary" | "success" | "ghost";
 
 const BUTTON_VARIANT: Record<ButtonVariant, string> = {
   primary: "bg-brand text-brand-foreground hover:opacity-90",
-  secondary:
-    "bg-secondary text-secondary-foreground hover:bg-accent border border-border",
-  success: "bg-success text-white hover:opacity-90",
-  ghost: "bg-transparent text-foreground hover:bg-muted",
+  secondary: "text-foreground",
+  success: "bg-success text-brand-foreground hover:opacity-90",
+  ghost: "bare text-foreground hover:bg-muted",
 };
 
 export const Button = ({
@@ -52,7 +51,7 @@ export const Card = ({
 }) => (
   <div
     className={cn(
-      "rounded-xl border border-border bg-background shadow-sm",
+      "card",
       className,
     )}
   >
@@ -78,7 +77,7 @@ export function TabBar<T extends string>({
   return (
     <div
       className={cn(
-        "flex w-fit max-w-full gap-1 overflow-x-auto rounded-lg bg-secondary p-1",
+        "tabbar flex w-fit max-w-full gap-1 overflow-x-auto p-1",
         className,
       )}
     >
@@ -89,8 +88,7 @@ export function TabBar<T extends string>({
           onClick={() => onChange(item.value)}
           className={cn(
             "flex h-8 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
-            value === item.value &&
-              "bg-background text-foreground shadow-sm hover:text-foreground",
+            value === item.value && "tab-active",
           )}
         >
           {item.icon}

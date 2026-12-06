@@ -93,11 +93,11 @@ export function HealthView({
         </Card>
       </section>
 
-      <Card className="order-3 p-5">
+      <div className="panel order-3 p-5">
         <SectionTitle>Santé des sources</SectionTitle>
         <div className="mt-3 max-h-[17rem] overflow-auto">
           <table className="w-full text-left text-sm">
-            <thead className="sticky top-0 border-b border-border bg-background text-xs text-muted-foreground">
+            <thead className="sticky top-0 border-b border-border bg-muted text-xs text-muted-foreground">
               <tr>
                 <th className="pb-2">Source</th>
                 <th className="pb-2">Dernière réussite</th>
@@ -154,9 +154,9 @@ export function HealthView({
           </Empty>
         )}
         {testError && <p className="mt-3 text-sm text-error">{testError}</p>}
-      </Card>
+      </div>
 
-      <Card className="order-2 p-5">
+      <div className="panel order-2 p-5">
         <SectionTitle>Collectes automatisées</SectionTitle>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -185,9 +185,9 @@ export function HealthView({
           </table>
         </div>
         {!runs.length && <Empty>Aucune collecte historisée pour le moment.</Empty>}
-      </Card>
+      </div>
 
-      <Card className="order-1 p-5">
+      <div className="panel order-1 p-5">
         <SectionTitle>Services IA</SectionTitle>
         <div className="flex items-center gap-3 text-sm">
           {appHealth?.assistant.available ? (
@@ -219,7 +219,7 @@ export function HealthView({
             Dernière erreur : {appHealth.rag_index.last_error}
           </p>
         )}
-      </Card>
+      </div>
     </div>
   );
 }

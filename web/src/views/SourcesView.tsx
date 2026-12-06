@@ -22,16 +22,16 @@ const SOURCE_KEYS = [
 ];
 
 const PRIORITY_BADGE: Record<Priority, string> = {
-  0: "bg-fuchsia-500/15 text-fuchsia-600",
-  1: "bg-red-500/15 text-red-600",
-  2: "bg-emerald-500/15 text-emerald-600",
+  0: "bg-series-3/15 text-series-3",
+  1: "bg-error/15 text-error",
+  2: "bg-success/15 text-success",
   3: "bg-muted text-muted-foreground",
 };
 
 const PRIORITY_BORDER: Record<Priority, string> = {
-  0: "border-fuchsia-400/60",
-  1: "border-red-400/50",
-  2: "border-emerald-400/40",
+  0: "border-series-3/60",
+  1: "border-error/50",
+  2: "border-success/40",
   3: "border-border",
 };
 
@@ -63,7 +63,7 @@ function SourceEditor({
 
   return (
     <div
-      className={`rounded-lg border bg-background p-3 ${PRIORITY_BORDER[source.priorité]}`}
+      className={`rounded-lg border bg-muted p-3 ${PRIORITY_BORDER[source.priorité]}`}
     >
       <div className="grid gap-3 lg:grid-cols-[auto_minmax(190px,1fr)_minmax(280px,2fr)_90px_90px_auto] lg:items-end">
         <label className="flex h-9 items-center gap-2 text-xs font-medium">
@@ -80,7 +80,7 @@ function SourceEditor({
           <input
             value={source.name}
             onChange={(event) => update({ name: event.target.value })}
-            className="mt-1 h-9 w-full rounded-md border border-border bg-background px-3 text-sm"
+            className="mt-1 h-9 w-full rounded-md px-3 text-sm"
           />
         </label>
         <label className="text-xs font-medium text-muted-foreground">
@@ -88,7 +88,7 @@ function SourceEditor({
           <input
             value={source.url}
             onChange={(event) => update({ url: event.target.value })}
-            className="mt-1 h-9 w-full rounded-md border border-border bg-background px-3 text-sm"
+            className="mt-1 h-9 w-full rounded-md px-3 text-sm"
           />
         </label>
         <label className="text-xs font-medium text-muted-foreground">
@@ -98,7 +98,7 @@ function SourceEditor({
             onChange={(event) =>
               update({ priorité: Number(event.target.value) as Priority })
             }
-            className="mt-1 h-9 w-full rounded-md border border-border bg-background px-2 text-sm"
+            className="mt-1 h-9 w-full rounded-md px-2 text-sm"
           >
             <option value={0}>P0</option>
             <option value={1}>P1</option>
@@ -120,7 +120,7 @@ function SourceEditor({
               })
             }
             placeholder="20"
-            className="mt-1 h-9 w-full rounded-md border border-border bg-background px-3 text-sm"
+            className="mt-1 h-9 w-full rounded-md px-3 text-sm"
           />
         </label>
         <Button variant="ghost" onClick={remove}>
@@ -238,7 +238,7 @@ export function SourcesView({
 
   return (
     <div className="space-y-4">
-      <Card className="p-4">
+      <div className="panel p-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <SectionTitle>Sources de veille</SectionTitle>
@@ -274,7 +274,7 @@ export function SourcesView({
             </Button>
           </div>
         </div>
-      </Card>
+      </div>
 
       {config.categories.map((category, categoryIndex) => {
         const open = openCategories.has(categoryIndex);
@@ -302,7 +302,7 @@ export function SourcesView({
             </button>
             {open && (
               <div className="border-t border-border bg-muted/20 p-4">
-                <div className="grid gap-3 rounded-lg border border-border bg-background p-3 md:grid-cols-[80px_minmax(220px,1fr)]">
+                <div className="grid gap-3 rounded-lg border border-border bg-muted p-3 md:grid-cols-[80px_minmax(220px,1fr)]">
                   <label className="text-xs font-medium text-muted-foreground">
                     Couleur
                     <input
@@ -313,7 +313,7 @@ export function SourcesView({
                           color: event.target.value,
                         })
                       }
-                      className="mt-1 block h-9 w-full cursor-pointer rounded border border-border bg-background p-1"
+                      className="mt-1 block h-9 w-full cursor-pointer rounded p-1"
                     />
                   </label>
                   <label className="text-xs font-medium text-muted-foreground">
@@ -325,7 +325,7 @@ export function SourcesView({
                           name: event.target.value,
                         })
                       }
-                      className="mt-1 h-9 w-full rounded-md border border-border bg-background px-3 text-sm font-medium"
+                      className="mt-1 h-9 w-full rounded-md px-3 text-sm font-medium"
                     />
                   </label>
                 </div>
