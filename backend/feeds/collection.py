@@ -268,6 +268,22 @@ def fetch_source(
                 forced_tags=_source_tags(source),
                 profile=profile,
             )
+            # filtrage avant stockage ; absent des profils historiques
+            filters = (profile or {}).get("filter", {})
+            text = f"{title} {summary}".casefold()
+            matches = {}
+            for rule in ("include", "exclude"):
+                selected_tags = filters.get(f"{rule}_tags", [])
+                keywords = filters.get(f"{rule}_keywords", [])
+                tag_match = any(tag in tags for tag in selected_tags)
+                keyword_match = any(keyword.casefold() in text for keyword in keywords)
+                matches[rule] = tag_match or keyword_match
+            has_inclusions = filters.get("include_tags") or filters.get(
+                "include_keywords"
+            )
+            if matches["exclude"] or (has_inclusions and not matches["include"]):
+                continue
+
             release_importance, release_reason = release_classification(
                 title, summary, tags
             )

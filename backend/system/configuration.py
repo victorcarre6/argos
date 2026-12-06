@@ -51,6 +51,29 @@ def validate_profile(data: Any) -> list[str]:
     errors = []
     if not str(data.get("name", "")).strip():
         errors.append("name est requis")
+
+    # règles d'ingestion facultatives ; exclusions historiques limitées au score
+    filters = data.get("filter", {})
+    filter_fields = {
+        "include_tags",
+        "include_keywords",
+        "exclude_tags",
+        "exclude_keywords",
+    }
+    if not isinstance(filters, dict):
+        errors.append("filter doit être un objet")
+    else:
+        if set(filters) - filter_fields:
+            errors.append("filter contient une règle inconnue")
+        for field in filter_fields:
+            values = filters.get(field, [])
+            if not isinstance(values, list) or not all(
+                isinstance(value, str) and value.strip() for value in values
+            ):
+                errors.append(
+                    f"filter.{field} doit être une liste de chaînes non vides"
+                )
+
     interests = data.get("interests")
     if not isinstance(interests, list):
         errors.append("interests doit être une liste")
