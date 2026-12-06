@@ -1,0 +1,9 @@
+[Unit]
+Description=Copie périodique des journaux Argos
+
+[Timer]
+OnCalendar=*-*-* *:*:00/15
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

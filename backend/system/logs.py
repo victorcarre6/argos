@@ -1,8 +1,9 @@
-"""Journalisation fichier consommée par le kiosk central de log-host."""
+"""Journalisation locale des flux Argos."""
 
 from __future__ import annotations
 
 import logging
+from logging.handlers import RotatingFileHandler
 import os
 from pathlib import Path
 
@@ -24,9 +25,18 @@ def configure_logging() -> None:
     for stream in STREAMS:
         logger = logging.getLogger(stream)
         logger.setLevel(logging.INFO)
-        logger.propagate = False
         if logger.handlers:
             continue
-        handler = logging.FileHandler(LOG_DIR / f"{stream}.log", encoding="utf-8")
+        try:
+            handler = RotatingFileHandler(
+                LOG_DIR / f"{stream}.log",
+                maxBytes=5 * 1024 * 1024,
+                backupCount=3,
+                encoding="utf-8",
+            )
+        except OSError:
+            logging.basicConfig(level=logging.INFO)
+            continue
+        logger.propagate = False
         handler.setFormatter(_FORMATTER)
         logger.addHandler(handler)

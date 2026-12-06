@@ -1,0 +1,7 @@
+[Unit]
+Description=Copie les journaux Argos locaux vers le NAS
+
+[Service]
+Type=oneshot
+UMask=0027
+ExecStart=/usr/bin/python3 %h/~/argos/systemd/ship-logs.py
