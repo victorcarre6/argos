@@ -29,6 +29,7 @@ export function HealthView({
     completed: "Terminée",
     completed_with_errors: "Terminée avec erreurs",
     failed: "Échec",
+    interrupted: "Interrompue",
   } as const;
   const lastFinishedAt = runs.find((run) => run.finished_at)?.finished_at ?? null;
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 import sqlite3
 
 from feeds.releases import release_classification
-from system.settings import DATABASE_PATH
+from system.settings import DATABASE_PATH, utcnow
 
 
 def connect() -> sqlite3.Connection:
@@ -91,6 +91,12 @@ def initialize() -> None:
                 finished_at TEXT, status TEXT NOT NULL,
                 result_json TEXT, error TEXT
             )""")
+        connection.execute(
+            """UPDATE collection_runs
+            SET status='interrupted', finished_at=?, error=?
+            WHERE status='running'""",
+            (utcnow(), "Collecte interrompue par l’arrêt du processus"),
+        )
         connection.execute("""CREATE TABLE IF NOT EXISTS signal_feedback (
                 article_id TEXT PRIMARY KEY,
                 candidate TEXT NOT NULL CHECK (candidate IN ('good','bad')),

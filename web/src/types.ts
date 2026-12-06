@@ -144,7 +144,7 @@ export type CollectionRun = {
   trigger: "manual" | "systemd";
   started_at: string;
   finished_at: string | null;
-  status: "running" | "completed" | "completed_with_errors" | "failed";
+  status: "running" | "completed" | "completed_with_errors" | "failed" | "interrupted";
   result: AsyncState["result"];
   error: string | null;
 };

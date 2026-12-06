@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import threading
 from typing import Any
 
@@ -8,7 +9,7 @@ from flask import Blueprint, jsonify, request
 
 from feeds.collection import collect
 from system.settings import utcnow
-from system.state import collection_state, state_lock
+from system.state import collection_state, empty_job_state, state_lock
 
 blueprint = Blueprint("fetch", __name__)
 
@@ -35,7 +36,15 @@ def collection() -> Any:
             trigger = request.args.get("trigger", "manual")
             if trigger not in {"manual", "systemd"}:
                 trigger = "manual"
-            threading.Thread(target=collect, args=(trigger,), daemon=True).start()
+            try:
+                threading.Thread(target=collect, args=(trigger,), daemon=True).start()
+            except (RuntimeError, OSError) as exc:
+                logging.getLogger("collect").exception(
+                    "Impossible de lancer la collecte"
+                )
+                collection_state.update(empty_job_state())
+                collection_state.update(finished_at=utcnow(), error=str(exc))
+                return jsonify(collection_state), 500
         status = 202 if collection_state["running"] else 200
         return jsonify(collection_state), status
 

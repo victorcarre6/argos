@@ -400,7 +400,7 @@ def _prune_articles(config: dict[str, Any]) -> int:
     cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
     with connect() as connection:
         result = connection.execute(
-            "DELETE FROM articles WHERE COALESCE(published_at,collected_at) < ?",
+            "DELETE FROM articles WHERE COALESCE(NULLIF(published_at,''),collected_at) < ?",
             (cutoff,),
         )
     return result.rowcount
@@ -530,7 +530,7 @@ def _refresh_ai_outputs(
 
 
 def collect(trigger: str = "manual") -> None:
-    run_id = _start_run(trigger)
+    run_id = None
     with state_lock:
         collection_state.update(
             running=True,
@@ -548,6 +548,7 @@ def collect(trigger: str = "manual") -> None:
             },
         )
     try:
+        run_id = _start_run(trigger)
         config = load_sources_config()
         max_age_days = max(1, int(config.get("collection", {}).get("max_age_days", 14)))
         taxonomy = config.get("tags", {})
@@ -628,6 +629,7 @@ def collect(trigger: str = "manual") -> None:
             "telegram": telegram_result,
             "errors": errors,
         }
+        _finish_run(run_id, "completed_with_errors" if errors else "completed", result)
         with state_lock:
             collection_state.update(running=False, finished_at=utcnow(), result=result)
         logger.info(
@@ -637,9 +639,15 @@ def collect(trigger: str = "manual") -> None:
             pruned,
             result["failed_sources"],
         )
-        _finish_run(run_id, "completed_with_errors" if errors else "completed", result)
     except Exception as exc:
-        with state_lock:
-            collection_state.update(running=False, finished_at=utcnow(), error=str(exc))
         logger.error("Collecte interrompue : %s", exc)
-        _finish_run(run_id, "failed", error=str(exc))
+        try:
+            if run_id is not None:
+                _finish_run(run_id, "failed", error=str(exc))
+        except sqlite3.Error:
+            logger.exception("Impossible de terminer le run SQLite %s", run_id)
+        finally:
+            with state_lock:
+                collection_state.update(
+                    running=False, finished_at=utcnow(), error=str(exc)
+                )
