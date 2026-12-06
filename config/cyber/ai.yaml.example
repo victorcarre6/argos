@@ -1,0 +1,24 @@
+embedding:
+  url: http://192.0.2.10:11434
+  model: nomic-embed-text-v2-moe:latest
+assistant:
+  url: http://192.0.2.10:11434
+  model: qwen3.8:27b
+  timeout_seconds: 180
+  rag:
+    candidate_k: 30
+    final_k: 10
+    query_model: qwen3.6:35b-a3b
+    session_message_limit: 12
+rag:
+  # Le volume /app/data appartient exclusivement au backend cyber.
+  chroma_path: /app/data/chroma
+  index_limit: 2000
+  candidate_k: 10
+  final_k: 4
+  query_model: qwen3.6:35b-a3b
+  split_min_chars: 400
+  chunk_size: 800
+  chunk_overlap: 180
+summary:
+  top_n: 30

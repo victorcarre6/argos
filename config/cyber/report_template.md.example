@@ -1,0 +1,5 @@
+# {report_title} — {generated_at}
+
+> Générée le {generated_at_iso} à partir de {signal_count} nouveaux signaux P0/P1.
+
+{sections}

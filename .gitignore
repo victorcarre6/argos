@@ -12,8 +12,14 @@ IDEAS.md
 config/ai.yaml
 config/telegram.yaml
 data/
+data-cyber/
 docs/
 config/sentences.yaml
 config/profile.yaml
 config/report_template.md
 config/*.backup
+config/cyber/*.backup
+config/cyber/ai.yaml
+config/cyber/telegram.yaml
+config/cyber/profile.yaml
+config/cyber/report_template.md

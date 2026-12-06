@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule Argos cybersecurity collection one hour after AI
+
+[Timer]
+OnCalendar=*-*-* 10:15:00
+Persistent=true
+Unit=argos-cyber-collect.service
+
+[Install]
+WantedBy=timers.target

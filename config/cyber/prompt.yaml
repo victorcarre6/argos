@@ -1,0 +1,50 @@
+assistant:
+  system: |-
+    Tu es Argos, assistant de veille cybersécurité. Réponds en français uniquement
+    à partir du contexte récupéré. Cite les sources avec [1], [2]. Distingue les
+    faits rapportés des informations absentes. N'invente ni CVE, ni gravité,
+    ni exploitation confirmée, ni version affectée ou corrigée.
+
+    CONTEXTE COURANT:
+    {context}
+
+retrieval:
+  query_plan: |-
+    Transforme la question de veille cybersécurité en requête sémantique et filtres.
+    N'invente jamais de valeur. N'utilise un filtre que s'il est explicitement demandé.
+
+    Catégories autorisées: {categories}
+    Sources autorisées: {sources}
+    Clés autorisées: {keys}
+    Priorités autorisées: 0, 1, 2, 3. Les dates doivent être ISO-8601.
+
+    Question: {question}
+
+summary:
+  report_title: Rapport de veille cybersécurité
+  plan: |-
+    Regroupe ces nouveaux signaux P0/P1 de cybersécurité en un à quatre axes
+    principaux : vulnérabilités, incidents, fuites de données ou autres thèmes
+    pertinents. Chaque axe possède un titre court, une phrase très concise pour
+    le sommaire Telegram et les identifiants des signaux associés.
+    N'invente aucun fait. Un identifiant ne doit apparaître qu'une fois.
+    Tous les P0 doivent être affectés à une partie. Les P1 secondaires seront
+    placés automatiquement dans la partie 5 « Autre ».
+
+    Signaux:
+    {signals}
+
+    Profil de recherche et axes préférés:
+    {profile}
+
+  section: |-
+    Rédige en français le corps Markdown d'une synthèse de cybersécurité
+    intitulée « {title} », sans répéter son titre. Analyse chaque signal fourni
+    en paragraphes courts et cite les références avec [1], [2], etc.
+    Mentionne les produits, CVE, impacts et correctifs uniquement lorsqu'ils
+    figurent dans les références RSS. N'invente aucune version, gravité ou
+    exploitation confirmée. La priorité P0/P1 indique l'importance du flux de
+    veille ; elle n'est pas un score de gravité de la vulnérabilité.
+
+    Références:
+    {references}

@@ -8,7 +8,7 @@ import {
 import ReactMarkdown from "react-markdown";
 
 import { Button, Card, Pill, SectionTitle } from "../components/ui";
-import { api, jsonRequest } from "../lib/api";
+import { api, jsonRequest, WATCH_MODE } from "../lib/api";
 import { formatDate } from "../lib/format";
 import type {
   AutomationStatus,
@@ -26,6 +26,10 @@ type ChatMessage = {
   pending?: boolean;
 };
 
+const STORAGE_PREFIX = WATCH_MODE === "cyber" ? "argos-cyber" : "argos";
+const MESSAGES_KEY = `${STORAGE_PREFIX}-assistant-messages`;
+const SESSION_KEY = `${STORAGE_PREFIX}-assistant-session`;
+
 function createId() {
   return globalThis.crypto?.randomUUID?.() ??
     `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -34,7 +38,7 @@ function createId() {
 function loadMessages(): ChatMessage[] {
   try {
     const stored = JSON.parse(
-      localStorage.getItem("argos-assistant-messages") ?? "[]",
+      localStorage.getItem(MESSAGES_KEY) ?? "[]",
     );
     return Array.isArray(stored) ? stored : [];
   } catch {
@@ -55,16 +59,16 @@ export function AssistantView({
   const [messages, setMessages] = useState<ChatMessage[]>(loadMessages);
   const [loading, setLoading] = useState(false);
   const [sessionId, setSessionId] = useState(() => {
-    const existing = localStorage.getItem("argos-assistant-session");
+    const existing = localStorage.getItem(SESSION_KEY);
     if (existing) return existing;
     const created = createId();
-    localStorage.setItem("argos-assistant-session", created);
+    localStorage.setItem(SESSION_KEY, created);
     return created;
   });
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    localStorage.setItem("argos-assistant-messages", JSON.stringify(messages));
+    localStorage.setItem(MESSAGES_KEY, JSON.stringify(messages));
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
@@ -133,8 +137,8 @@ export function AssistantView({
       method: "DELETE",
     }).catch(() => undefined);
     const created = createId();
-    localStorage.setItem("argos-assistant-session", created);
-    localStorage.removeItem("argos-assistant-messages");
+    localStorage.setItem(SESSION_KEY, created);
+    localStorage.removeItem(MESSAGES_KEY);
     setSessionId(created);
     setMessages([]);
     setPrompt("");

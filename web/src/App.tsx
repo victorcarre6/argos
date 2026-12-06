@@ -18,7 +18,7 @@ import {
 
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { TabBar } from "./components/ui";
-import { api, jsonRequest } from "./lib/api";
+import { api, jsonRequest, WATCH_MODE, type WatchMode } from "./lib/api";
 import type {
   AppHealth,
   AsyncState,
@@ -43,6 +43,20 @@ const DataAnalysisView = lazy(() =>
 );
 
 const EMPTY_CONFIG: Config = { tags: {}, categories: [] };
+const WATCH_MODES: Array<{ value: WatchMode; label: string }> = [
+  { value: "ai", label: "IA" },
+  { value: "cyber", label: "Cybersécurité" },
+];
+
+function switchWatchMode(mode: WatchMode) {
+  if (mode === WATCH_MODE) return;
+  const url = new URL(window.location.href);
+  if (mode === "cyber") url.searchParams.set("mode", mode);
+  else url.searchParams.delete("mode");
+
+  window.location.assign(url);
+}
+
 const EMPTY_ASYNC_STATE: AsyncState = {
   running: false,
   started_at: null,
@@ -97,7 +111,7 @@ function AppShell({
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <header className="border-b border-border bg-background/80 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2">
             <img className="size-8" src="/favicon.svg" alt="" />
             <a
@@ -117,7 +131,13 @@ function AppShell({
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <TabBar
+            items={WATCH_MODES}
+            value={WATCH_MODE}
+            onChange={switchWatchMode}
+            className="shrink-0"
+          />
+          <div className="hidden items-center gap-2 text-xs text-muted-foreground md:flex">
             <Activity
               className={`size-4 ${appHealth ? "text-success" : "text-muted-foreground"}`}
             />

@@ -88,12 +88,13 @@ class LogStreamTest(unittest.TestCase):
 
 
 class KioskContractTest(unittest.TestCase):
-    def test_compose_uses_a_local_log_dir(self) -> None:
+    def test_compose_uses_local_log_dirs_for_both_modes(self) -> None:
         compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
 
         self.assertIn("LOG_DIR: /var/log/app", compose)
         self.assertIn('PYTHONUNBUFFERED: "1"', compose)
         self.assertIn("./data/logs:/var/log/app", compose)
+        self.assertIn("./data-cyber/logs:/var/log/app", compose)
         self.assertNotIn("NAS_LOGS", compose)
 
 

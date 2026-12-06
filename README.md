@@ -31,7 +31,37 @@ docker compose up -d --build
 curl --fail http://127.0.0.1:1207/api/health
 ```
 
-L’interface est disponible sur <http://localhost:1207>. Les données de `data/` doivent être conservées entre les reconstructions.
+L’interface est disponible sur <http://localhost:1207>. Les données de `data/` et `data-cyber/` doivent être conservées entre les reconstructions.
+
+## Deux modes de veille
+
+Le sélecteur **IA / Cybersécurité**, dans le header, ouvre deux espaces avec les mêmes vues. Le mode IA conserve son catalogue et son comportement. Le mode cyber démarre avec huit flux RSS publics, sans restriction de technologies ni enrichissement CVE.
+
+| | IA | Cybersécurité |
+|---|---|---|
+| Backend | `api` | `api-cyber` |
+| API publique | `/api/*` | `/api/cyber/*` |
+| Configuration | `config/` | `config/cyber/` |
+| SQLite, Chroma, rapports | `data/` | `data-cyber/` |
+| Collecte quotidienne | 9 h 15 | 10 h 15 |
+| Token du bot dans `.env` | `TELEGRAM_BOT_TOKEN` | `CYBER_TELEGRAM_BOT_TOKEN` |
+
+Les deux backends exécutent le même code dans des processus et volumes séparés. Le backend cyber ajoute une limite mémoire de 700 Mo. Les horaires suivent le fuseau de l’hôte : le décalage est d’une heure entre les démarrages programmés, sans attente de la fin du cycle IA.
+
+Sur docker-host, les backends écrivent leurs logs sur le disque local. Pour la copie NAS vers Kiosk, installer le timer utilisateur décrit dans [la procédure de journalisation](docs/logging.md).
+
+Dans **Cybersécurité → Config → YAML → Profil de recherche**, les listes `filter.include_tags`, `filter.include_keywords`, `filter.exclude_tags` et `filter.exclude_keywords` contrôlent l’ingestion. Une inclusion quelconque suffit ; les exclusions priment. Listes vides : tout accepter. Les mots-clés sont recherchés dans le titre/résumé RSS, sans distinction de casse. Les articles refusés ne sont pas stockés. Les changements de filtre portent sur les ingestions suivantes et ne purgent pas l’historique déjà accepté.
+
+Le bot cyber est dédié : renseigner `CYBER_TELEGRAM_BOT_TOKEN` dans le `.env` hôte, puis `chat_ids` et `enabled: true` dans `config/cyber/telegram.yaml`. Aucun token ne doit être placé dans le YAML. Après synchronisation et build, installer le nouveau timer sur l’hôte :
+
+```bash
+sudo cp systemd/argos-cyber-collect.service systemd/argos-cyber-collect.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now argos-cyber-collect.timer
+curl --fail http://127.0.0.1:1207/api/cyber/health
+```
+
+`rsync.sh` protège les configurations cyber et `data-cyber/` ; seules les configurations absentes sont amorcées. Le filtre est couvert par [`test_feed_filtering.py`](tests/test_feed_filtering.py), l’isolation par [`test_watch_modes.py`](tests/test_watch_modes.py), le navigateur par [`watch_modes.browser.cjs`](tests/watch_modes.browser.cjs).
 
 ## Développement
 

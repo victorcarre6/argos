@@ -1,0 +1,7 @@
+# Bot distinct de la veille IA. Token dans CYBER_TELEGRAM_BOT_TOKEN du .env hôte.
+# Compose le transmet sous TELEGRAM_BOT_TOKEN à ce seul backend.
+enabled: false
+bot_token_env: TELEGRAM_BOT_TOKEN
+chat_ids:
+  user1: ""
+max_message_chars: 3900

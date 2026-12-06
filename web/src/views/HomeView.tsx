@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 
 import { ArticleCard, Reader } from "../components/articles";
 import { Card, Empty, Label, SectionTitle } from "../components/ui";
+import { apiUrl } from "../lib/api";
 import { formatDate } from "../lib/format";
 import type { Article, Config, Stats, SummaryDocument } from "../types";
 
@@ -119,7 +120,7 @@ export function HomeView({
             <SectionTitle>Dernier rapport</SectionTitle>
             {summary.content.trim() && (
               <a
-                href="/api/summary/download"
+                href={apiUrl("/summary/download")}
                 download
                 title="Télécharger le dernier rapport"
                 aria-label="Télécharger le dernier rapport"

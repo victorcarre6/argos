@@ -17,9 +17,13 @@ rsync -az --delete \
   --exclude 'web/node_modules/' \
   --exclude 'web/dist/' \
   --exclude 'data/' \
+  --exclude 'data-cyber/' \
   --exclude 'config/*.yaml' \
   --exclude 'config/*.yml' \
   --exclude 'config/*.md' \
+  --exclude 'config/cyber/*.yaml' \
+  --exclude 'config/cyber/*.yml' \
+  --exclude 'config/cyber/*.md' \
   "$PROJECT_DIR/" "$REMOTE:$DESTINATION"
 
 # Amorce uniquement les configurations absentes. Les fichiers .example ont déjà

@@ -1,0 +1,25 @@
+name: Cybersécurité — toutes technologies
+
+# Vide : aucune restriction. Une correspondance suffit parmi tags et mots-clés.
+# Mots-clés : sous-chaînes du titre/résumé RSS, insensibles à la casse.
+# Les exclusions priment. Les filtres portent sur les prochaines ingestions.
+filter:
+  include_tags: []
+  include_keywords: []
+  exclude_tags: []
+  exclude_keywords: []
+
+# Exemple HPC : include_keywords: [slurm, openssh, linux, lustre, nvidia]
+# Exemple fuites : include_tags: [fuites_de_donnees]
+
+# Pondération facultative des articles acceptés, poids de 1 à 5.
+interests: []
+exclude:
+  tags: []
+  keywords: []
+report_guidance:
+  preferred_axes:
+    - Vulnérabilités et correctifs
+    - Menaces et compromissions
+    - Fuites de données et comptes exposés
+    - Sécurité des infrastructures et systèmes
