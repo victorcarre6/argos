@@ -18,6 +18,17 @@ from system.reports import (  # noqa: E402
 )
 
 
+def _frozen_clock(moment: datetime) -> type:
+    """Return a datetime subclass whose now() is fixed at moment."""
+
+    class FrozenDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return moment.astimezone(tz)
+
+    return FrozenDatetime
+
+
 class ReportHistoryTest(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary_directory = tempfile.TemporaryDirectory()
@@ -61,31 +72,43 @@ class ReportHistoryTest(unittest.TestCase):
         )
 
     def test_compose_adds_date_to_title(self) -> None:
-        with patch("rag.summary_agent.load_report_title", return_value="Synthèse IA"):
-            result = _compose_node(
+        state = {
+            "drafts": [
                 {
-                    "drafts": [
-                        {
-                            "number": 1,
-                            "title": "Sujet",
-                            "overview": "Résumé",
-                            "content": "Texte",
-                        },
-                        {
-                            "number": 5,
-                            "title": "Autre",
-                            "overview": "Aucun autre signal.",
-                            "content": "Aucun autre signal.",
-                        },
-                    ],
-                    "signals": [{}],
-                }
-            )
+                    "number": 1,
+                    "title": "Sujet",
+                    "overview": "Résumé",
+                    "content": "Texte",
+                },
+                {
+                    "number": 5,
+                    "title": "Autre",
+                    "overview": "Aucun autre signal.",
+                    "content": "Aucun autre signal.",
+                },
+            ],
+            "signals": [{}],
+        }
 
-        self.assertRegex(
-            result["document"],
-            r"^# Synthèse IA — \d{2}/\d{2}/\d{4} \d{2}:\d{2} CEST",
-        )
+        # horloge figée : heure d'hiver (CET) puis d'été (CEST)
+        cases = [
+            (datetime(2026, 1, 15, 9, 0, tzinfo=timezone.utc), "15/01/2026 10:00 CET"),
+            (datetime(2026, 7, 15, 9, 0, tzinfo=timezone.utc), "15/07/2026 11:00 CEST"),
+        ]
+        for moment, stamp in cases:
+            with self.subTest(stamp=stamp):
+                with (
+                    patch(
+                        "rag.summary_agent.load_report_title",
+                        return_value="Synthèse IA",
+                    ),
+                    patch("rag.summary_agent.datetime", _frozen_clock(moment)),
+                ):
+                    result = _compose_node(state)
+                self.assertTrue(
+                    result["document"].startswith(f"# Synthèse IA — {stamp}\n")
+                )
+
         self.assertIn("generated_at", result)
         self.assertIn("5. Autre", result["menu"])
         self.assertIn("Réponds le numéro de la partie", result["menu"])
