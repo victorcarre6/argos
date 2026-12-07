@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
-os.environ.setdefault("APP_ROOT", str(ROOT))
+import hermetic  # noqa: E402,F401  APP_ROOT hermétique
 
 from system import telegram  # noqa: E402
 

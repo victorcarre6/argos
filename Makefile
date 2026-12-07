@@ -1,7 +1,10 @@
 # Points d'entrée des tests ; PYTHON surchargeable (ex. PYTHON=python3.12).
 PYTHON ?= python
 
-.PHONY: tnr-refs
+.PHONY: test tnr-refs
+
+test:  ## tests/tdd/, budget 5 s (1,9 s mesurées)
+	PYTHONPATH=backend timeout 5 $(PYTHON) -m unittest discover -s tests/tdd
 
 tnr-refs:  ## seule régénération des références de data/tnr/
 	$(PYTHON) data/tnr/refs.py

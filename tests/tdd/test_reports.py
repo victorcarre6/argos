@@ -1,4 +1,3 @@
-import os
 import sys
 import tempfile
 import unittest
@@ -8,7 +7,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
-os.environ.setdefault("APP_ROOT", str(ROOT))
+import hermetic  # noqa: E402,F401  APP_ROOT hermétique
 
 from rag.summary_agent import _closing_sentence, _compose_node, _save_node  # noqa: E402
 from system.reports import (  # noqa: E402

@@ -7,7 +7,8 @@ from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
-os.environ.setdefault("APP_ROOT", str(ROOT))
+import hermetic  # noqa: E402,F401  APP_ROOT hermétique
+
 temporary_directory = tempfile.TemporaryDirectory()
 os.environ.setdefault(
     "DATABASE_PATH", str(Path(temporary_directory.name) / "monitoring.db")

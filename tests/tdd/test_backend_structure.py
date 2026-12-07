@@ -10,7 +10,8 @@ BACKEND = ROOT / "backend"
 sys.path.insert(0, str(BACKEND))
 
 temporary_directory = tempfile.TemporaryDirectory()
-os.environ["APP_ROOT"] = str(ROOT)
+import hermetic  # noqa: E402,F401  APP_ROOT hermétique
+
 os.environ["DATABASE_PATH"] = str(Path(temporary_directory.name) / "monitoring.db")
 
 from app import app  # noqa: E402
