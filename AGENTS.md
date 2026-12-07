@@ -16,6 +16,8 @@ Self-hosted RSS/Atom watch platform. It collects, tags, scores and deduplicates 
 - `systemd/`: example units for scheduled collection and log shipping.
 - `tests/tdd/`: fast unit tests, mocked (no network, no LLM, no real data); `tests/tnr/`: non-regression on the public feed sample in `data/tnr/`.
 - `data/`: runtime state (SQLite, Chroma, reports), git-ignored except the `data/tnr/` sample.
+- `docs/wiki/`: the **canonical** project wiki (OKF, English, generic), target of `/project-wiki`. Read the relevant pages before a change; record durable knowledge there after it.
+- `scripts/capture.py`: replays the README screenshots on a simulated API (`$PLAYWRIGHT_VENV/bin/python scripts/capture.py`).
 - `lab/` (optional, git-ignored): local notes and tooling of one setup; never required to build or test.
 
 ## Commands
@@ -42,7 +44,7 @@ cd web && npx oxlint && npm run build
 
 ## Working rules
 
-- Read the existing code before changing anything; state the assumptions that change the solution; ask when an ambiguity blocks.
+- Read the existing code and the relevant wiki pages before changing anything; state the assumptions that change the solution; ask when an ambiguity blocks.
 - Define an observable result; for several steps, a short plan with one check per step.
 - Minimal change: no speculative feature, no single-use abstraction, no adjacent refactor. Every changed line traces back to the request.
 - Keep the HTTP contracts under `/api/*` and the Compose service names (`api`, `api-cyber`, `web`).

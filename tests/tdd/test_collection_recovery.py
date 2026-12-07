@@ -1,4 +1,4 @@
-"""Régressions SQLite et HTTP pour le cycle de collecte (lab/docs/QUICK_CATCH.md)."""
+"""Régressions SQLite et HTTP pour le cycle de collecte (docs/wiki/components/collection-pipeline.md)."""
 
 import tempfile
 import threading

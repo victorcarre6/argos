@@ -1,0 +1,9 @@
+# Wiki log
+
+## 2026-12-06
+- **Creation** [Watch modes](/concepts/watch-modes.md)
+- **Creation** [Collection pipeline](/components/collection-pipeline.md)
+- **Creation** [RAG and reports](/components/rag-and-reports.md)
+- **Creation** [Tests and non-regression](/procedures/tests-and-non-regression.md), adapted from earlier internal notes
+- **Creation** [Capture the screenshots](/procedures/capture-screenshots.md)
+- **Creation** [Scheduling](/procedures/scheduling.md), [Telegram bot](/procedures/telegram-bot.md) and [Log shipping](/procedures/log-shipping.md), generic versions of earlier deployment notes

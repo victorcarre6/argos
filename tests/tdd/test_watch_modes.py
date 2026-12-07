@@ -1,4 +1,4 @@
-"""Isolation des instances et configuration : lab/docs/EXPLANATIONS.md."""
+"""Isolation des instances et configuration : docs/wiki/concepts/watch-modes.md."""
 
 import json
 import os

@@ -2,7 +2,7 @@
 
 Usage: python draw.py <full corpus> <full-metrics json> <seed> <output directory>
 Writes the drawn feeds as feeds/<unit>.xml.gz, their manifest and the catalog.
-Plan (frozen in lab/docs/TDD-TNR.md): 40 feeds, cells of 3 feeds or fewer taken
+Plan (docs/wiki/procedures/tests-and-non-regression.md): 40 feeds, cells of 3 feeds or fewer taken
 whole, the rest allocated by largest remainder with at least 1 feed per cell.
 Within each stratum, the path cell (feeds with a recent item carrying an exclude
 keyword of the frozen filter profile) is taken whole and the rest is drawn.

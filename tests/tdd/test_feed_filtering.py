@@ -1,4 +1,4 @@
-"""Contrat des filtres d'ingestion : lab/docs/EXPLANATIONS.md."""
+"""Contrat des filtres d'ingestion : docs/wiki/components/collection-pipeline.md."""
 
 import unittest
 from copy import deepcopy
