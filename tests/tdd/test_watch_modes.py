@@ -1,4 +1,4 @@
-"""Isolation des instances et configuration : ../docs/EXPLANATIONS.md."""
+"""Isolation des instances et configuration : lab/docs/EXPLANATIONS.md."""
 
 import json
 import os

@@ -15,7 +15,12 @@ data/*
 !data/tnr/
 data/tnr/*.local.json
 data-cyber/
-docs/
+# suivi interne et outillage local
+lab/
+# docs/ : seuls le wiki et les captures sont publics
+/docs/*
+!/docs/wiki/
+!/docs/screenshots/
 config/sentences.yaml
 config/profile.yaml
 config/report_template.md

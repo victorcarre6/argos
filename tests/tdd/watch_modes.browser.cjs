@@ -1,4 +1,4 @@
-// Vérification navigateur sans Ollama ni Telegram : ../docs/EXPLANATIONS.md.
+// Vérification navigateur sans Ollama ni Telegram : lab/docs/EXPLANATIONS.md.
 // Après le build : node tests/tdd/watch_modes.browser.cjs (playwright-core requis).
 const assert = require("node:assert/strict");
 const { createServer } = require("node:http");
