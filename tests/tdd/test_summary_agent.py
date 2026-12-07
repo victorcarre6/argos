@@ -316,7 +316,7 @@ class SummaryAgentTest(unittest.TestCase):
         errors = []
         expected = {"generated": True, "signals": 2, "sections": 1}
         with (
-            patch("rag.indexing.sync_index", side_effect=RuntimeError("ollama-host down")),
+            patch("rag.indexing.sync_index", side_effect=RuntimeError("index down")),
             patch("rag.indexing.index_status", return_value={"pending": True}),
             patch(
                 "rag.summary_agent.generate_summary", return_value=expected
@@ -331,7 +331,7 @@ class SummaryAgentTest(unittest.TestCase):
         self.assertTrue(telegram["sent"])
         generate.assert_called_once()
         send.assert_called_once()
-        self.assertIn("Index RAG: ollama-host down", errors)
+        self.assertIn("Index RAG: index down", errors)
 
         with (
             patch("rag.indexing.sync_index", return_value={"indexed": 2}),

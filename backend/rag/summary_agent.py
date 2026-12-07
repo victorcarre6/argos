@@ -200,7 +200,7 @@ def _plan_node(state: SummaryState) -> SummaryState:
         profile=json.dumps(load_profile_config(), ensure_ascii=False),
     )
     planner = chat_model().with_structured_output(SummaryPlan, method="json_schema")
-    _progress("Planification des thèmes par ollama-host", 1, 8)
+    _progress("Planification des thèmes par le LLM", 1, 8)
     try:
         plan = planner.invoke(instruction)
         if not isinstance(plan, SummaryPlan):

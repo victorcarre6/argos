@@ -48,7 +48,7 @@ Le sélecteur **IA / Cybersécurité**, dans le header, ouvre deux espaces avec 
 
 Les deux backends exécutent le même code dans des processus et volumes séparés. Le backend cyber ajoute une limite mémoire de 700 Mo. Les horaires suivent le fuseau de l’hôte : le décalage est d’une heure entre les démarrages programmés, sans attente de la fin du cycle IA.
 
-Sur docker-host, les backends écrivent leurs logs sur le disque local. Pour la copie NAS vers Kiosk, installer le timer utilisateur décrit dans [la procédure de journalisation](docs/logging.md).
+Sur l'hôte Docker, les backends écrivent leurs logs sur le disque local. Pour la copie NAS vers Kiosk, installer le timer utilisateur décrit dans [la procédure de journalisation](docs/logging.md).
 
 Dans **Cybersécurité → Config → YAML → Profil de recherche**, les listes `filter.include_tags`, `filter.include_keywords`, `filter.exclude_tags` et `filter.exclude_keywords` contrôlent l’ingestion. Une inclusion quelconque suffit ; les exclusions priment. Listes vides : tout accepter. Les mots-clés sont recherchés dans le titre/résumé RSS, sans distinction de casse. Les articles refusés ne sont pas stockés. Les changements de filtre portent sur les ingestions suivantes et ne purgent pas l’historique déjà accepté.
 

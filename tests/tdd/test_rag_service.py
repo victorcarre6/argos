@@ -208,12 +208,12 @@ class RagMetadataTest(unittest.TestCase):
         )
 
     def test_failed_indexing_stays_pending_until_the_next_success(self) -> None:
-        with patch("rag.indexing._sync_index", side_effect=RuntimeError("ollama-host down")):
-            with self.assertRaisesRegex(RuntimeError, "ollama-host down"):
+        with patch("rag.indexing._sync_index", side_effect=RuntimeError("index down")):
+            with self.assertRaisesRegex(RuntimeError, "index down"):
                 sync_index()
         failed = index_status()
         self.assertTrue(failed["pending"])
-        self.assertEqual("ollama-host down", failed["last_error"])
+        self.assertEqual("index down", failed["last_error"])
 
         expected = {"indexed": 2, "unchanged": 3, "deleted_chunks": 0}
         with patch("rag.indexing._sync_index", return_value=expected):

@@ -4,4 +4,7 @@ Description=Copie les journaux Argos locaux vers le NAS
 [Service]
 Type=oneshot
 UMask=0027
-ExecStart=/usr/bin/python3 %h/~/argos/systemd/ship-logs.py
+# Adapter le chemin de la copie déployée et le partage de destination
+# (systemctl --user edit argos-ship-logs.service).
+Environment=ARGOS_LOG_SHARE=/srv/logs
+ExecStart=/usr/bin/python3 %h/argos/systemd/ship-logs.py

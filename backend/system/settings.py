@@ -84,7 +84,7 @@ def load_ai_config() -> dict[str, Any]:
         config,
         "embedding",
         {
-            "url": "http://192.0.2.11:11434",
+            "url": "http://ollama.example.lan:11434",
             "model": "nomic-embed-text-v2-moe:latest",
         },
     )
@@ -92,7 +92,7 @@ def load_ai_config() -> dict[str, Any]:
         config,
         "assistant",
         {
-            "url": "http://192.0.2.11:11434",
+            "url": "http://ollama.example.lan:11434",
             "model": "qwen3.6:27b",
             "timeout_seconds": 180,
         },

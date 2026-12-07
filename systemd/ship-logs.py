@@ -10,8 +10,7 @@ import socket
 import sys
 from tempfile import NamedTemporaryFile
 
-
-LOG_ROOT = Path("/srv/share/logs")
+LOG_ROOT = Path(os.environ.get("ARGOS_LOG_SHARE", "/srv/logs"))
 STREAMS = ("api", "collect", "telegram")
 MODES = {"ia": "data", "cyber": "data-cyber"}
 BACKUPS = 3

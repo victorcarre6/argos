@@ -32,7 +32,7 @@ def assistant() -> Any:
         return jsonify(answer(prompt, session_id))
     except Exception as exc:
         logger.warning("Assistant indisponible : %s", exc)
-        return jsonify(error=f"Assistant ollama-host indisponible : {exc}"), 503
+        return jsonify(error=f"Assistant indisponible : {exc}"), 503
 
 
 @blueprint.delete("/api/assistant/session/<session_id>")
