@@ -1,0 +1,682 @@
+{
+ "now": "2026-12-06T09:20:00+01:00",
+ "sources": {
+  "app": {
+   "name": "Argos",
+   "description": "Veille IA fictive"
+  },
+  "collection": {
+   "max_age_days": 30
+  },
+  "tags": {
+   "release": [
+    "release",
+    "version"
+   ],
+   "open-weights": [
+    "weights",
+    "open"
+   ],
+   "agents": [
+    "agent",
+    "tool call"
+   ],
+   "tooling": [
+    "sdk",
+    "cli"
+   ],
+   "securite": [
+    "advisory",
+    "cve",
+    "vulnerability"
+   ],
+   "rag": [
+    "retrieval",
+    "rerank"
+   ]
+  },
+  "categories": [
+   {
+    "name": "Modèles",
+    "color": "#2563eb",
+    "sources": [
+     {
+      "name": "Example Releases",
+      "url": "https://example.org/releases.xml",
+      "keys": [
+       "Modèles"
+      ],
+      "tags": [
+       "release"
+      ],
+      "priorité": 0
+     },
+     {
+      "name": "Example Model Hub",
+      "url": "https://example.org/hub.xml",
+      "keys": [
+       "Modèles"
+      ],
+      "tags": [
+       "open-weights"
+      ],
+      "priorité": 1
+     }
+    ]
+   },
+   {
+    "name": "Agents",
+    "color": "#7c3aed",
+    "sources": [
+     {
+      "name": "Example Agents Blog",
+      "url": "https://example.org/agents.xml",
+      "keys": [
+       "Agents"
+      ],
+      "tags": [
+       "agents"
+      ],
+      "priorité": 1
+     },
+     {
+      "name": "Example Docs",
+      "url": "https://example.com/docs.xml",
+      "keys": [
+       "Outillage"
+      ],
+      "tags": [
+       "tooling"
+      ],
+      "priorité": 2
+     }
+    ]
+   },
+   {
+    "name": "Sécurité",
+    "color": "#dc2626",
+    "sources": [
+     {
+      "name": "Example Security",
+      "url": "https://example.org/security.xml",
+      "keys": [
+       "Sécurité"
+      ],
+      "tags": [
+       "securite"
+      ],
+      "priorité": 0
+     }
+    ]
+   },
+   {
+    "name": "Recherche",
+    "color": "#059669",
+    "sources": [
+     {
+      "name": "Example Research",
+      "url": "https://example.org/papers.xml",
+      "keys": [
+       "Recherche"
+      ],
+      "tags": [
+       "rag"
+      ],
+      "priorité": 1
+     },
+     {
+      "name": "Example Weekly",
+      "url": "https://example.com/weekly.xml",
+      "keys": [
+       "Veille"
+      ],
+      "tags": [],
+      "priorité": 3
+     }
+    ]
+   }
+  ]
+ },
+ "articles": [
+  {
+   "id": "a01",
+   "title": "Lorem 2.4 released",
+   "url": "https://example.org/item/1",
+   "source": "Example Releases",
+   "category": "Modèles",
+   "summary": "Corrige le chargement des poids quantifiés.",
+   "published_at": "2026-12-06T07:30:00Z",
+   "collected_at": "2026-12-06T08:15:00Z",
+   "score": 92,
+   "tags": [
+    "release"
+   ],
+   "keys": [
+    "Modèles"
+   ],
+   "priorité": 0,
+   "view": false,
+   "candidate": "good",
+   "release_importance": "minor",
+   "release_reason": null
+  },
+  {
+   "id": "a02",
+   "title": "Ipsum 0.9: longer default context",
+   "url": "https://example.org/item/2",
+   "source": "Example Releases",
+   "category": "Modèles",
+   "summary": "Contexte par défaut porté à 64 k jetons.",
+   "published_at": "2026-12-06T06:30:00Z",
+   "collected_at": "2026-12-06T08:15:00Z",
+   "score": 81,
+   "tags": [
+    "release"
+   ],
+   "keys": [
+    "Modèles"
+   ],
+   "priorité": 1,
+   "view": false,
+   "candidate": null,
+   "release_importance": "minor",
+   "release_reason": null
+  },
+  {
+   "id": "a03",
+   "title": "Ipsum advisory: path traversal in model loader",
+   "url": "https://example.org/item/3",
+   "source": "Example Security",
+   "category": "Sécurité",
+   "summary": "Lecture de fichiers hors du dossier des modèles, corrigée en 0.9.1.",
+   "published_at": "2026-12-06T05:30:00Z",
+   "collected_at": "2026-12-06T08:15:00Z",
+   "score": 95,
+   "tags": [
+    "securite"
+   ],
+   "keys": [
+    "Sécurité"
+   ],
+   "priorité": 0,
+   "view": false,
+   "candidate": "good",
+   "release_importance": null,
+   "release_reason": null
+  },
+  {
+   "id": "a04",
+   "title": "Ipsum advisory: oversized request",
+   "url": "https://example.org/item/4",
+   "source": "Example Security",
+   "category": "Sécurité",
+   "summary": "Déni de service par requête trop longue.",
+   "published_at": "2026-12-05T07:30:00Z",
+   "collected_at": "2026-12-05T08:15:00Z",
+   "score": 78,
+   "tags": [
+    "securite"
+   ],
+   "keys": [
+    "Sécurité"
+   ],
+   "priorité": 1,
+   "view": true,
+   "candidate": null,
+   "release_importance": null,
+   "release_reason": null
+  },
+  {
+   "id": "a05",
+   "title": "Dolor 1.3: retry failed tool calls",
+   "url": "https://example.org/item/5",
+   "source": "Example Agents Blog",
+   "category": "Agents",
+   "summary": "Reprise d'une étape après l'échec d'un outil.",
+   "published_at": "2026-12-05T06:30:00Z",
+   "collected_at": "2026-12-05T08:15:00Z",
+   "score": 84,
+   "tags": [
+    "agents",
+    "release"
+   ],
+   "keys": [
+    "Agents"
+   ],
+   "priorité": 1,
+   "view": false,
+   "candidate": null,
+   "release_importance": "minor",
+   "release_reason": null
+  },
+  {
+   "id": "a06",
+   "title": "Configuring tool timeouts in Dolor",
+   "url": "https://example.org/item/6",
+   "source": "Example Docs",
+   "category": "Agents",
+   "summary": "Guide de configuration des délais d'outils.",
+   "published_at": "2026-12-05T05:30:00Z",
+   "collected_at": "2026-12-05T08:15:00Z",
+   "score": 66,
+   "tags": [
+    "tooling"
+   ],
+   "keys": [
+    "Agents"
+   ],
+   "priorité": 2,
+   "view": false,
+   "candidate": null,
+   "release_importance": null,
+   "release_reason": null
+  },
+  {
+   "id": "a07",
+   "title": "Cross-encoder or rank fusion?",
+   "url": "https://example.org/item/7",
+   "source": "Example Research",
+   "category": "Recherche",
+   "summary": "Comparaison de deux méthodes de reranking sur un corpus public.",
+   "published_at": "2026-12-04T07:30:00Z",
+   "collected_at": "2026-12-04T08:15:00Z",
+   "score": 74,
+   "tags": [
+    "rag"
+   ],
+   "keys": [
+    "Recherche"
+   ],
+   "priorité": 1,
+   "view": false,
+   "candidate": null,
+   "release_importance": null,
+   "release_reason": null
+  },
+  {
+   "id": "a08",
+   "title": "Sit 3B: a small open-weights model",
+   "url": "https://example.org/item/8",
+   "source": "Example Model Hub",
+   "category": "Modèles",
+   "summary": "Nouveau modèle fictif de 3 milliards de paramètres.",
+   "published_at": "2026-12-04T06:30:00Z",
+   "collected_at": "2026-12-04T08:15:00Z",
+   "score": 70,
+   "tags": [
+    "open-weights"
+   ],
+   "keys": [
+    "Modèles"
+   ],
+   "priorité": 1,
+   "view": true,
+   "candidate": null,
+   "release_importance": "major",
+   "release_reason": null
+  },
+  {
+   "id": "a09",
+   "title": "Amet CLI 0.4.2",
+   "url": "https://example.org/item/9",
+   "source": "Example Docs",
+   "category": "Agents",
+   "summary": "Correctifs mineurs de la ligne de commande.",
+   "published_at": "2026-12-04T05:30:00Z",
+   "collected_at": "2026-12-04T08:15:00Z",
+   "score": 48,
+   "tags": [
+    "tooling",
+    "release"
+   ],
+   "keys": [
+    "Agents"
+   ],
+   "priorité": 2,
+   "view": false,
+   "candidate": null,
+   "release_importance": "patch",
+   "release_reason": null
+  },
+  {
+   "id": "a10",
+   "title": "Consectetur: evaluating long-context retrieval",
+   "url": "https://example.org/item/10",
+   "source": "Example Research",
+   "category": "Recherche",
+   "summary": "Banc d'essai fictif sur la recherche en contexte long.",
+   "published_at": "2026-12-03T07:30:00Z",
+   "collected_at": "2026-12-03T08:15:00Z",
+   "score": 58,
+   "tags": [
+    "rag"
+   ],
+   "keys": [
+    "Recherche"
+   ],
+   "priorité": 2,
+   "view": false,
+   "candidate": null,
+   "release_importance": null,
+   "release_reason": null
+  },
+  {
+   "id": "a11",
+   "title": "Weekly digest #42",
+   "url": "https://example.org/item/11",
+   "source": "Example Weekly",
+   "category": "Recherche",
+   "summary": "Résumé hebdomadaire de la veille.",
+   "published_at": "2026-12-03T06:30:00Z",
+   "collected_at": "2026-12-03T08:15:00Z",
+   "score": 31,
+   "tags": [],
+   "keys": [
+    "Recherche"
+   ],
+   "priorité": 3,
+   "view": false,
+   "candidate": null,
+   "release_importance": null,
+   "release_reason": null
+  },
+  {
+   "id": "a12",
+   "title": "Lorem 2.5 release candidate",
+   "url": "https://example.org/item/12",
+   "source": "Example Releases",
+   "category": "Modèles",
+   "summary": "Version candidate pour la branche 2.5.",
+   "published_at": "2026-12-03T05:30:00Z",
+   "collected_at": "2026-12-03T08:15:00Z",
+   "score": 55,
+   "tags": [
+    "release"
+   ],
+   "keys": [
+    "Modèles"
+   ],
+   "priorité": 2,
+   "view": true,
+   "candidate": null,
+   "release_importance": "prerelease",
+   "release_reason": null
+  }
+ ],
+ "favorites": [
+  "a01",
+  "a03",
+  "a07"
+ ],
+ "stats": {
+  "total": 12,
+  "sources": 7,
+  "collected_sources": 7,
+  "new_signals": 7,
+  "priority_one_recent": 5,
+  "priority_zero_recent": 2,
+  "last_collection": "2026-12-06T08:15:00Z",
+  "last_collection_sources": 7,
+  "last_collection_failed_sources": 1,
+  "last_collection_successful_sources": 6
+ },
+ "refresh": {
+  "running": false,
+  "started_at": "2026-12-06T08:14:00Z",
+  "finished_at": "2026-12-06T08:15:30Z",
+  "result": {
+   "sources": 7,
+   "failed_sources": 1,
+   "articles": 12,
+   "new": 7,
+   "duplicates": 2,
+   "summary": {
+    "generated": true,
+    "signals": 7,
+    "sections": 5,
+    "planning_mode": null,
+    "path": "report_261206_0915.md"
+   },
+   "errors": [
+    "Example Weekly : HTTP 503"
+   ]
+  },
+  "error": null,
+  "progress": {
+   "stage": "idle",
+   "label": "Terminé",
+   "percent": 100,
+   "completed": 7,
+   "total": 7,
+   "failed": 1
+  }
+ },
+ "health_app": {
+  "uptime_seconds": 273600,
+  "storage_bytes": 18350080,
+  "signals_total": 12,
+  "signals_p0": 2,
+  "signals_p1": 5,
+  "sources_healthy": 6,
+  "sources_failing": 1,
+  "assistant": {
+   "available": true,
+   "url": "http://ollama.example.lan:11434",
+   "model": "example-llm:8b",
+   "error": null
+  },
+  "telegram": {
+   "enabled": false,
+   "ready": false,
+   "token_configured": false,
+   "chat_configured": false,
+   "max_message_chars": 3900,
+   "report_pending": false,
+   "last_sent_at": null
+  },
+  "automation": {
+   "configured": true,
+   "calendar": "*-*-* 09:15:00",
+   "times": [
+    "09:15"
+   ],
+   "persistent": true
+  },
+  "rag_index": {
+   "pending": false,
+   "last_attempt_at": "2026-12-06T08:15:40Z",
+   "last_success_at": "2026-12-06T08:15:40Z",
+   "last_error": null
+  }
+ },
+ "health_sources": [
+  {
+   "source": "Example Releases",
+   "category": "Modèles",
+   "url": "https://example.org/releases.xml",
+   "last_attempt_at": "2026-12-06T08:14:10Z",
+   "last_success_at": "2026-12-06T08:14:10Z",
+   "latency_ms": 180,
+   "http_status": 200,
+   "last_error": null,
+   "last_item_count": 2,
+   "total_successes": 40,
+   "total_failures": 0
+  },
+  {
+   "source": "Example Model Hub",
+   "category": "Modèles",
+   "url": "https://example.org/hub.xml",
+   "last_attempt_at": "2026-12-06T08:14:10Z",
+   "last_success_at": "2026-12-06T08:14:10Z",
+   "latency_ms": 217,
+   "http_status": 200,
+   "last_error": null,
+   "last_item_count": 3,
+   "total_successes": 39,
+   "total_failures": 1
+  },
+  {
+   "source": "Example Agents Blog",
+   "category": "Agents",
+   "url": "https://example.org/agents.xml",
+   "last_attempt_at": "2026-12-06T08:14:10Z",
+   "last_success_at": "2026-12-06T08:14:10Z",
+   "latency_ms": 254,
+   "http_status": 200,
+   "last_error": null,
+   "last_item_count": 4,
+   "total_successes": 38,
+   "total_failures": 0
+  },
+  {
+   "source": "Example Docs",
+   "category": "Agents",
+   "url": "https://example.com/docs.xml",
+   "last_attempt_at": "2026-12-06T08:14:10Z",
+   "last_success_at": "2026-12-06T08:14:10Z",
+   "latency_ms": 291,
+   "http_status": 200,
+   "last_error": null,
+   "last_item_count": 2,
+   "total_successes": 37,
+   "total_failures": 1
+  },
+  {
+   "source": "Example Security",
+   "category": "Sécurité",
+   "url": "https://example.org/security.xml",
+   "last_attempt_at": "2026-12-06T08:14:10Z",
+   "last_success_at": "2026-12-06T08:14:10Z",
+   "latency_ms": 328,
+   "http_status": 200,
+   "last_error": null,
+   "last_item_count": 3,
+   "total_successes": 36,
+   "total_failures": 0
+  },
+  {
+   "source": "Example Research",
+   "category": "Recherche",
+   "url": "https://example.org/papers.xml",
+   "last_attempt_at": "2026-12-06T08:14:10Z",
+   "last_success_at": "2026-12-06T08:14:10Z",
+   "latency_ms": 365,
+   "http_status": 200,
+   "last_error": null,
+   "last_item_count": 4,
+   "total_successes": 35,
+   "total_failures": 1
+  },
+  {
+   "source": "Example Weekly",
+   "category": "Recherche",
+   "url": "https://example.com/weekly.xml",
+   "last_attempt_at": "2026-12-06T08:14:10Z",
+   "last_success_at": null,
+   "latency_ms": 402,
+   "http_status": 503,
+   "last_error": "HTTP 503",
+   "last_item_count": 0,
+   "total_successes": 34,
+   "total_failures": 3
+  }
+ ],
+ "runs": [
+  {
+   "id": 3,
+   "trigger": "systemd",
+   "started_at": "2026-12-06T08:14:00Z",
+   "finished_at": "2026-12-06T08:15:30Z",
+   "status": "completed_with_errors",
+   "result": {
+    "sources": 7,
+    "failed_sources": 1,
+    "articles": 12,
+    "new": 7,
+    "duplicates": 2,
+    "summary": {
+     "generated": true,
+     "signals": 7,
+     "sections": 5,
+     "planning_mode": null,
+     "path": "report_261206_0915.md"
+    },
+    "errors": [
+     "Example Weekly : HTTP 503"
+    ]
+   },
+   "error": null
+  },
+  {
+   "id": 2,
+   "trigger": "systemd",
+   "started_at": "2026-12-05T08:14:00Z",
+   "finished_at": "2026-12-05T08:15:10Z",
+   "status": "completed",
+   "result": {
+    "sources": 7,
+    "failed_sources": 0,
+    "articles": 10,
+    "new": 5,
+    "duplicates": 1,
+    "summary": {
+     "generated": true,
+     "signals": 7,
+     "sections": 5,
+     "planning_mode": null,
+     "path": "report_261206_0915.md"
+    },
+    "errors": []
+   },
+   "error": null
+  },
+  {
+   "id": 1,
+   "trigger": "manual",
+   "started_at": "2026-12-04T17:02:00Z",
+   "finished_at": "2026-12-04T17:03:05Z",
+   "status": "completed",
+   "result": {
+    "sources": 7,
+    "failed_sources": 0,
+    "articles": 9,
+    "new": 4,
+    "duplicates": 0,
+    "summary": {
+     "generated": true,
+     "signals": 7,
+     "sections": 5,
+     "planning_mode": null,
+     "path": "report_261206_0915.md"
+    },
+    "errors": []
+   },
+   "error": null
+  }
+ ],
+ "assistant_messages": [
+  {
+   "id": "m1",
+   "role": "user",
+   "content": "Quels avis de sécurité cette semaine ?"
+  },
+  {
+   "id": "m2",
+   "role": "assistant",
+   "content": "Deux avis fictifs visent le serveur **Ipsum** : une lecture de fichiers hors du dossier des modèles [1] et un déni de service par requête trop longue [2]. La version 0.9.1 corrige les deux.",
+   "model": "example-llm:8b",
+   "sourceCount": 2
+  }
+ ],
+ "config_files": {
+  "sources": "config/sources.yml",
+  "ai": "config/ai.yaml.example",
+  "telegram": "config/telegram.yaml.example",
+  "prompt": "config/prompt.yaml",
+  "profile": "config/profile.yaml.example",
+  "report_template": "config/report_template.md.example",
+  "views": "config/views.yaml"
+ },
+ "summary": "examples/report_261206_0915.md"
+}
