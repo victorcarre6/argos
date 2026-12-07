@@ -7,7 +7,7 @@ import yaml
 
 from feeds.collection import _source_tags
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 ALLOWED_KEYS = {
     "recherche",
     "LLM",

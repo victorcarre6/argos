@@ -14,7 +14,7 @@ import yaml
 from rag.prompts import validate_prompt_config, validate_report_template
 from system.configuration import validate, validate_profile, validate_views
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 CYBER_CONFIG = ROOT / "config/cyber"
 
 # Chaque appel importe le backend dans un processus indépendant, comme Compose.

@@ -61,7 +61,7 @@ sudo systemctl enable --now argos-cyber-collect.timer
 curl --fail http://127.0.0.1:1207/api/cyber/health
 ```
 
-`rsync.sh` protège les configurations cyber et `data-cyber/` ; seules les configurations absentes sont amorcées. Le filtre est couvert par [`test_feed_filtering.py`](tests/test_feed_filtering.py), l’isolation par [`test_watch_modes.py`](tests/test_watch_modes.py), le navigateur par [`watch_modes.browser.cjs`](tests/watch_modes.browser.cjs).
+`rsync.sh` protège les configurations cyber et `data-cyber/` ; seules les configurations absentes sont amorcées. Le filtre est couvert par [`test_feed_filtering.py`](tests/tdd/test_feed_filtering.py), l’isolation par [`test_watch_modes.py`](tests/tdd/test_watch_modes.py), le navigateur par [`watch_modes.browser.cjs`](tests/tdd/watch_modes.browser.cjs).
 
 ## Développement
 
@@ -93,7 +93,7 @@ Les secrets, notamment `TELEGRAM_BOT_TOKEN`, doivent rester dans `.env` et ne ja
 ```bash
 ruff check backend tests
 black --check backend tests
-PYTHONPATH=backend python -m unittest discover -s tests
+PYTHONPATH=backend python -m unittest discover -s tests/tdd
 npm --prefix web run lint
 npm --prefix web run build
 docker compose config --quiet

@@ -10,7 +10,7 @@ from rag.prompts import load_prompt, load_report_title, validate_prompt_config
 
 class PromptConfigurationTest(unittest.TestCase):
     def test_repository_prompt_file_has_every_required_variable(self) -> None:
-        path = Path(__file__).resolve().parents[1] / "config/prompt.yaml"
+        path = Path(__file__).resolve().parents[2] / "config/prompt.yaml"
         config = yaml.safe_load(path.read_text(encoding="utf-8"))
         self.assertEqual([], validate_prompt_config(config))
 

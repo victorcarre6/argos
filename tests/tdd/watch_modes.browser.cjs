@@ -1,12 +1,12 @@
 // Vérification navigateur sans Ollama ni Telegram : ../docs/EXPLANATIONS.md.
-// Après le build : node tests/watch_modes.browser.cjs (playwright-core requis).
+// Après le build : node tests/tdd/watch_modes.browser.cjs (playwright-core requis).
 const assert = require("node:assert/strict");
 const { createServer } = require("node:http");
 const { readFile } = require("node:fs/promises");
 const path = require("node:path");
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright-core");
 
-const dist = path.resolve(__dirname, "../web/dist");
+const dist = path.resolve(__dirname, "../../web/dist");
 const requests = [];
 const server = createServer(async (request, response) => {
   const url = new URL(request.url, "http://localhost");

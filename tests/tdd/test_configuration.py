@@ -14,7 +14,7 @@ from feeds.database import connect, initialize
 
 class ConfigurationTest(unittest.TestCase):
     def test_profile_and_report_template_examples_are_valid(self) -> None:
-        root = Path(__file__).resolve().parents[1]
+        root = Path(__file__).resolve().parents[2]
         profile = yaml.safe_load(
             (root / "config/profile.yaml.example").read_text(encoding="utf-8")
         )
