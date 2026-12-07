@@ -1,0 +1,27 @@
+{
+ "signals": [
+  {"id": "s1"},
+  {"id": "s2"},
+  {"id": "s3"}
+ ],
+ "drafts": [
+  {
+   "number": 1,
+   "title": "Modèles et versions",
+   "overview": "Une version mineure fictive corrige le chargement des poids.",
+   "content": "La version 2.4 de l'outil fictif Lorem corrige le chargement des poids [1 – P0].\n\n### Sources\n\n[1 – P0] [Lorem 2.4 released](https://example.org/lorem/2.4) — Example Releases (01/12/2026)"
+  },
+  {
+   "number": 2,
+   "title": "Sécurité",
+   "overview": "Deux avis fictifs concernent un serveur d'inférence.",
+   "content": "Deux avis fictifs visent le serveur Ipsum [2 – P0] [3 – P1].\n\n### Sources\n\n[2 – P0] [Ipsum advisory A](https://example.org/ipsum/a) — Example Security (02/12/2026)\n\n[3 – P1] [Ipsum advisory B](https://example.org/ipsum/b) — Example Security (03/12/2026)"
+  },
+  {
+   "number": 3,
+   "title": "Autre",
+   "overview": "Aucun autre signal notable.",
+   "content": "Aucun autre signal notable dans cette collecte."
+  }
+ ]
+}

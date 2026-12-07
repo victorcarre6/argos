@@ -1,0 +1,909 @@
+{
+ "captured_at": "2026-12-06T16:09:47.052785+00:00",
+ "seed": 20261207,
+ "units": [
+  {
+   "unit": "ia-000",
+   "mode": "ia",
+   "category": "Aggrégateurs",
+   "type": "article",
+   "stratum": "ia|Aggrégateurs|article",
+   "source": {
+    "keys": [
+     "recherche",
+     "Newsletter"
+    ],
+    "name": "Hugging Face — Daily Papers",
+    "priorité": 1,
+    "url": "https://papers.takara.ai/api/feed"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-000.xml.gz",
+   "bytes": 91315,
+   "sha256": "66813c115042aba01f8a52ac25a0e9b81ca7ffdba476f762c4ee5b630c006dfd"
+  },
+  {
+   "unit": "ia-001",
+   "mode": "ia",
+   "category": "Aggrégateurs",
+   "type": "article",
+   "stratum": "ia|Aggrégateurs|article",
+   "source": {
+    "keys": [
+     "recherche",
+     "Deep Learning"
+    ],
+    "name": "Papers with Code — Latest",
+    "priorité": 1,
+    "url": "https://paperswithcode.com/feeds/latest"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-001.xml.gz",
+   "bytes": 1542262,
+   "sha256": "9e79539bccf8f27ded47d66315cc4ab3c0e45c564f54edcde93eba9ebfed1cc3",
+   "redacted": "third-party client-side keys replaced by REDACTED"
+  },
+  {
+   "unit": "ia-010",
+   "mode": "ia",
+   "category": "Aggrégateurs",
+   "type": "article",
+   "stratum": "ia|Aggrégateurs|article",
+   "source": {
+    "keys": [
+     "Newsletter",
+     "LLM"
+    ],
+    "name": "The Decoder",
+    "priorité": 3,
+    "url": "https://the-decoder.com/feed/"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-010.xml.gz",
+   "bytes": 20844,
+   "sha256": "25cd3421ca6b5a3eda59556574f1b94bbc0dee9cd051116d78bd54db69ba6c03"
+  },
+  {
+   "unit": "ia-011",
+   "mode": "ia",
+   "category": "Aggrégateurs",
+   "type": "article",
+   "stratum": "ia|Aggrégateurs|article",
+   "source": {
+    "keys": [
+     "Newsletter",
+     "Politique",
+     "LLM"
+    ],
+    "name": "Last Week in AI",
+    "priorité": 3,
+    "url": "https://lastweekin.ai/feed"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-011.xml.gz",
+   "bytes": 316645,
+   "sha256": "c7f08fc1d5327b43da8163bdf27feedb740a9d2c225ba4c3b6dfc6e322e84e31"
+  },
+  {
+   "unit": "ia-017",
+   "mode": "ia",
+   "category": "Laboratoires et providers",
+   "type": "article",
+   "stratum": "ia|Laboratoires et providers|article",
+   "source": {
+    "keys": [
+     "LLM",
+     "Deep Learning"
+    ],
+    "name": "Google AI",
+    "priorité": 0,
+    "url": "https://blog.google/technology/ai/rss/"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-017.xml.gz",
+   "bytes": 30348,
+   "sha256": "33edb408d5d87c49b98586c3e10ca22e3014c0e1c353c556baec8f653f258fda"
+  },
+  {
+   "unit": "ia-021",
+   "mode": "ia",
+   "category": "Laboratoires et providers",
+   "type": "article",
+   "stratum": "ia|Laboratoires et providers|article",
+   "source": {
+    "keys": [
+     "LLM",
+     "RAG"
+    ],
+    "name": "Cohere Blog",
+    "priorité": 3,
+    "url": "https://cohere.com/blog/rss.xml"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-021.xml.gz",
+   "bytes": 1318603,
+   "sha256": "d660dee3a45247d65455016e36ea47115aa5b9722332931a3e651e36b68e868b"
+  },
+  {
+   "unit": "ia-023",
+   "mode": "ia",
+   "category": "Laboratoires et providers",
+   "type": "release",
+   "stratum": "ia|Laboratoires et providers|release",
+   "source": {
+    "keys": [
+     "recherche",
+     "LLM"
+    ],
+    "name": "EleutherAI Blog",
+    "priorité": 3,
+    "url": "https://github.com/EleutherAI/gpt-neox/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-023.xml.gz",
+   "bytes": 6948,
+   "sha256": "b33ea51c80a5f8d6186b2022c265baa5ebf93a04784f346d64e6f44d3b7deb5a"
+  },
+  {
+   "unit": "ia-025",
+   "mode": "ia",
+   "category": "Laboratoires et providers",
+   "type": "release",
+   "stratum": "ia|Laboratoires et providers|release",
+   "source": {
+    "keys": [
+     "Cloud",
+     "LLM"
+    ],
+    "name": "Alibaba",
+    "priorité": 0,
+    "url": "https://github.com/QwenLM/Qwen3/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-025.xml.gz",
+   "bytes": 500,
+   "sha256": "94ecd3769511e6ae4056c1c1dc3fc21e414ec13f728cb91514c7e7710d72cfbc"
+  },
+  {
+   "unit": "ia-029",
+   "mode": "ia",
+   "category": "Laboratoires et providers",
+   "type": "article",
+   "stratum": "ia|Laboratoires et providers|article",
+   "source": {
+    "keys": [
+     "HPC",
+     "Deep Learning",
+     "LLM"
+    ],
+    "name": "NVIDIA Technical Blog",
+    "priorité": 3,
+    "url": "https://developer.nvidia.com/blog/feed/"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-029.xml.gz",
+   "bytes": 765751,
+   "sha256": "0cac01383932e44bb0195d7daea6467085e5e58209aa28c81966c4cf9cf903af"
+  },
+  {
+   "unit": "ia-030",
+   "mode": "ia",
+   "category": "Frameworks et SDK",
+   "type": "release",
+   "stratum": "ia|Frameworks et SDK|release",
+   "source": {
+    "keys": [
+     "IA Agentique",
+     "Orchestration"
+    ],
+    "name": "Model Context Protocol Releases",
+    "priorité": 1,
+    "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-030.xml.gz",
+   "bytes": 11611,
+   "sha256": "3ba9bada7d91ec39f535e019d0ace2bb5b274cf11ca6ead1687a97d7678ff0ac"
+  },
+  {
+   "unit": "ia-036",
+   "mode": "ia",
+   "category": "Frameworks et SDK",
+   "type": "article",
+   "stratum": "ia|Frameworks et SDK|article",
+   "source": {
+    "keys": [
+     "IA Agentique",
+     "Orchestration"
+    ],
+    "name": "Microsoft Semantic Kernel Blog",
+    "priorité": 3,
+    "url": "https://devblogs.microsoft.com/semantic-kernel/feed/"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-036.xml.gz",
+   "bytes": 203677,
+   "sha256": "ad06580daf20cbadcbdf84a14a14cfa8b51f1a9029757557b012a9ad8934d755"
+  },
+  {
+   "unit": "ia-038",
+   "mode": "ia",
+   "category": "Frameworks et SDK",
+   "type": "release",
+   "stratum": "ia|Frameworks et SDK|release",
+   "source": {
+    "keys": [
+     "IA Agentique",
+     "Orchestration"
+    ],
+    "name": "CrewAI Releases",
+    "priorité": 2,
+    "url": "https://github.com/crewAIInc/crewAI/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-038.xml.gz",
+   "bytes": 43319,
+   "sha256": "d949f4776d93aa9053e5c953dde800830c4d3aeddd0b970d47deac6c4a4f0a10"
+  },
+  {
+   "unit": "ia-039",
+   "mode": "ia",
+   "category": "Frameworks et SDK",
+   "type": "release",
+   "stratum": "ia|Frameworks et SDK|release",
+   "source": {
+    "keys": [
+     "IA Agentique",
+     "RAG"
+    ],
+    "name": "LlamaIndex Releases",
+    "priorité": 2,
+    "url": "https://github.com/run-llama/llama_index/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-039.xml.gz",
+   "bytes": 805595,
+   "sha256": "f0136df93e211cc28ef088f590acd230fca0fd52c341e3b6a2c044da860496a0"
+  },
+  {
+   "unit": "ia-040",
+   "mode": "ia",
+   "category": "Frameworks et SDK",
+   "type": "article",
+   "stratum": "ia|Frameworks et SDK|article",
+   "source": {
+    "keys": [
+     "Orchestration",
+     "Ops"
+    ],
+    "name": "n8n Blog",
+    "priorité": 3,
+    "url": "https://blog.n8n.io/rss/"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-040.xml.gz",
+   "bytes": 248282,
+   "sha256": "1c99c7faad9b88bf630f47713f7961b8be3ef9fa97bf0a56e27271a3aa7f710a"
+  },
+  {
+   "unit": "ia-051",
+   "mode": "ia",
+   "category": "Frameworks et SDK",
+   "type": "release",
+   "stratum": "ia|Frameworks et SDK|release",
+   "source": {
+    "keys": [
+     "RAG",
+     "recherche"
+    ],
+    "name": "Milvus Blog",
+    "priorité": 1,
+    "url": "https://github.com/milvus-io/milvus/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-051.xml.gz",
+   "bytes": 133847,
+   "sha256": "45b5629ae44421a9ed1307577e431ed5f2873a59b15b747952aed1ecd49e8526"
+  },
+  {
+   "unit": "ia-056",
+   "mode": "ia",
+   "category": "Frameworks et SDK",
+   "type": "release",
+   "stratum": "ia|Frameworks et SDK|release",
+   "source": {
+    "keys": [
+     "LLM",
+     "Ops",
+     "HPC"
+    ],
+    "name": "SGLang Releases",
+    "priorité": 2,
+    "url": "https://github.com/sgl-project/sglang/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-056.xml.gz",
+   "bytes": 1839822,
+   "sha256": "b6085c6fba450626cfb1b34453b91282cf41d12de82679d56b3b3b622b614baf"
+  },
+  {
+   "unit": "ia-057",
+   "mode": "ia",
+   "category": "Frameworks et SDK",
+   "type": "release",
+   "stratum": "ia|Frameworks et SDK|release",
+   "source": {
+    "keys": [
+     "LLM",
+     "Ops",
+     "HPC"
+    ],
+    "name": "llm-d Releases",
+    "priorité": 2,
+    "url": "https://github.com/llm-d/llm-d/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-057.xml.gz",
+   "bytes": 433056,
+   "sha256": "0bb586bb5cec15ee58a14116d8befc21365f6ab39e3cf5f40789b5bae16d46d6"
+  },
+  {
+   "unit": "ia-058",
+   "mode": "ia",
+   "category": "Frameworks et SDK",
+   "type": "release",
+   "stratum": "ia|Frameworks et SDK|release",
+   "source": {
+    "keys": [
+     "LLM",
+     "Orchestration",
+     "Ops"
+    ],
+    "name": "LiteLLM Releases",
+    "priorité": 2,
+    "url": "https://github.com/BerriAI/litellm/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-058.xml.gz",
+   "bytes": 813414,
+   "sha256": "fc2c8c0d3ea15edbeea94a5469e033e231023cfd4b395255f474f0493db4d3c0"
+  },
+  {
+   "unit": "ia-063",
+   "mode": "ia",
+   "category": "Frameworks et SDK",
+   "type": "release",
+   "stratum": "ia|Frameworks et SDK|release",
+   "source": {
+    "keys": [
+     "LLM",
+     "Ops"
+    ],
+    "name": "Open WebUI Releases",
+    "priorité": 2,
+    "url": "https://github.com/open-webui/open-webui/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-063.xml.gz",
+   "bytes": 488417,
+   "sha256": "c77178e35b53d6a64b6a92f57381f21397425d079d7628cab8320ab0ff64efb3"
+  },
+  {
+   "unit": "ia-067",
+   "mode": "ia",
+   "category": "HPC",
+   "type": "release",
+   "stratum": "ia|HPC|release",
+   "source": {
+    "keys": [
+     "HPC",
+     "Deep Learning"
+    ],
+    "name": "NCCL Releases",
+    "priorité": 3,
+    "url": "https://github.com/NVIDIA/nccl/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-067.xml.gz",
+   "bytes": 99992,
+   "sha256": "ecaa1e025d15861cca44629ecc60f0380b6acc8122a4e541a6f7a84c9c9d29ad"
+  },
+  {
+   "unit": "ia-068",
+   "mode": "ia",
+   "category": "HPC",
+   "type": "release",
+   "stratum": "ia|HPC|release",
+   "source": {
+    "keys": [
+     "HPC",
+     "Ops"
+    ],
+    "name": "OpenUCX Releases",
+    "priorité": 3,
+    "url": "https://github.com/openucx/ucx/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-068.xml.gz",
+   "bytes": 33600,
+   "sha256": "b29e2238dfa4da91679ac33ecb550bf2aaf80081652a4fa529e6d519f89681a4"
+  },
+  {
+   "unit": "ia-069",
+   "mode": "ia",
+   "category": "HPC",
+   "type": "article",
+   "stratum": "ia|HPC|article",
+   "source": {
+    "keys": [
+     "HPC",
+     "recherche"
+    ],
+    "name": "MLPerf News",
+    "priorité": 3,
+    "url": "https://mlcommons.org/feed/"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-069.xml.gz",
+   "bytes": 323500,
+   "sha256": "cba3bd3fcbddcff9494f981a226af7a392188cf6ce519450230b771083f004a6"
+  },
+  {
+   "unit": "ia-073",
+   "mode": "ia",
+   "category": "HPC",
+   "type": "article",
+   "stratum": "ia|HPC|article",
+   "source": {
+    "keys": [
+     "HPC",
+     "Newsletter"
+    ],
+    "name": "ServeTheHome",
+    "priorité": 3,
+    "url": "https://www.servethehome.com/feed/"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-073.xml.gz",
+   "bytes": 9244,
+   "sha256": "476b3a950fbfac490556baca3eb9426ff884d5082c8cb4d09a6af13fe824955e"
+  },
+  {
+   "unit": "ia-077",
+   "mode": "ia",
+   "category": "Ops, Cloud et plateformes",
+   "type": "release",
+   "stratum": "ia|Ops, Cloud et plateformes|release",
+   "source": {
+    "keys": [
+     "Ops",
+     "Orchestration",
+     "Cloud"
+    ],
+    "name": "OpenShift AI",
+    "priorité": 2,
+    "url": "https://github.com/opendatahub-io/opendatahub-operator/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-077.xml.gz",
+   "bytes": 902381,
+   "sha256": "64074bea4a56d12cf3309d97ef6f143f6590a31c7a1d0b96e086c60d550b1402"
+  },
+  {
+   "unit": "ia-078",
+   "mode": "ia",
+   "category": "Ops, Cloud et plateformes",
+   "type": "article",
+   "stratum": "ia|Ops, Cloud et plateformes|article",
+   "source": {
+    "keys": [
+     "Ops",
+     "Monitoring"
+    ],
+    "name": "Weights & Biases Fully Connected",
+    "priorité": 2,
+    "url": "https://wandb.ai/fully-connected/rss.xml"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-078.xml.gz",
+   "bytes": 42981,
+   "sha256": "95d63811dba762dfd27ebd740712fb4b77ce03952967ebec5041ebd3c5a7324b"
+  },
+  {
+   "unit": "ia-079",
+   "mode": "ia",
+   "category": "Ops, Cloud et plateformes",
+   "type": "release",
+   "stratum": "ia|Ops, Cloud et plateformes|release",
+   "source": {
+    "keys": [
+     "Monitoring",
+     "LLM",
+     "IA Agentique"
+    ],
+    "name": "Langfuse Releases",
+    "priorité": 1,
+    "url": "https://github.com/langfuse/langfuse/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-079.xml.gz",
+   "bytes": 494011,
+   "sha256": "5a2eb87f83959e80fe333313c81e389c410464f6b1bc13897ac4dd2d151c1384"
+  },
+  {
+   "unit": "ia-081",
+   "mode": "ia",
+   "category": "Ops, Cloud et plateformes",
+   "type": "article",
+   "stratum": "ia|Ops, Cloud et plateformes|article",
+   "source": {
+    "keys": [
+     "Cloud",
+     "LLM",
+     "Ops"
+    ],
+    "name": "Azure AI & Machine Learning Blog",
+    "priorité": 2,
+    "url": "https://techcommunity.microsoft.com/t5/ai-machine-learning-blog/bg-p/AzureAIBlog/rss"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-081.xml.gz",
+   "bytes": 48583,
+   "sha256": "03b7ebb80cea978edcd38edcfb1d963daedb3b0e585986b2ab2072c091bb8d77",
+   "redacted": "third-party client-side keys replaced by REDACTED"
+  },
+  {
+   "unit": "ia-084",
+   "mode": "ia",
+   "category": "Ops, Cloud et plateformes",
+   "type": "release",
+   "stratum": "ia|Ops, Cloud et plateformes|release",
+   "source": {
+    "keys": [
+     "Cloud",
+     "Ops",
+     "RAG"
+    ],
+    "name": "Snowflake Blog",
+    "priorité": 3,
+    "url": "https://github.com/snowflakedb/snowpark-python/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-084.xml.gz",
+   "bytes": 37223,
+   "sha256": "da3315130c0a9959bf295656a0ee2dccbeeae1ca4d26f22d897807543d2bec9a"
+  },
+  {
+   "unit": "ia-089",
+   "mode": "ia",
+   "category": "Sécurité, guardrails et évaluation",
+   "type": "release",
+   "stratum": "ia|Sécurité, guardrails et évaluation|release",
+   "source": {
+    "keys": [
+     "LLM",
+     "RAG",
+     "Monitoring",
+     "Cybersécurité"
+    ],
+    "name": "Giskard Releases",
+    "priorité": 3,
+    "url": "https://github.com/Giskard-AI/giskard/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-089.xml.gz",
+   "bytes": 47407,
+   "sha256": "cece7c46afe8e2cc22cd7e8586c124e977f187dea125f34d3176549aec64f4d4"
+  },
+  {
+   "unit": "ia-093",
+   "mode": "ia",
+   "category": "Sécurité, guardrails et évaluation",
+   "type": "release",
+   "stratum": "ia|Sécurité, guardrails et évaluation|release",
+   "source": {
+    "keys": [
+     "LLM",
+     "IA Agentique",
+     "Cybersécurité"
+    ],
+    "name": "OWASP GenAI Security Project",
+    "priorité": 0,
+    "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/releases.atom"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-093.xml.gz",
+   "bytes": 2822,
+   "sha256": "9250652056009897a1cb69cc4cd100d4c789ffd5224ccc302ef19bb4610d423a"
+  },
+  {
+   "unit": "ia-099",
+   "mode": "ia",
+   "category": "Appels à projets et financements",
+   "type": "article",
+   "stratum": "ia|Appels à projets et financements|article",
+   "source": {
+    "keys": [
+     "HPC",
+     "Appels à projets",
+     "Politique"
+    ],
+    "name": "EuroHPC JU",
+    "priorité": 0,
+    "url": "https://eurohpc-ju.europa.eu/node/205/rss_en"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-099.xml.gz",
+   "bytes": 42046,
+   "sha256": "c06982a6b5ff1ba88494064638850c487c1e76bc18f5d43d27fa5a6b9100889c"
+  },
+  {
+   "unit": "ia-101",
+   "mode": "ia",
+   "category": "Appels à projets et financements",
+   "type": "article",
+   "stratum": "ia|Appels à projets et financements|article",
+   "source": {
+    "keys": [
+     "recherche",
+     "Appels à projets"
+    ],
+    "name": "US NSF — Funding opportunities",
+    "priorité": 3,
+    "url": "https://www.nsf.gov/rss/rss_www_funding_pgm_annc_inf.xml"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-101.xml.gz",
+   "bytes": 12516,
+   "sha256": "45a01c69abdd0e3a003e412a0f7fe124aac60df064bcc0c1f9bfb964b013e642"
+  },
+  {
+   "unit": "ia-105",
+   "mode": "ia",
+   "category": "Institutions publiques et politiques",
+   "type": "article",
+   "stratum": "ia|Institutions publiques et politiques|article",
+   "source": {
+    "keys": [
+     "Politique",
+     "recherche"
+    ],
+    "name": "Partnership on AI",
+    "priorité": 3,
+    "url": "https://partnershiponai.org/feed/"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-105.xml.gz",
+   "bytes": 145467,
+   "sha256": "d0054f5840819276807746d28c9108bf8a60d6cf79f9cacf90e5dd3f307d7349"
+  },
+  {
+   "unit": "ia-108",
+   "mode": "ia",
+   "category": "Institutions publiques et politiques",
+   "type": "article",
+   "stratum": "ia|Institutions publiques et politiques|article",
+   "source": {
+    "keys": [
+     "Politique",
+     "Cybersécurité",
+     "IA Agentique"
+    ],
+    "name": "ANSSI",
+    "priorité": 1,
+    "url": "https://cyber.gouv.fr/actualites/rss/"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-108.xml.gz",
+   "bytes": 9556,
+   "sha256": "b370637d7f0b43c621d8bbde6e837c1f2697505bf468a1dd114d40a3b1e7059e"
+  },
+  {
+   "unit": "ia-112",
+   "mode": "ia",
+   "category": "Institutions publiques et politiques",
+   "type": "article",
+   "stratum": "ia|Institutions publiques et politiques|article",
+   "source": {
+    "keys": [
+     "Politique",
+     "IA Agentique",
+     "Cybersécurité"
+    ],
+    "name": "UK NCSC — Artificial Intelligence",
+    "priorité": 3,
+    "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml"
+   },
+   "http_status": 200,
+   "file": "feeds/ia-112.xml.gz",
+   "bytes": 11589,
+   "sha256": "5a7430a609aa3c1b021b00266430ddac1347304ece64c3b020ba8e89b2eead32"
+  },
+  {
+   "unit": "cyber-113",
+   "mode": "cyber",
+   "category": "Alertes et vulnérabilités",
+   "type": "article",
+   "stratum": "cyber|Alertes et vulnérabilités|article",
+   "source": {
+    "name": "CERT-FR — Alertes",
+    "url": "https://www.cert.ssi.gouv.fr/alerte/feed/",
+    "keys": [
+     "Cybersécurité"
+    ],
+    "tags": [
+     "vulnerabilites"
+    ],
+    "priorité": 0,
+    "max_items": 100
+   },
+   "http_status": 200,
+   "file": "feeds/cyber-113.xml.gz",
+   "bytes": 26121,
+   "sha256": "bfb9f93e2d0c704886f1c8ee3c7e2115349c15b0937f077addafbac9b142eda6"
+  },
+  {
+   "unit": "cyber-114",
+   "mode": "cyber",
+   "category": "Alertes et vulnérabilités",
+   "type": "article",
+   "stratum": "cyber|Alertes et vulnérabilités|article",
+   "source": {
+    "name": "CERT-FR — Avis",
+    "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
+    "keys": [
+     "Cybersécurité"
+    ],
+    "tags": [
+     "vulnerabilites"
+    ],
+    "priorité": 1,
+    "max_items": 100
+   },
+   "http_status": 200,
+   "file": "feeds/cyber-114.xml.gz",
+   "bytes": 22633,
+   "sha256": "d5c5bbc3458339d1c133310252f9779bf009e290b1ebea11ac2fbaab194fa8bd"
+  },
+  {
+   "unit": "cyber-115",
+   "mode": "cyber",
+   "category": "Alertes et vulnérabilités",
+   "type": "article",
+   "stratum": "cyber|Alertes et vulnérabilités|article",
+   "source": {
+    "name": "CERT-EU — Security Advisories",
+    "url": "https://cert.europa.eu/publications/security-advisories-rss",
+    "keys": [
+     "Cybersécurité"
+    ],
+    "tags": [
+     "vulnerabilites"
+    ],
+    "priorité": 1,
+    "max_items": 100
+   },
+   "http_status": 200,
+   "file": "feeds/cyber-115.xml.gz",
+   "bytes": 9800,
+   "sha256": "302fbdc4734e7e66632301a1f8442f24f5a70482e2e54e61157dfbf11094da3e"
+  },
+  {
+   "unit": "cyber-116",
+   "mode": "cyber",
+   "category": "Systèmes et logiciels",
+   "type": "article",
+   "stratum": "cyber|Systèmes et logiciels|article",
+   "source": {
+    "name": "Debian — Security Advisories",
+    "url": "https://www.debian.org/security/dsa-long",
+    "keys": [
+     "Cybersécurité"
+    ],
+    "tags": [
+     "vulnerabilites",
+     "linux"
+    ],
+    "priorité": 1,
+    "max_items": 100
+   },
+   "http_status": 200,
+   "file": "feeds/cyber-116.xml.gz",
+   "bytes": 23396,
+   "sha256": "d1d6828575bb8c3ddd36837349f0bd7eec8cf1cf4cc4dd09b9c361b8196ad1c3"
+  },
+  {
+   "unit": "cyber-117",
+   "mode": "cyber",
+   "category": "Systèmes et logiciels",
+   "type": "article",
+   "stratum": "cyber|Systèmes et logiciels|article",
+   "source": {
+    "name": "Ubuntu — Security Notices",
+    "url": "https://ubuntu.com/security/notices/rss.xml",
+    "keys": [
+     "Cybersécurité"
+    ],
+    "tags": [
+     "vulnerabilites",
+     "linux"
+    ],
+    "priorité": 1,
+    "max_items": 100
+   },
+   "http_status": 200,
+   "file": "feeds/cyber-117.xml.gz",
+   "bytes": 13435,
+   "sha256": "4ba0d64cc33a82245bfac8eb663f2c06a38bcc575cc2fd7b9126a8457756bc0e"
+  },
+  {
+   "unit": "cyber-118",
+   "mode": "cyber",
+   "category": "Menaces et incidents",
+   "type": "article",
+   "stratum": "cyber|Menaces et incidents|article",
+   "source": {
+    "name": "CERT-FR — Menaces et incidents",
+    "url": "https://www.cert.ssi.gouv.fr/cti/feed/",
+    "keys": [
+     "Cybersécurité"
+    ],
+    "tags": [
+     "incidents"
+    ],
+    "priorité": 1,
+    "max_items": 100
+   },
+   "http_status": 200,
+   "file": "feeds/cyber-118.xml.gz",
+   "bytes": 26383,
+   "sha256": "64de272ec0d1e4cf093eefa5a72b61d10ed503f67df859180b2f3c4d523a0a9b"
+  },
+  {
+   "unit": "cyber-119",
+   "mode": "cyber",
+   "category": "Menaces et incidents",
+   "type": "article",
+   "stratum": "cyber|Menaces et incidents|article",
+   "source": {
+    "name": "CERT-EU — Threat Intelligence",
+    "url": "https://cert.europa.eu/publications/threat-intelligence-rss",
+    "keys": [
+     "Cybersécurité"
+    ],
+    "tags": [
+     "incidents"
+    ],
+    "priorité": 1,
+    "max_items": 100
+   },
+   "http_status": 200,
+   "file": "feeds/cyber-119.xml.gz",
+   "bytes": 6895,
+   "sha256": "0cc3130cd4a3aac4d50363422b41dc32e2f2dc0425147996314cf1ae37db8c4d"
+  },
+  {
+   "unit": "cyber-120",
+   "mode": "cyber",
+   "category": "Fuites de données",
+   "type": "article",
+   "stratum": "cyber|Fuites de données|article",
+   "source": {
+    "name": "Have I Been Pwned — Breaches",
+    "url": "https://haveibeenpwned.com/feed/breaches/",
+    "keys": [
+     "Cybersécurité"
+    ],
+    "tags": [
+     "fuites_de_donnees"
+    ],
+    "priorité": 1,
+    "max_items": 100
+   },
+   "http_status": 200,
+   "file": "feeds/cyber-120.xml.gz",
+   "bytes": 20215,
+   "sha256": "527162408649130cea0829d8bc0814960c968f52e634ae42b422758a47fb724b"
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "ia": {
+  "tags": {
+   "agents": [
+    "agent",
+    "agents",
+    "agentic",
+    "multi-agent",
+    "tool calling"
+   ],
+   "cloud": [
+    "cloud",
+    "AI platform",
+    "data platform",
+    "enterprise AI"
+   ],
+   "deploiement": [
+    "deployment",
+    "Kubernetes",
+    "orchestration",
+    "workflow",
+    "MLOps"
+   ],
+   "embeddings": [
+    "embedding",
+    "embeddings",
+    "vector database",
+    "vector store"
+   ],
+   "entrainement": [
+    "training",
+    "distributed training",
+    "deep learning",
+    "neural network"
+   ],
+   "evaluation": [
+    "Evaluation",
+    "Model Evaluation",
+    "Evals",
+    "Red Teaming"
+   ],
+   "financement": [
+    "call for proposals",
+    "funding",
+    "grant",
+    "France 2030",
+    "Horizon Europe",
+    "Digital Europe"
+   ],
+   "fine_tuning": [
+    "fine-tuning",
+    "fine tuning",
+    "finetuning"
+   ],
+   "hpc": [
+    "GPU",
+    "CUDA",
+    "ROCm",
+    "Slurm",
+    "accelerator"
+   ],
+   "inference": [
+    "inference",
+    "serving",
+    "runtime",
+    "throughput",
+    "latency"
+   ],
+   "llm": [
+    "LLM",
+    "large language model",
+    "language model",
+    "foundation model"
+   ],
+   "modeles": [
+    "model release",
+    "open weight",
+    "open-weight",
+    "multimodal"
+   ],
+   "observabilite": [
+    "observability",
+    "monitoring",
+    "experiment tracking",
+    "tracing"
+   ],
+   "optimisation": [
+    "quantization",
+    "optimization",
+    "reranking",
+    "chunking"
+   ],
+   "rag": [
+    "RAG",
+    "retrieval augmented generation",
+    "retrieval-augmented generation"
+   ],
+   "recherche": [
+    "research",
+    "paper",
+    "benchmark",
+    "search"
+   ],
+   "reglementation": [
+    "AI policy",
+    "regulation",
+    "governance",
+    "standards",
+    "public sector"
+   ],
+   "releases": [
+    "release",
+    "releases",
+    "changelog"
+   ],
+   "securite": [
+    "AI security",
+    "LLM security",
+    "prompt injection",
+    "guardrails",
+    "cybersecurity"
+   ]
+  },
+  "collection": {
+   "max_age_days": 7
+  }
+ },
+ "cyber": {
+  "tags": {
+   "securite": [
+    "security",
+    "sécurité",
+    "cybersécurité",
+    "cybersecurity"
+   ],
+   "vulnerabilites": [
+    "CVE",
+    "vulnerability",
+    "vulnerabilities",
+    "vulnérabilité",
+    "vulnérabilités"
+   ],
+   "fuites_de_donnees": [
+    "data breach",
+    "data leak",
+    "fuite de données",
+    "vol de données",
+    "exfiltration"
+   ],
+   "incidents": [
+    "incident",
+    "compromise",
+    "compromission",
+    "intrusion"
+   ],
+   "ransomware": [
+    "ransomware",
+    "rançongiciel"
+   ],
+   "linux": [
+    "Linux",
+    "Debian",
+    "Ubuntu",
+    "Red Hat",
+    "RHEL",
+    "Rocky Linux",
+    "AlmaLinux",
+    "SUSE"
+   ],
+   "hpc": [
+    "HPC",
+    "Slurm",
+    "OpenMPI",
+    "Open MPI",
+    "Lustre",
+    "InfiniBand",
+    "supercomputer",
+    "supercalculateur"
+   ],
+   "reseau": [
+    "OpenSSH",
+    "OpenSSL",
+    "firewall",
+    "VPN",
+    "router",
+    "routeur"
+   ],
+   "conteneurs": [
+    "Docker",
+    "Kubernetes",
+    "containerd",
+    "Apptainer",
+    "Singularity"
+   ],
+   "gpu": [
+    "NVIDIA",
+    "CUDA",
+    "ROCm",
+    "GPU"
+   ]
+  },
+  "collection": {
+   "max_age_days": 14
+  }
+ },
+ "score_profile": {
+  "name": "Exemple de profil de veille",
+  "interests": [
+   {
+    "name": "Nouveaux modèles et architectures",
+    "weight": 5,
+    "tags": [
+     "modeles"
+    ],
+    "keywords": [
+     "model release",
+     "open weight",
+     "new architecture",
+     "multimodal model",
+     "mixture of experts",
+     "reasoning model"
+    ],
+    "description": "Nouveaux modèles, architectures, capacités, méthodes d'entraînement et d'inférence."
+   },
+   {
+    "name": "Sécurité IA",
+    "weight": 5,
+    "tags": [
+     "securite"
+    ],
+    "keywords": [
+     "prompt injection",
+     "jailbreak",
+     "agent security",
+     "MCP security",
+     "supply chain",
+     "model poisoning",
+     "dependency confusion",
+     "secret leakage"
+    ],
+    "description": "Sécurité des prompts, agents, outils et protocoles, chaîne d'approvisionnement, modèles, dépendances et secrets."
+   }
+  ],
+  "exclude": {
+   "tags": [],
+   "keywords": []
+  },
+  "report_guidance": {
+   "preferred_axes": [
+    "Nouveaux modèles et architectures",
+    "Sécurité des prompts, agents et chaînes d'approvisionnement"
+   ]
+  }
+ }
+}

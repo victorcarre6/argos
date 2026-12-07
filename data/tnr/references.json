@@ -1,0 +1,869 @@
+{
+ "units": [
+  {
+   "unit": "ia-000",
+   "stratum": "ia|Aggrégateurs|article",
+   "items": 20,
+   "tagged": 20,
+   "tags": 41,
+   "score_sum": 1235,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 20
+   },
+   "accepted": 20,
+   "exclude_hits": 0,
+   "fingerprint": "78ab61b06ac93ebb8d6559034091d5b05607a1a4edaf71ed87e3e65390b4bcef"
+  },
+  {
+   "unit": "ia-001",
+   "stratum": "ia|Aggrégateurs|article",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-010",
+   "stratum": "ia|Aggrégateurs|article",
+   "items": 10,
+   "tagged": 10,
+   "tags": 23,
+   "score_sum": 465,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 10
+   },
+   "accepted": 6,
+   "exclude_hits": 0,
+   "fingerprint": "7cfbb445cd8a1a30beb710337a9aba81e9c2b5fe9a14f05f802484937bd03bb5"
+  },
+  {
+   "unit": "ia-011",
+   "stratum": "ia|Aggrégateurs|article",
+   "items": 1,
+   "tagged": 1,
+   "tags": 3,
+   "score_sum": 45,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 1
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "0275e9090ddab921720baa84c8ef757181a4a7674a45e38b964769f7795a2baf"
+  },
+  {
+   "unit": "ia-017",
+   "stratum": "ia|Laboratoires et providers|article",
+   "items": 5,
+   "tagged": 5,
+   "tags": 12,
+   "score_sum": 378,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 5
+   },
+   "accepted": 1,
+   "exclude_hits": 1,
+   "fingerprint": "7c8de8bbf12b236ee5ac3c73862f7c2dc03f61eb68682dfe9a94996d5bd4c3f6"
+  },
+  {
+   "unit": "ia-021",
+   "stratum": "ia|Laboratoires et providers|article",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-023",
+   "stratum": "ia|Laboratoires et providers|release",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-025",
+   "stratum": "ia|Laboratoires et providers|release",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-029",
+   "stratum": "ia|Laboratoires et providers|article",
+   "items": 13,
+   "tagged": 13,
+   "tags": 50,
+   "score_sum": 724,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 13
+   },
+   "accepted": 4,
+   "exclude_hits": 0,
+   "fingerprint": "7642c3dba6886c97691b6bc9f607b31ce904d919271110f8c83e5ee12a1ad662"
+  },
+  {
+   "unit": "ia-030",
+   "stratum": "ia|Frameworks et SDK|release",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-036",
+   "stratum": "ia|Frameworks et SDK|article",
+   "items": 1,
+   "tagged": 1,
+   "tags": 4,
+   "score_sum": 56,
+   "release": {
+    "important": 0,
+    "major": 1,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 1,
+   "exclude_hits": 0,
+   "fingerprint": "8d8890661eabed94915b3d4d1747e9aaf9b5ce0611ef0345f3f6906bfc533a85"
+  },
+  {
+   "unit": "ia-038",
+   "stratum": "ia|Frameworks et SDK|release",
+   "items": 5,
+   "tagged": 5,
+   "tags": 17,
+   "score_sum": 315,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 3,
+    "prerelease": 2,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 5,
+   "exclude_hits": 0,
+   "fingerprint": "9117252b9e8dc0a889bdf0b98227c8174bc9a3c773439c56cdd6f08aae4c1528"
+  },
+  {
+   "unit": "ia-039",
+   "stratum": "ia|Frameworks et SDK|release",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-040",
+   "stratum": "ia|Frameworks et SDK|article",
+   "items": 8,
+   "tagged": 8,
+   "tags": 15,
+   "score_sum": 283,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 1,
+    "unknown": 0,
+    "": 7
+   },
+   "accepted": 0,
+   "exclude_hits": 1,
+   "fingerprint": "9d65a8f5fd5ceefb7670d72648ef6b6a04dc317f6713adda824714646c319782"
+  },
+  {
+   "unit": "ia-051",
+   "stratum": "ia|Frameworks et SDK|release",
+   "items": 3,
+   "tagged": 3,
+   "tags": 10,
+   "score_sum": 220,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 3,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 3,
+   "exclude_hits": 0,
+   "fingerprint": "e5b98107f3540d9a8b244a4ace858b65fa8021a6721dd7cd40aef893d42700dc"
+  },
+  {
+   "unit": "ia-056",
+   "stratum": "ia|Frameworks et SDK|release",
+   "items": 1,
+   "tagged": 1,
+   "tags": 5,
+   "score_sum": 83,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 1,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 1,
+   "exclude_hits": 0,
+   "fingerprint": "7891d4e32706eb49937478b21ff1700926c6517a88cb2bff8e1542068fb6214b"
+  },
+  {
+   "unit": "ia-057",
+   "stratum": "ia|Frameworks et SDK|release",
+   "items": 3,
+   "tagged": 3,
+   "tags": 12,
+   "score_sum": 219,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 3,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 3,
+   "exclude_hits": 0,
+   "fingerprint": "a5f743a71d67dd8e4be2ca2dab528f5f5d592759d1f82097dcd9660dd32a43c0"
+  },
+  {
+   "unit": "ia-058",
+   "stratum": "ia|Frameworks et SDK|release",
+   "items": 10,
+   "tagged": 10,
+   "tags": 37,
+   "score_sum": 697,
+   "release": {
+    "important": 4,
+    "major": 0,
+    "minor": 0,
+    "patch": 2,
+    "prerelease": 4,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 7,
+   "exclude_hits": 3,
+   "fingerprint": "e0eec2a7e060a0bd83e711886de0e54d3241003f33f335412854329b28f7c040"
+  },
+  {
+   "unit": "ia-063",
+   "stratum": "ia|Frameworks et SDK|release",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-067",
+   "stratum": "ia|HPC|release",
+   "items": 1,
+   "tagged": 1,
+   "tags": 4,
+   "score_sum": 57,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 1,
+   "exclude_hits": 0,
+   "fingerprint": "9ed896f02089beca74e14451d4d0cadb36ee16d3ac1440d308e6600a2f8413ca"
+  },
+  {
+   "unit": "ia-068",
+   "stratum": "ia|HPC|release",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-069",
+   "stratum": "ia|HPC|article",
+   "items": 1,
+   "tagged": 1,
+   "tags": 3,
+   "score_sum": 47,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 1
+   },
+   "accepted": 1,
+   "exclude_hits": 0,
+   "fingerprint": "46ae17e3bd9683a86b41c66f6aac297164f8fc428bdd66313f4a8aae8018ba6a"
+  },
+  {
+   "unit": "ia-073",
+   "stratum": "ia|HPC|article",
+   "items": 6,
+   "tagged": 6,
+   "tags": 14,
+   "score_sum": 258,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 6
+   },
+   "accepted": 1,
+   "exclude_hits": 0,
+   "fingerprint": "bea613083fa198ac4eb964527fc1653ded31d78ef99ce2df29fdc60be4964b62"
+  },
+  {
+   "unit": "ia-077",
+   "stratum": "ia|Ops, Cloud et plateformes|release",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-078",
+   "stratum": "ia|Ops, Cloud et plateformes|article",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-079",
+   "stratum": "ia|Ops, Cloud et plateformes|release",
+   "items": 6,
+   "tagged": 6,
+   "tags": 33,
+   "score_sum": 540,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 5,
+    "patch": 0,
+    "prerelease": 1,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 5,
+   "exclude_hits": 1,
+   "fingerprint": "c2ec9ffa65d364ad03fe57fa052875f13914509fe5d7ffbafcddd3fd38c6b46d"
+  },
+  {
+   "unit": "ia-081",
+   "stratum": "ia|Ops, Cloud et plateformes|article",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-084",
+   "stratum": "ia|Ops, Cloud et plateformes|release",
+   "items": 1,
+   "tagged": 1,
+   "tags": 4,
+   "score_sum": 55,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 1,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 1,
+   "fingerprint": "2a6a98781785968160c241d0028c3c474b9839b964054330cc8f7e358c1d614d"
+  },
+  {
+   "unit": "ia-089",
+   "stratum": "ia|Sécurité, guardrails et évaluation|release",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-093",
+   "stratum": "ia|Sécurité, guardrails et évaluation|release",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-099",
+   "stratum": "ia|Appels à projets et financements|article",
+   "items": 2,
+   "tagged": 2,
+   "tags": 6,
+   "score_sum": 163,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 2
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "490e4980760578134e90774cbad379908cff07b706b97601ac16ec9c67b7c0d0"
+  },
+  {
+   "unit": "ia-101",
+   "stratum": "ia|Appels à projets et financements|article",
+   "items": 15,
+   "tagged": 15,
+   "tags": 30,
+   "score_sum": 675,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 15
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "759e1beae05fef930f0ce3957ff8ff166da6d72d654a9bf28984a9f27ef0b5be"
+  },
+  {
+   "unit": "ia-105",
+   "stratum": "ia|Institutions publiques et politiques|article",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "ia-108",
+   "stratum": "ia|Institutions publiques et politiques|article",
+   "items": 2,
+   "tagged": 2,
+   "tags": 6,
+   "score_sum": 168,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 2
+   },
+   "accepted": 2,
+   "exclude_hits": 0,
+   "fingerprint": "6e11845d5ba084bce8a652d20e9a2ffe251411026e679611a478aabea1ccbcc4"
+  },
+  {
+   "unit": "ia-112",
+   "stratum": "ia|Institutions publiques et politiques|article",
+   "items": 5,
+   "tagged": 5,
+   "tags": 16,
+   "score_sum": 292,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 5
+   },
+   "accepted": 5,
+   "exclude_hits": 0,
+   "fingerprint": "a9c08d1e89184513008e289353d5c28cc1a4b6b0bc2be132d421d31b98ae7646"
+  },
+  {
+   "unit": "cyber-113",
+   "stratum": "cyber|Alertes et vulnérabilités|article",
+   "items": 1,
+   "tagged": 1,
+   "tags": 2,
+   "score_sum": 84,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 1
+   },
+   "accepted": 1,
+   "exclude_hits": 0,
+   "fingerprint": "adb752852361bb8a6b55e3f34ad6e5467d956b0627ed56497eacf0f198cb0ea0"
+  },
+  {
+   "unit": "cyber-114",
+   "stratum": "cyber|Alertes et vulnérabilités|article",
+   "items": 40,
+   "tagged": 40,
+   "tags": 85,
+   "score_sum": 3034,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 40
+   },
+   "accepted": 40,
+   "exclude_hits": 0,
+   "fingerprint": "3f505b7a239e74799af894c693c9ba4fdd424a9f4f98a663077c311eb7fe6f3f"
+  },
+  {
+   "unit": "cyber-115",
+   "stratum": "cyber|Alertes et vulnérabilités|article",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "cyber-116",
+   "stratum": "cyber|Systèmes et logiciels|article",
+   "items": 29,
+   "tagged": 29,
+   "tags": 88,
+   "score_sum": 2393,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 29
+   },
+   "accepted": 29,
+   "exclude_hits": 0,
+   "fingerprint": "82fe558aa830eee3d3f30a2098d04343caea579f139dbdff9af84475d9b6687c"
+  },
+  {
+   "unit": "cyber-117",
+   "stratum": "cyber|Systèmes et logiciels|article",
+   "items": 10,
+   "tagged": 10,
+   "tags": 30,
+   "score_sum": 861,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 10
+   },
+   "accepted": 10,
+   "exclude_hits": 0,
+   "fingerprint": "c07e75e7a6d39e991275105a342589f9a4629a2dcc3bf6212a454e1005b74278"
+  },
+  {
+   "unit": "cyber-118",
+   "stratum": "cyber|Menaces et incidents|article",
+   "items": 0,
+   "tagged": 0,
+   "tags": 0,
+   "score_sum": 0,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 0
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+   "unit": "cyber-119",
+   "stratum": "cyber|Menaces et incidents|article",
+   "items": 1,
+   "tagged": 1,
+   "tags": 2,
+   "score_sum": 74,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 1
+   },
+   "accepted": 0,
+   "exclude_hits": 0,
+   "fingerprint": "290184acbea3d379d4c6e6a31e42066008fd7a2178cf28bb5ef063fff627e0a7"
+  },
+  {
+   "unit": "cyber-120",
+   "stratum": "cyber|Fuites de données|article",
+   "items": 5,
+   "tagged": 5,
+   "tags": 13,
+   "score_sum": 397,
+   "release": {
+    "important": 0,
+    "major": 0,
+    "minor": 0,
+    "patch": 0,
+    "prerelease": 0,
+    "unknown": 0,
+    "": 5
+   },
+   "accepted": 5,
+   "exclude_hits": 0,
+   "fingerprint": "aa732ce47d8a57c561435e53839a1b32c2eb0681ea3f98d27df2e0dfaff45918"
+  }
+ ],
+ "report": {
+  "sha256": "75f9c063ab591fcfac1ed12de709831d6b06dac49d29d883e4230ec559c0b0f1",
+  "document": "# Synthèse TNR — 06/12/2026 17:09 CET\n\n> Générée le 2026-12-06T17:09:47.052785+01:00 à partir de 3 nouveaux signaux P0/P1.\n\n## 1. Modèles et versions\n\nLa version 2.4 de l'outil fictif Lorem corrige le chargement des poids [1 – P0].\n\n### Sources\n\n[1 – P0] [Lorem 2.4 released](https://example.org/lorem/2.4) — Example Releases (01/12/2026)\n\n## 2. Sécurité\n\nDeux avis fictifs visent le serveur Ipsum [2 – P0] [3 – P1].\n\n### Sources\n\n[2 – P0] [Ipsum advisory A](https://example.org/ipsum/a) — Example Security (02/12/2026)\n\n[3 – P1] [Ipsum advisory B](https://example.org/ipsum/b) — Example Security (03/12/2026)\n\n## 3. Autre\n\nAucun autre signal notable dans cette collecte.\n",
+  "menu": "1. Modèles et versions\nUne version mineure fictive corrige le chargement des poids.\n\n2. Sécurité\nDeux avis fictifs concernent un serveur d'inférence.\n\n3. Autre\nAucun autre signal notable.\n\nRéponds le numéro de la partie si tu souhaites plus d'informations, et /download pour télécharger le rapport complet."
+ }
+}
