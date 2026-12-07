@@ -6,14 +6,11 @@ web/node_modules/
 web/dist/
 __pycache__/
 .pytest_cache/
-CLAUDE.md
-AGENTS.md
 IDEAS.md
 config/ai.yaml
 config/telegram.yaml
 data/*
 !data/tnr/
-data/tnr/*.local.json
 data-cyber/
 # suivi interne et outillage local
 lab/
@@ -30,3 +27,5 @@ config/cyber/ai.yaml
 config/cyber/telegram.yaml
 config/cyber/profile.yaml
 config/cyber/report_template.md
+# fichiers propres à une machine (consignes d'agent, référence de latence)
+*.local.*
