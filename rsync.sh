@@ -3,16 +3,31 @@
 set -euo pipefail
 
 readonly PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-readonly REMOTE="user@docker-host"
-readonly DESTINATION="/home/user/~/argos/"
+readonly TARGET_FILE="$PROJECT_DIR/rsync.local.env"
+
+# Cible propre à une installation : REMOTE (user@hôte) et DESTINATION (dossier
+# distant terminé par /), dans un fichier ignoré par git.
+if [[ ! -f "$TARGET_FILE" ]]; then
+  echo "rsync.local.env absent : copier rsync.local.env.example et le renseigner" >&2
+  exit 1
+fi
+# shellcheck source=/dev/null
+source "$TARGET_FILE"
+: "${REMOTE:?REMOTE manquant dans rsync.local.env}"
+: "${DESTINATION:?DESTINATION manquant dans rsync.local.env}"
 
 ssh "$REMOTE" mkdir -p "$DESTINATION" "${DESTINATION}config/"
 
 # Synchronise le code et les fichiers .example, sans toucher aux données ni aux
-# configurations opérationnelles propres à docker-host.
+# configurations opérationnelles propres à l'hôte. Le suivi local, les fichiers
+# *.local.* et les consignes d'agent locales ne quittent pas la machine.
 rsync -az --delete \
   --filter 'protect /.env' \
   --exclude '.git/' \
+  --exclude 'lab/' \
+  --exclude '*.local.*' \
+  --exclude 'IDEAS.md' \
+  --exclude '.claude/' \
   --exclude '/.env' \
   --exclude 'web/node_modules/' \
   --exclude 'web/dist/' \

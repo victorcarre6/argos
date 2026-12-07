@@ -29,3 +29,4 @@ config/cyber/profile.yaml
 config/cyber/report_template.md
 # fichiers propres à une machine (consignes d'agent, référence de latence)
 *.local.*
+!*.local.*.example
