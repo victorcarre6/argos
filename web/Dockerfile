@@ -8,6 +8,8 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
+# lien d'accueil facultatif, lu par Vite au build
+ARG VITE_HOME_URL=
 RUN npm run build
 
 # ---- serve stage: static files behind nginx ----

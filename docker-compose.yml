@@ -37,7 +37,10 @@ services:
     mem_limit: 700m
 
   web:
-    build: ./web
+    build:
+      context: ./web
+      args:
+        VITE_HOME_URL: ${VITE_HOME_URL:-}
     container_name: argos
     ports:
       - "1207:8080"

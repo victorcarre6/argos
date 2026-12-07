@@ -95,6 +95,9 @@ async function loadResource<T>(
   }
 }
 
+// lien facultatif vers une page d'accueil, fixé au build (VITE_HOME_URL)
+const HOME_URL: string | undefined = import.meta.env.VITE_HOME_URL;
+
 function AppShell({
   tab,
   appHealth,
@@ -114,16 +117,18 @@ function AppShell({
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2">
             <img className="size-8" src="/favicon.svg" alt="" />
-            <a
-              href="http://192.0.2.51:3141"
-              target="_blank"
-              rel="noreferrer"
-              title="Ouvrir l'accueil Omphalos"
-              aria-label="Ouvrir l'accueil Omphalos"
-              className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <House className="size-4" />
-            </a>
+            {HOME_URL && (
+              <a
+                href={HOME_URL}
+                target="_blank"
+                rel="noreferrer"
+                title="Ouvrir la page d'accueil"
+                aria-label="Ouvrir la page d'accueil"
+                className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                <House className="size-4" />
+              </a>
+            )}
             <div>
               <h1 className="font-semibold">Argos</h1>
               <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
