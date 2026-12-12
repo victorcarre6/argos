@@ -23,6 +23,8 @@ status: draft
 # Trigger
 A run starts from `POST /api/refresh` (button **Collecter** in Flux, or a systemd timer with `?trigger=systemd`). Only one run executes at a time; its progress is published per stage (`fetch`, `storage`, `embedding`, `summary`, `telegram`) and every run is recorded with its trigger, status and result[^s1].
 
+`POST /api/collection/resolve` (button **Resolve** in Santé, panel *Services IA*) replays only step 7 on the stored signals, without fetching: use it after the inference server was unreachable during a run. It shares the single-run guard with collections and is recorded with the trigger `resolve` ("Reprise")[^s1].
+
 # Steps
 1. **Fetch**: up to 6 sources in parallel. Each source records its health (HTTP status, latency, item count, last error); a failing source adds an error to the run and does not stop it[^s1].
 2. **Profile filter**: before storage, the optional `filter` block of the profile (`include_tags`, `include_keywords`, `exclude_tags`, `exclude_keywords`) decides whether an item is kept. One inclusion is enough, exclusions win, empty lists accept everything; keywords are matched on title and summary, case-insensitively. Rejected items are not stored[^s1][^s4][^s5].
@@ -36,7 +38,7 @@ A run starts from `POST /api/refresh` (button **Collecter** in Flux, or a system
 - [Watch modes](/concepts/watch-modes.md)
 - [Scheduling](/procedures/scheduling.md)
 
-[^s1]: `collect`, `fetch_source`, `_score`, `_persist_articles`, `_prune_articles`, `_refresh_ai_outputs`.
+[^s1]: `collect`, `resolve`, `fetch_source`, `_score`, `_persist_articles`, `_prune_articles`, `_refresh_ai_outputs`.
 [^s2]: `release_classification`, `classify_release`.
 [^s3]: `tags`, `categories[].sources[].tags`, `storage.retention_days`.
 [^s4]: `filter`, `interests`, `exclude`.

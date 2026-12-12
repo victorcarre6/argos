@@ -248,6 +248,7 @@ class BackendStructureTest(unittest.TestCase):
             "/api/stats",
             "/api/refresh",
             "/api/collection/runs",
+            "/api/collection/resolve",
             "/api/rag/index/status",
             "/api/assistant",
             "/api/assistant/session/<session_id>",

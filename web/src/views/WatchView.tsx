@@ -173,7 +173,7 @@ export function WatchView({
         </Card>
       )}
 
-      {collection.result && (
+      {collection.result?.articles !== undefined && (
         <div className="rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success">
           Collecte terminée :{" "}
           {collection.result.new ?? collection.result.articles} nouveaux

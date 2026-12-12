@@ -7,3 +7,7 @@
 - **Creation** [Tests and non-regression](/procedures/tests-and-non-regression.md), adapted from earlier internal notes
 - **Creation** [Capture the screenshots](/procedures/capture-screenshots.md)
 - **Creation** [Scheduling](/procedures/scheduling.md), [Telegram bot](/procedures/telegram-bot.md) and [Log shipping](/procedures/log-shipping.md), generic versions of earlier deployment notes
+
+## 2026-12-12
+
+- **Update** [Collection pipeline](/components/collection-pipeline.md): `POST /api/collection/resolve` replays the AI outputs without fetching

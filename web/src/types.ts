@@ -94,9 +94,9 @@ export type AsyncState = {
   started_at: string | null;
   finished_at: string | null;
   result: {
-    sources: number;
+    sources?: number;
     failed_sources?: number;
-    articles: number;
+    articles?: number;
     new?: number;
     duplicates?: number;
     summary?: {
@@ -141,7 +141,7 @@ export type SourceHealth = {
 
 export type CollectionRun = {
   id: number;
-  trigger: "manual" | "systemd";
+  trigger: "manual" | "systemd" | "resolve";
   started_at: string;
   finished_at: string | null;
   status: "running" | "completed" | "completed_with_errors" | "failed" | "interrupted";

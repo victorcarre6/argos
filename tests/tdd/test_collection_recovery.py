@@ -29,7 +29,7 @@ class CollectionRecoveryTests(unittest.TestCase):
         self.enterContext(
             patch.object(collection, "load_profile_config", return_value={})
         )
-        self.enterContext(
+        self.ai_outputs = self.enterContext(
             patch.object(
                 collection, "_refresh_ai_outputs", return_value=({}, None, None)
             )
@@ -142,6 +142,53 @@ class CollectionRecoveryTests(unittest.TestCase):
             release.set()
         self.join_workers()
         self.assertEqual([row["status"] for row in self.runs()], ["completed"])
+
+    def test_resolve_replays_ai_outputs_without_fetching(self):
+        fetch = self.enterContext(patch.object(collection, "fetch_source"))
+        self.assertEqual(self.client.post("/api/collection/resolve").status_code, 202)
+        self.join_workers()
+
+        (run,) = self.runs()
+        self.assertEqual((run["trigger"], run["status"]), ("resolve", "completed"))
+        self.ai_outputs.assert_called_once()
+        fetch.assert_not_called()
+        collection.load_sources_config.assert_not_called()
+        self.assertFalse(self.client.get("/api/refresh").get_json()["running"])
+
+    def test_resolve_records_ai_errors(self):
+        def failing_outputs(errors):
+            errors.append("AI Summary: model not found")
+            return {}, None, None
+
+        self.ai_outputs.side_effect = failing_outputs
+        self.client.post("/api/collection/resolve")
+        self.join_workers()
+
+        (run,) = self.runs()
+        self.assertEqual(run["status"], "completed_with_errors")
+        self.assertEqual(run["result"]["errors"], ["AI Summary: model not found"])
+
+    def test_resolve_during_collection_starts_no_worker(self):
+        collection_state["running"] = True
+        self.assertEqual(self.client.post("/api/collection/resolve").status_code, 202)
+        self.assertEqual(self.threads, [])
+        self.assertEqual(self.runs(), [])
+
+    def test_resolve_crash_allows_next_post(self):
+        self.ai_outputs.side_effect = RuntimeError("chroma")
+        self.client.post("/api/collection/resolve")
+        self.join_workers()
+        state = self.client.get("/api/refresh").get_json()
+        self.assertFalse(state["running"])
+        self.assertIn("chroma", state["error"])
+        self.assertEqual([row["status"] for row in self.runs()], ["failed"])
+
+        self.ai_outputs.side_effect = None
+        self.assertEqual(self.client.post("/api/refresh").status_code, 202)
+        self.join_workers()
+        self.assertEqual(
+            [row["status"] for row in self.runs()], ["completed", "failed"]
+        )
 
     def test_startup_reconciles_only_running_rows(self):
         completed = collection._start_run("manual")
