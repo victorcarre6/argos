@@ -62,7 +62,7 @@ categories:
     - Cloud
     name: VentureBeat AI
     priorité: 3
-    url: https://venturebeat.com/category/ai/feed/
+    url: https://feeds.feedburner.com/venturebeat/SZYF
   - keys:
     - Newsletter
     - recherche
@@ -356,7 +356,7 @@ categories:
     - RAG
     name: MongoDB Blog
     priorité: 2
-    url: https://www.mongodb.com/blog/rss.xml
+    url: https://www.mongodb.com/company/blog/rss
   - keys:
     - LLM
     - Ops
@@ -454,12 +454,6 @@ categories:
     name: MLPerf News
     priorité: 3
     url: https://mlcommons.org/feed/
-  - keys:
-    - HPC
-    - Newsletter
-    name: HPCwire
-    priorité: 2
-    url: https://www.hpcwire.com/feed/
   - keys:
     - HPC
     - Newsletter
