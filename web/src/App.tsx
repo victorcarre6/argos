@@ -258,13 +258,11 @@ export function App() {
     return () => window.clearInterval(timer);
   }, [collection.running]);
 
-  const startCollection = async () => {
+  const startJob = async (path: string, failure: string) => {
     try {
-      setCollection(await api<AsyncState>("/refresh", { method: "POST" }));
+      setCollection(await api<AsyncState>(path, { method: "POST" }));
     } catch (reason) {
-      setError(
-        reason instanceof Error ? reason.message : "Collecte impossible",
-      );
+      setError(reason instanceof Error ? reason.message : failure);
     }
   };
 
@@ -331,7 +329,7 @@ export function App() {
           config={config}
           articles={articles}
           collection={collection}
-          onCollect={startCollection}
+          onCollect={() => startJob("/refresh", "Collecte impossible")}
           onHide={(article) => void hideArticle(article)}
           onFavorite={(article) => void favoriteArticle(article)}
         />
@@ -344,6 +342,10 @@ export function App() {
           sources={sourceHealth}
           runs={collectionRuns}
           config={config}
+          collection={collection}
+          onResolve={() =>
+            void startJob("/collection/resolve", "Reprise impossible")
+          }
           refresh={() => void refresh()}
         />
       );

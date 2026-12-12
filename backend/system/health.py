@@ -120,11 +120,22 @@ def app_health() -> Any:
                 if sources
                 else 0
             )
-        failing = connection.execute(
-            "SELECT COUNT(*) FROM source_health WHERE last_error IS NOT NULL"
-        ).fetchone()[0]
-        healthy = connection.execute("""SELECT COUNT(*) FROM source_health
-            WHERE last_error IS NULL AND last_success_at IS NOT NULL""").fetchone()[0]
+        health_rows = connection.execute(
+            "SELECT source,last_error,last_success_at FROM source_health"
+        ).fetchall()
+
+    # sources retirées ou désactivées : hors compteurs, comme dans /api/health/sources
+    configured = {
+        source["name"]
+        for category in config.get("categories", [])
+        for source in category.get("sources", [])
+        if source.get("enabled", True) is not False
+    }
+    rows = [row for row in health_rows if row["source"] in configured]
+    failing = sum(row["last_error"] is not None for row in rows)
+    healthy = sum(
+        row["last_error"] is None and row["last_success_at"] is not None for row in rows
+    )
     return jsonify(
         status="ok",
         uptime_seconds=int((datetime.now(timezone.utc) - STARTED_AT).total_seconds()),

@@ -1,22 +1,32 @@
-import { CheckCircle2, CircleAlert, TestTube2 } from "lucide-react";
+import { CheckCircle2, CircleAlert, TestTube2, Wrench } from "lucide-react";
 import { useState } from "react";
 
 import { Button, Card, Empty, Label, SectionTitle } from "../components/ui";
 import { api, jsonRequest } from "../lib/api";
 import { formatBytes, formatDate, formatElapsed } from "../lib/format";
-import type { AppHealth, CollectionRun, Config, SourceHealth } from "../types";
+import type {
+  AppHealth,
+  AsyncState,
+  CollectionRun,
+  Config,
+  SourceHealth,
+} from "../types";
 
 export function HealthView({
   appHealth,
   sources,
   runs,
   config,
+  collection,
+  onResolve,
   refresh,
 }: {
   appHealth: AppHealth | null;
   sources: SourceHealth[];
   runs: CollectionRun[];
   config: Config;
+  collection: AsyncState;
+  onResolve: () => void;
   refresh: () => void;
 }) {
   const [testing, setTesting] = useState("");
@@ -31,7 +41,15 @@ export function HealthView({
     failed: "Échec",
     interrupted: "Interrompue",
   } as const;
-  const lastFinishedAt = runs.find((run) => run.finished_at)?.finished_at ?? null;
+  const runTrigger = {
+    manual: "Manuelle",
+    systemd: "Automatique",
+    resolve: "Reprise",
+  } as const;
+  // une reprise ne collecte rien : le dernier cycle reste la dernière collecte
+  const lastFinishedAt =
+    runs.find((run) => run.finished_at && run.trigger !== "resolve")
+      ?.finished_at ?? null;
 
   const testSource = async (sourceName: string) => {
     const found = sourceMap.find((item) => item.source.name === sourceName);
@@ -173,7 +191,7 @@ export function HealthView({
               {runs.map((run) => (
                 <tr key={run.id} className="border-b border-border/50">
                   <td className="py-3">{formatDate(run.started_at)}</td>
-                  <td>{run.trigger === "systemd" ? "Automatique" : "Manuelle"}</td>
+                  <td>{runTrigger[run.trigger]}</td>
                   <td>{runStatus[run.status]}</td>
                   <td>{run.result?.articles ?? "—"}</td>
                   <td className={run.error ? "text-error" : "text-muted-foreground"}>
@@ -188,7 +206,18 @@ export function HealthView({
       </div>
 
       <div className="panel order-1 p-5">
-        <SectionTitle>Services IA</SectionTitle>
+        <div className="flex items-start justify-between gap-3">
+          <SectionTitle>Services IA</SectionTitle>
+          <Button
+            variant="ghost"
+            disabled={collection.running}
+            onClick={onResolve}
+            iconStart={<Wrench className="size-4" />}
+            title="Relance l'index RAG, le rapport et l'envoi Telegram sur les signaux en base, sans collecter"
+          >
+            {collection.running ? collection.progress.label : "Resolve"}
+          </Button>
+        </div>
         <div className="flex items-center gap-3 text-sm">
           {appHealth?.assistant.available ? (
             <CheckCircle2 className="size-5 text-success" />

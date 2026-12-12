@@ -179,6 +179,22 @@ class BackendStructureTest(unittest.TestCase):
         sources = self.client.get("/api/health/sources").get_json()["sources"]
         self.assertEqual("AMD Blog", sources[0]["source"])
 
+    def test_app_health_counts_only_configured_sources(self) -> None:
+        with connect() as connection:
+            connection.execute("""INSERT OR REPLACE INTO source_health
+                (source,category,url,last_error,last_success_at) VALUES
+                ('Retired Failing','HPC','https://retired.example','HTTP 403',NULL),
+                ('Retired Healthy','HPC','https://old.example',NULL,'2026-12-01')""")
+        health = self.client.get("/api/health/app").get_json()
+        sources = self.client.get("/api/health/sources").get_json()["sources"]
+        failing = sum(source["last_error"] is not None for source in sources)
+        healthy = sum(
+            source["last_error"] is None and source["last_success_at"] is not None
+            for source in sources
+        )
+        self.assertEqual(failing, health["sources_failing"])
+        self.assertEqual(healthy, health["sources_healthy"])
+
     def test_all_stored_scores_are_refreshed_from_current_configuration(self) -> None:
         collected_at = "2026-08-11T10:00:00+00:00"
         with connect() as connection:
@@ -232,6 +248,7 @@ class BackendStructureTest(unittest.TestCase):
             "/api/stats",
             "/api/refresh",
             "/api/collection/runs",
+            "/api/collection/resolve",
             "/api/rag/index/status",
             "/api/assistant",
             "/api/assistant/session/<session_id>",

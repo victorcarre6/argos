@@ -545,6 +545,45 @@ def _refresh_ai_outputs(
         return index_result, summary_result, None
 
 
+def _abort_run(run_id: int | None, exc: Exception) -> None:
+    """Record a crashed run as failed and release the collection state."""
+
+    logger.error("Collecte interrompue : %s", exc)
+    try:
+        if run_id is not None:
+            _finish_run(run_id, "failed", error=str(exc))
+    except sqlite3.Error:
+        logger.exception("Impossible de terminer le run SQLite %s", run_id)
+    finally:
+        with state_lock:
+            collection_state.update(running=False, finished_at=utcnow(), error=str(exc))
+
+
+def resolve() -> None:
+    """Replay the AI outputs (RAG index, report, Telegram) on the stored signals, without fetching."""
+
+    run_id = None
+    try:
+        run_id = _start_run("resolve")
+        errors: list[str] = []
+        index_result, summary_result, telegram_result = _refresh_ai_outputs(errors)
+        result = {
+            "rag_index": index_result,
+            "summary": summary_result,
+            "telegram": telegram_result,
+            "errors": errors,
+        }
+        _finish_run(run_id, "completed_with_errors" if errors else "completed", result)
+        with state_lock:
+            collection_state.update(running=False, finished_at=utcnow(), result=result)
+
+        # logging
+        log_content = f"Reprise des sorties IA terminée : {len(errors)} erreur(s)"
+        logger.info(log_content)
+    except Exception as exc:
+        _abort_run(run_id, exc)
+
+
 def collect(trigger: str = "manual") -> None:
     run_id = None
     with state_lock:
@@ -656,14 +695,4 @@ def collect(trigger: str = "manual") -> None:
             result["failed_sources"],
         )
     except Exception as exc:
-        logger.error("Collecte interrompue : %s", exc)
-        try:
-            if run_id is not None:
-                _finish_run(run_id, "failed", error=str(exc))
-        except sqlite3.Error:
-            logger.exception("Impossible de terminer le run SQLite %s", run_id)
-        finally:
-            with state_lock:
-                collection_state.update(
-                    running=False, finished_at=utcnow(), error=str(exc)
-                )
+        _abort_run(run_id, exc)
