@@ -1,6 +1,7 @@
 import os
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -141,6 +142,28 @@ class TelegramDeliveryTest(unittest.TestCase):
         )
         self.assertEqual(2, telegram.telegram_status()["recipient_count"])
         self.assertTrue(telegram._delivery_path().exists())
+
+    def test_failed_reply_does_not_stop_the_listener(self) -> None:
+        stop_event = threading.Event()
+        updates = Mock()
+        updates.json.return_value = {
+            "result": [
+                {"update_id": 7, "message": {"chat": {"id": 42}, "text": "/help"}}
+            ]
+        }
+
+        def get_once(*_args, **_kwargs):
+            stop_event.set()
+            return updates
+
+        with (
+            patch("system.telegram.requests.get", side_effect=get_once),
+            patch("system.telegram._post_message", side_effect=RuntimeError("refus")),
+            self.assertLogs("telegram", "WARNING"),
+        ):
+            telegram.poll_updates(stop_event)
+
+        self.assertEqual(8, telegram._read_offset())
 
 
 if __name__ == "__main__":

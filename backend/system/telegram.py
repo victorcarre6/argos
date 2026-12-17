@@ -257,7 +257,11 @@ def poll_updates(stop_event: threading.Event) -> None:
             updates = response.json().get("result", [])
             for update in updates:
                 update_id = int(update["update_id"])
-                handle_update(update)
+                try:
+                    handle_update(update)
+                except RuntimeError as exc:
+                    # envoi refusé : passer au message suivant sans arrêter l'écoute
+                    logger.warning("Message non traité : %s", exc)
                 offset = update_id + 1
                 _write_offset(offset)
         except (requests.RequestException, ValueError, KeyError, AttributeError):
