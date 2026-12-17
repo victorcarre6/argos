@@ -3,13 +3,16 @@ from __future__ import annotations
 import hashlib
 import logging
 import os
+import re
 import threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
 import requests
 
+from rag.agent import answer, clear_session
 from system.reports import (
     latest_report_path,
     latest_telegram_summary_path,
@@ -18,6 +21,13 @@ from system.reports import (
 from system.settings import SUMMARY_PATH, TELEGRAM_PATH, load_yaml
 
 logger = logging.getLogger("telegram")
+
+# trois échanges (question + réponse) et la question en cours
+ASSISTANT_MESSAGE_LIMIT = 7
+
+# ponytail: une inférence à la fois, hors de la boucle de polling ; les questions
+# en file sont perdues au redémarrage, les persister si cela devient gênant
+_assistant_queue = ThreadPoolExecutor(max_workers=1, thread_name_prefix="assistant")
 
 
 def _delivery_path() -> Path:
@@ -157,10 +167,15 @@ def _message_chunks(text: str, limit: int) -> list[str]:
 
 def _help_message() -> str:
     return (
-        "Argos vous envoie le sommaire du dernier rapport de veille.\n\n"
+        "Argos vous envoie le sommaire du dernier rapport de veille et répond à "
+        "vos questions sur les signaux collectés.\n\n"
         "Répondez par un chiffre de 1 à 4 pour lire un thème principal, ou par "
         "5 pour lire la partie Autre. Vous pouvez demander plusieurs parties à "
         "la suite. Les choix pointent toujours vers le rapport le plus récent.\n\n"
+        "Envoyez tout autre texte pour poser une question à l'assistant. Il "
+        "répond à partir de la base Argos et liste les sources citées. Il tient "
+        "compte des 3 derniers échanges : envoyez /new pour démarrer une "
+        "nouvelle conversation.\n\n"
         "Envoyez /download pour télécharger le rapport Markdown complet, ou "
         "/help pour afficher de nouveau cette aide."
     )
@@ -175,6 +190,55 @@ def _available_parts() -> dict[int, Path]:
         for number in range(1, 6)
         if (path := telegram_part_path(SUMMARY_PATH, report, number)).exists()
     }
+
+
+def _assistant_reply(result: dict[str, Any]) -> str:
+    """Format an answer as plain text, followed by the sources it cites."""
+
+    # les messages partent sans parse_mode : gras et titres resteraient visibles
+    text = re.sub(r"\*\*|^#+ ", "", result["answer"], flags=re.MULTILINE)
+
+    # numéros cités, [1] ou [1, 3], dans l'ordre d'apparition
+    groups = re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", text)
+    cited = dict.fromkeys(int(number) for number in re.findall(r"\d+", str(groups)))
+    sources = result["sources"]
+    lines = [
+        f"[{number}] {sources[number - 1]['title']}\n{sources[number - 1]['url']}"
+        for number in cited
+        if 1 <= number <= len(sources)
+    ]
+    if not lines:
+        return text
+
+    return text + "\n\nSources :\n" + "\n".join(lines)
+
+
+def _session_id(chat_id: str) -> str:
+    return f"telegram-{chat_id}"
+
+
+def _answer_question(token: str, chat_id: str, question: str) -> None:
+    """Run the RAG assistant and send its answer; report any failure to the chat."""
+
+    try:
+        result = answer(
+            question, _session_id(chat_id), message_limit=ASSISTANT_MESSAGE_LIMIT
+        )
+        for chunk in _message_chunks(
+            _assistant_reply(result), telegram_message_limit()
+        ):
+            _post_message(token, chat_id, chunk)
+    except Exception as exc:
+        # détail réservé au journal : il peut contenir une adresse interne
+        logger.warning("Réponse de l'assistant impossible : %s", exc)
+        _post_message(
+            token, chat_id, "Assistant indisponible. Réessayez dans quelques minutes."
+        )
+
+
+def _reset_conversation(token: str, chat_id: str) -> None:
+    clear_session(_session_id(chat_id))
+    _post_message(token, chat_id, "Nouvelle conversation : les échanges sont oubliés.")
 
 
 def handle_update(update: dict[str, Any]) -> None:
@@ -198,6 +262,14 @@ def handle_update(update: dict[str, Any]) -> None:
             _post_message(token, chat_id, "Aucun rapport n'est encore disponible.")
         else:
             _post_document(token, chat_id, report)
+        return
+    if command == "/new":
+        # même file que les questions : s'applique après celles déjà posées
+        _assistant_queue.submit(_reset_conversation, token, chat_id)
+        return
+    if text and not text.startswith("/") and not text.isdigit():
+        _post_message(token, chat_id, "Recherche en cours…")
+        _assistant_queue.submit(_answer_question, token, chat_id, text)
         return
     if text not in {"1", "2", "3", "4", "5"}:
         _post_message(

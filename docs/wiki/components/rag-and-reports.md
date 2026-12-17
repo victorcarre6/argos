@@ -31,9 +31,9 @@ SQLite is the source of truth; Chroma is a derived index that can be dropped and
 `POST /api/assistant` runs a small LangGraph graph[^s3]:
 1. **Query plan**: the chat model (or `query_model` if set) turns the question into a search query and optional filters on category, source, key, priority and date, all checked against the catalogue[^s2].
 2. **Retrieval**: `candidate_k` chunks by similarity, at most one per article, cut to `final_k`[^s2][^s6].
-3. **Answer**: the chat model answers from the numbered sources and returns them with the answer. Memory is per session id, in process (`InMemorySaver`), limited to `session_message_limit` messages, and lost on restart[^s3].
+3. **Answer**: the chat model answers from the numbered sources and returns them with the answer. Memory is per session id, in process (`InMemorySaver`), limited to `session_message_limit` messages (a caller can pass its own `message_limit`), and lost on restart[^s3].
 
-An unreachable inference server makes the route answer `503`.
+An unreachable inference server makes the route answer `503`. The [Telegram bot](/procedures/telegram-bot.md) calls the same `answer` function in process, without the route.
 
 # Report
 The report agent reads only SQLite, after storage[^s4]:

@@ -143,6 +143,79 @@ class TelegramDeliveryTest(unittest.TestCase):
         self.assertEqual(2, telegram.telegram_status()["recipient_count"])
         self.assertTrue(telegram._delivery_path().exists())
 
+    def _ask(self, text: str, **answer_mock) -> tuple[Mock, list[str]]:
+        """Send one update, wait for the assistant queue, return the messages."""
+        update = {"message": {"chat": {"id": 42}, "text": text}}
+        response = Mock(ok=True, status_code=200)
+
+        with (
+            patch("system.telegram.requests.post", return_value=response) as post,
+            patch("system.telegram.answer", **answer_mock) as answer,
+        ):
+            telegram.handle_update(update)
+            telegram._assistant_queue.submit(lambda: None).result(timeout=2)
+
+        return answer, [call.kwargs["json"]["text"] for call in post.call_args_list]
+
+    def test_free_text_is_answered_with_the_cited_sources_only(self) -> None:
+        sources = [
+            {"title": f"Article {number}", "url": f"https://example.org/{number}"}
+            for number in range(1, 5)
+        ]
+        result = {"answer": "**Deux** faits [3], [1, 3] et [9].", "sources": sources}
+
+        answer, messages = self._ask("Quoi de neuf @Mistral ?", return_value=result)
+
+        answer.assert_called_once_with(
+            "Quoi de neuf @Mistral ?", "telegram-42", message_limit=7
+        )
+        self.assertEqual(
+            "Deux faits [3], [1, 3] et [9].\n\nSources :\n"
+            "[3] Article 3\nhttps://example.org/3\n"
+            "[1] Article 1\nhttps://example.org/1",
+            messages[-1],
+        )
+
+    def test_answer_without_citation_has_no_source_list(self) -> None:
+        result = {"answer": "Rien trouvé.", "sources": [{"title": "A", "url": "u"}]}
+
+        _answer, messages = self._ask("Question", return_value=result)
+
+        self.assertEqual("Rien trouvé.", messages[-1])
+
+    def test_assistant_failure_is_reported_without_details(self) -> None:
+        with self.assertLogs("telegram", "WARNING"):
+            _answer, messages = self._ask(
+                "Question", side_effect=OSError("http://inference.internal")
+            )
+
+        self.assertIn("Assistant indisponible", messages[-1])
+        self.assertNotIn("inference.internal", messages[-1])
+
+    def test_commands_numbers_and_empty_messages_never_reach_the_assistant(
+        self,
+    ) -> None:
+        for text in ("/inconnu", "", "7", "1", "/help"):
+            with self.subTest(text=text):
+                answer, messages = self._ask(text)
+
+                answer.assert_not_called()
+                self.assertEqual(1, len(messages))
+
+    def test_new_clears_the_conversation_of_the_chat(self) -> None:
+        with patch("system.telegram.clear_session") as clear_session:
+            answer, messages = self._ask("/new")
+
+        clear_session.assert_called_once_with("telegram-42")
+        answer.assert_not_called()
+        self.assertIn("Nouvelle conversation", messages[-1])
+
+    def test_help_describes_questions_memory_and_new(self) -> None:
+        _answer, messages = self._ask("/help")
+
+        for expected in ("question", "3 derniers échanges", "/new"):
+            self.assertIn(expected, messages[0])
+
     def test_failed_reply_does_not_stop_the_listener(self) -> None:
         stop_event = threading.Event()
         updates = Mock()

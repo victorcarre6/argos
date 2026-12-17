@@ -31,6 +31,7 @@ def _build_graph():
     from typing import Annotated, TypedDict
 
     from langchain_core.messages import SystemMessage
+    from langchain_core.runnables import RunnableConfig
     from langgraph.checkpoint.memory import InMemorySaver
     from langgraph.graph import END, START, StateGraph, add_messages
 
@@ -48,13 +49,14 @@ def _build_graph():
         sources = retrieve(state["question"], profile="assistant")
         return {"sources": sources, "context": _format_context(sources)}
 
-    def generate_node(state: RagState) -> dict[str, Any]:
+    def generate_node(state: RagState, config: RunnableConfig) -> dict[str, Any]:
         system = SystemMessage(
             content=load_prompt("assistant", "system", context=state["context"])
         )
-        history_limit = int(
-            load_ai_config()["assistant"]["rag"].get("session_message_limit", 12)
+        default_limit = load_ai_config()["assistant"]["rag"].get(
+            "session_message_limit", 12
         )
+        history_limit = int(config["configurable"]["message_limit"] or default_limit)
         response = chat_model().invoke([system, *state["messages"][-history_limit:]])
         return {"messages": [response]}
 
@@ -76,12 +78,15 @@ def graph():
     return _graph
 
 
-def answer(prompt: str, session_id: str) -> dict[str, Any]:
+def answer(
+    prompt: str, session_id: str, *, message_limit: int | None = None
+) -> dict[str, Any]:
+    """Answer within a session; message_limit overrides session_message_limit."""
     from langchain_core.messages import HumanMessage
 
     result = graph().invoke(
         {"messages": [HumanMessage(content=prompt)], "question": prompt},
-        {"configurable": {"thread_id": session_id}},
+        {"configurable": {"thread_id": session_id, "message_limit": message_limit}},
     )
     return {
         "answer": str(result["messages"][-1].content),

@@ -11,3 +11,8 @@
 ## 2026-12-12
 
 - **Update** [Collection pipeline](/components/collection-pipeline.md): `POST /api/collection/resolve` replays the AI outputs without fetching
+
+## 2026-12-17
+
+- **Update** [Telegram bot](/procedures/telegram-bot.md): free text is answered by the RAG assistant, `/new` resets the chat memory, a refused reply no longer stops the listener
+- **Update** [RAG and reports](/components/rag-and-reports.md): per-caller `message_limit`
